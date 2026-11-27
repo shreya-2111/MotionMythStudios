@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import { siteConfig } from "@/lib/site";
 import { Navbar } from "@/components/Navbar";
 import { SplashScreen } from "@/components/SplashScreen";
+import { CustomCursor } from "@/components/CustomCursor";
 import { SmoothScrollProvider } from "@/lib/scroll";
 import "./globals.css";
 
@@ -146,6 +147,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <SmoothScrollProvider>
+          <CustomCursor />
           <SplashScreen />
           <Navbar />
           <div className="pt-24 sm:pt-28 flex flex-col min-h-screen justify-between">
