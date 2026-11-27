@@ -1,0 +1,818 @@
+"use client";
+
+import React, { useState, useEffect, useRef, useMemo } from "react";
+import { motion, AnimatePresence, useReducedMotion, type Variants } from "framer-motion";
+import { useSmoothScroll } from "@/lib/scroll";
+import {
+  Sparkles,
+  ArrowUpRight,
+  ArrowRight,
+  X,
+  Layers,
+  Box,
+  Video,
+  Flame,
+  Palette,
+  CheckCircle2,
+  Cpu,
+  MonitorCheck,
+  Building2,
+  Tag,
+} from "lucide-react";
+
+type ProjectCategory = "All" | "3D Visualisation" | "Motion Graphics" | "Video & VFX" | "Brand Systems";
+
+interface ProjectHighlight {
+  title: string;
+  description: string;
+}
+
+interface ProjectData {
+  id: string;
+  number: string;
+  title: string;
+  client: string;
+  year: string;
+  category: "3D Visualisation" | "Motion Graphics" | "Video & VFX" | "Brand Systems";
+  disciplineTag: string;
+  aspectRatio: string;
+  shortDescription: string;
+  challenge: string;
+  solution: string;
+  highlights: ProjectHighlight[];
+  techStack: string[];
+  deliverables: string;
+  icon: React.ComponentType<{ className?: string }>;
+  accentColor: string;
+  gradient: string;
+}
+
+const projectsData: ProjectData[] = [
+  {
+    id: "chronos-horizon",
+    number: "01",
+    title: "Chronos Horizon — Luxury Horology CGI",
+    client: "Chronos Atelier (Geneva)",
+    year: "2026",
+    category: "3D Visualisation",
+    disciplineTag: "Product CGI • Exploded 3D Assembly",
+    aspectRatio: "16:9 • 4K UHD",
+    shortDescription:
+      "Photorealistic exploded mechanical assembly, micro-surface ceramic bevels, and cinematic macro lighting choreographing a luxury timepiece launch.",
+    challenge:
+      "Capturing the optical complexity of anti-reflective sapphire crystal, brushed rose gold, and a 240-part tourbillon movement with sub-millimeter precision before physical manufacturing.",
+    solution:
+      "Ingested raw engineering CAD files, converted to quad-based clean geometry, authored custom micro-roughness procedural shaders, and choreographed a 60fps cinematic camera flythrough.",
+    highlights: [
+      {
+        title: "Quad-Mesh Hard-Surface Retopology",
+        description: "Reconstructed 240+ mechanical movement gears into ultra-clean quad topology with realistic bevel falloff.",
+      },
+      {
+        title: "Physically Based Multi-Shader Authoring",
+        description: "Crafted anisotropic brushed metals, anti-reflective optical glass, and luminescent dial indices.",
+      },
+      {
+        title: "Cinematic Micro Macro Lighting",
+        description: "Studio three-point lighting rig simulating real-world softbox diffusion and caustic light reflections.",
+      },
+      {
+        title: "Multi-Pass EXR Beauty Composite",
+        description: "Output 4K multi-layer diffuse, specular, normal, and depth passes for flawless post-production grading.",
+      },
+    ],
+    techStack: ["Cinema 4D", "Octane Render", "Substance 3D", "DaVinci Resolve", "CAD Exchange"],
+    deliverables: "4K Master Video Flythrough, 360° Interactive Turntable, 8x High-Res Print Stills (8000x4500).",
+    icon: Box,
+    accentColor: "#C7A55A",
+    gradient: "from-[#1F1D19] via-[#2A261F] to-[#171717]",
+  },
+  {
+    id: "aether-os",
+    number: "02",
+    title: "Aether OS — Spatial Computing Brand Launch",
+    client: "Aether Spatial Systems",
+    year: "2026",
+    category: "Motion Graphics",
+    disciplineTag: "Kinetic Typography • Spatial Identity",
+    aspectRatio: "16:9 & 9:16 Hybrid",
+    shortDescription:
+      "Dynamic visual identity system featuring fluid vector motion, kinetic typographic hierarchy, and custom sonic branding for a next-gen spatial OS.",
+    challenge:
+      "Translating abstract spatial computing concepts—depth, multi-dimensional multitasking, and holographic interaction—into an intuitive, high-energy brand launch film.",
+    solution:
+      "Engineered an expressive kinetic motion language blending 2D Swiss typographic precision with 3D spatial glass cards, dynamic light refraction, and synchronized bass-heavy audio pacing.",
+    highlights: [
+      {
+        title: "Kinetic Typographic Identity System",
+        description: "Custom variable font animations reacting dynamically to UI state changes and cursor velocity.",
+      },
+      {
+        title: "Refractive Glass & Holographic Shaders",
+        description: "Real-time glass diffusion shaders simulating optical dispersion and chromatic aberration.",
+      },
+      {
+        title: "Bespoke Foley & Sound Design Integration",
+        description: "Layered spatial whooshes, haptic clicks, and sub-bass impacts synced to every frame transition.",
+      },
+      {
+        title: "Cross-Platform Export Matrix",
+        description: "Delivered broadcast ProRes 4444 master, vertical 9:16 social cutdowns, and lightweight Lottie JSON for web.",
+      },
+    ],
+    techStack: ["After Effects", "Cinema 4D", "Figma", "Lottie / Bodymovin", "Ableton Live"],
+    deliverables: "90s Broadcast Launch Film, 15s Teaser Cutdowns, Interactive Web Lottie Suite, Brand Motion Guidelines.",
+    icon: Sparkles,
+    accentColor: "#C7A55A",
+    gradient: "from-[#1C2024] via-[#232930] to-[#171717]",
+  },
+  {
+    id: "kassapa-monolith",
+    number: "03",
+    title: "Kassapa Monolith — Desert Architectural Pavilion",
+    client: "Vanguard Architecture Group",
+    year: "2026",
+    category: "3D Visualisation",
+    disciplineTag: "Architectural Depth • Spatial Environment",
+    aspectRatio: "2.39:1 Anamorphic",
+    shortDescription:
+      "Atmospheric photorealistic visualization of a monolithic concrete pavilion, capturing golden hour daylight scattering and natural rock integration.",
+    challenge:
+      "Communicating the monumental scale of cast-in-place board-marked concrete amidst a harsh desert topography while preserving nuanced interior daylight warmth.",
+    solution:
+      "Built a photogrammetry-assisted desert terrain, implemented physical sky atmospheric scattering, and executed multi-angle interior/exterior ray-traced spatial frames.",
+    highlights: [
+      {
+        title: "Photogrammetry Desert Terrain Sculpting",
+        description: "High-resolution rock scans blended with procedural sandstone displacement and natural desert flora.",
+      },
+      {
+        title: "Board-Marked Concrete Displacement",
+        description: "8K custom PBR textures accurately capturing timber formwork grain, honeycombing, and concrete tie holes.",
+      },
+      {
+        title: "Volumetric Atmospheric Daylight",
+        description: "Sunlight scattering through architectural skylights creating tangible dust motes and soft shadow gradients.",
+      },
+      {
+        title: "Architectural Perspective Correction",
+        description: "Strict two-point architectural camera calibration preserving vertical structural alignment.",
+      },
+    ],
+    techStack: ["Blender 3D", "Cycles Ray-Tracing", "Photogrammetry", "Lightroom", "Photoshop"],
+    deliverables: "6x 8K Master Architectural Visuals, 360° Interior VR Panorama, Architectural Material Specification Board.",
+    icon: Box,
+    accentColor: "#C7A55A",
+    gradient: "from-[#26201B] via-[#332A22] to-[#171717]",
+  },
+  {
+    id: "neon-protocol",
+    number: "04",
+    title: "Neon Protocol — Cybernetic Live-Plate VFX",
+    client: "Apex Entertainment Worldwide",
+    year: "2026",
+    category: "Video & VFX",
+    disciplineTag: "3D Camera Solving • Multi-Layer Node VFX",
+    aspectRatio: "2.39:1 Cinematic Scope",
+    shortDescription:
+      "Complex live-action plate integration featuring 3D camera matchmoving, volumetric rain simulations, digital set extension, and DaVinci color grading.",
+    challenge:
+      "Seamlessly integrating futuristic cybernetic architecture and holographic signage into handheld rainy night live-action street footage with high motion blur.",
+    solution:
+      "Solved accurate 3D camera motion, created digital lidar geometry of the practical set, rotoscoped foreground talent, and composited multi-layer illumination reacting to wet asphalt.",
+    highlights: [
+      {
+        title: "Sub-Pixel 3D Matchmoving",
+        description: "Camera solving with lens distortion profile calibration accommodating rapid handheld panning.",
+      },
+      {
+        title: "Wet Surface Light Bounce Integration",
+        description: "Holographic specular reflections dynamically mapped across wet asphalt puddles and vehicle windshields.",
+      },
+      {
+        title: "Procedural Particle & Rain Dynamics",
+        description: "Simulated localized rain drops colliding with CGI geometry and illuminated by neon street sources.",
+      },
+      {
+        title: "Film Grain & Optical Aberration Sync",
+        description: "Extracted native camera sensor grain and chromatic fringing to seamlessly marry CGI elements to live plates.",
+      },
+    ],
+    techStack: ["Nuke", "Houdini FX", "Syntheyes 3D", "DaVinci Resolve Studio", "Mocha Pro"],
+    deliverables: "Uncompressed 12-bit 4K EXR Master Plates, Cinematic Teaser Sequence, Breakdown VFX Reel.",
+    icon: Flame,
+    accentColor: "#C7A55A",
+    gradient: "from-[#192229] via-[#202E38] to-[#171717]",
+  },
+  {
+    id: "veloce-hypercar",
+    number: "05",
+    title: "Veloce Hypercar — Aerodynamic Launch Commercial",
+    client: "Veloce Automobili",
+    year: "2026",
+    category: "Video & VFX",
+    disciplineTag: "Commercial Editorial • Speed Pacing & SFX",
+    aspectRatio: "16:9 Broadcast Master",
+    shortDescription:
+      "High-velocity automotive commercial edit engineered with seamless match-cuts, bespoke mechanical sound design, and razor-sharp narrative rhythm.",
+    challenge:
+      "Pacing 180 gigabytes of mixed track footage, studio lighting passes, and wind-tunnel CGI into a thrilling 60-second broadcast commercial that builds unstoppable momentum.",
+    solution:
+      "Orchestrated invisible match cuts, sound-designed custom engine turbo whines and downshifts, and authored a high-contrast DaVinci Resolve color grade with rich carbon fiber blacks.",
+    highlights: [
+      {
+        title: "Rhythm-Driven Editorial Construction",
+        description: "Cut strictly to custom-tempo musical cadence, building from intimate carbon details to blistering track sweeps.",
+      },
+      {
+        title: "Multi-Track Foley & Engine Mastering",
+        description: "Layered twin-turbo V8 engine recordings with tactile paddle shifter clicks and aerodynamic wind-rush FX.",
+      },
+      {
+        title: "Bespoke Automotive HDR Color Grade",
+        description: "Isolated pearlescent paint tones and carbon weaves while protecting natural skin tones and sky luminance.",
+      },
+      {
+        title: "Adaptive Multi-Platform Delivery",
+        description: "Exported 60s broadcast master, 30s digital spots, and 15s vertical 9:16 cuts optimized for mobile feeds.",
+      },
+    ],
+    techStack: ["Premiere Pro", "DaVinci Resolve", "After Effects", "Pro Tools", "CGI Motion Plates"],
+    deliverables: "60s Broadcast Master (Apple ProRes 422 HQ), 30s TVC, 15s Vertical Reels, Uncompressed Audio Stems.",
+    icon: Video,
+    accentColor: "#C7A55A",
+    gradient: "from-[#241F1C] via-[#2F2620] to-[#171717]",
+  },
+  {
+    id: "origin-botanica",
+    number: "06",
+    title: "Origin Botanica — Minimalist Luxury Brand System",
+    client: "Origin Wellness Labs",
+    year: "2026",
+    category: "Brand Systems",
+    disciplineTag: "Key Visual Architecture • Packaging Design",
+    aspectRatio: "Square & Vertical Editorial",
+    shortDescription:
+      "Sophisticated packaging architecture, editorial typographic layouts, and digital campaign key visuals built on intentional whitespace and tactile minimalism.",
+    challenge:
+      "Crafting an understated yet unmistakably luxurious brand system for a scientific wellness line that stands apart from noisy supplement packaging.",
+    solution:
+      "Established a disciplined grid system paired with bespoke serif typography, tactile blind debossing guidelines, and warm organic color palettes inspired by apothecary tradition.",
+    highlights: [
+      {
+        title: "Architectural Packaging Hierarchy",
+        description: "Rigorous typographic grid balancing clinical regulatory information with calm, prestigious brand presence.",
+      },
+      {
+        title: "Tactile Print Production Specifications",
+        description: "Pre-press CMYK separation with custom blind deboss dies, metallic foil stamp marks, and FSC paper stock curation.",
+      },
+      {
+        title: "Campaign Key Visual (KV) Matrix",
+        description: "Conceived master still compositions showcasing product glass bottles cast in architectural shadow and natural daylight.",
+      },
+      {
+        title: "Full-Spectrum Digital Marketing Collateral",
+        description: "Complete asset kit spanning billboard advertising, editorial press ads, and social media aesthetic systems.",
+      },
+    ],
+    techStack: ["Illustrator", "Photoshop", "InDesign", "Blender (Mockups)", "Figma"],
+    deliverables: "Vector Print Production Files (CMYK + Spot Die Lines), Master Key Visuals (300DPI), Comprehensive Brand Guide.",
+    icon: Palette,
+    accentColor: "#C7A55A",
+    gradient: "from-[#21211E] via-[#2B2B26] to-[#171717]",
+  },
+];
+
+const categories: ProjectCategory[] = [
+  "All",
+  "3D Visualisation",
+  "Motion Graphics",
+  "Video & VFX",
+  "Brand Systems",
+];
+
+export function Showcase() {
+  const shouldReduceMotion = useReducedMotion();
+  const { scrollTo, lenis } = useSmoothScroll();
+  const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
+  const [selectedProject, setSelectedProject] = useState<ProjectData | null>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Filter projects by category
+  const filteredProjects = useMemo(() => {
+    if (activeCategory === "All") return projectsData;
+    return projectsData.filter((p) => p.category === activeCategory);
+  }, [activeCategory]);
+
+  // Manage body scroll, Lenis pause, and focus when modal is open
+  useEffect(() => {
+    if (selectedProject) {
+      lenis?.stop();
+      const originalOverflow = document.body.style.overflow;
+      const originalPaddingRight = document.body.style.paddingRight;
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+
+      document.body.style.overflow = "hidden";
+      if (scrollbarWidth > 0) {
+        document.body.style.paddingRight = `${scrollbarWidth}px`;
+      }
+
+      const timer = setTimeout(() => {
+        closeButtonRef.current?.focus();
+      }, 50);
+
+      return () => {
+        clearTimeout(timer);
+        lenis?.start();
+        document.body.style.overflow = originalOverflow;
+        document.body.style.paddingRight = originalPaddingRight;
+      };
+    }
+  }, [selectedProject, lenis]);
+
+  // Handle escape key and focus trap for modal
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!selectedProject) return;
+
+      if (e.key === "Escape") {
+        setSelectedProject(null);
+        return;
+      }
+
+      if (e.key === "Tab" && modalRef.current) {
+        const focusable = modalRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedProject]);
+
+  const handleCommissionClick = (projectTitle: string) => {
+    setSelectedProject(null);
+
+    // Preselect in contact form
+    window.dispatchEvent(new CustomEvent("select-service", { detail: projectTitle }));
+
+    const contactForm = document.getElementById("contact-form");
+    if (contactForm) {
+      scrollTo(contactForm, { offset: -84 });
+      window.history.pushState(null, "", "#contact-form");
+      const nameInput = contactForm.querySelector<HTMLInputElement>("input[name='name']");
+      setTimeout(() => {
+        nameInput?.focus();
+      }, 350);
+    }
+  };
+
+  const containerVariants: Variants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: shouldReduceMotion ? 0 : 0.08,
+        delayChildren: shouldReduceMotion ? 0 : 0.05,
+      },
+    },
+  };
+
+  const cardVariants: Variants = {
+    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: shouldReduceMotion ? 0.2 : 0.55,
+        ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
+      },
+    },
+  };
+
+  return (
+    <section
+      id="showcase"
+      aria-label="MotionMyth Studios Project Showcase"
+      className="relative py-16 sm:py-24 md:py-32 bg-[#F3F0E8] text-[#171717] overflow-hidden border-b border-[#E6E1D7]"
+    >
+      <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 space-y-12 sm:space-y-16">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#E6E1D7]">
+          <div className="space-y-3 max-w-2xl">
+            <div className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" />
+              <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#C7A55A]">
+                Selected Repertory • Case Studies
+              </span>
+            </div>
+
+            <h2 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.03em] text-[#171717] break-words">
+              Crafted frames. Tangible impact.
+            </h2>
+          </div>
+
+          <p className="text-xs sm:text-sm text-[#68655D] max-w-md leading-relaxed">
+            A curated showcase of our commercial 3D visualisations, kinetic brand launches, cinematic edits, and visual effects productions. Click any project to inspect the case breakdown.
+          </p>
+        </div>
+
+        {/* Category Filter Pills */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+          {categories.map((cat) => {
+            const isActive = activeCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveCategory(cat)}
+                className={`px-4 py-2 rounded-full text-xs font-mono font-semibold transition-all shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] ${
+                  isActive
+                    ? "bg-[#171717] text-[#FAF9F6] shadow-xs"
+                    : "bg-[#FFFFFF] text-[#68655D] border border-[#E6E1D7] hover:border-[#C7A55A] hover:text-[#171717]"
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Projects Grid: 3 columns on lg, 2 on md, 1 on mobile */}
+        <motion.div
+          key={activeCategory}
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+        >
+          {filteredProjects.map((project) => {
+            const Icon = project.icon;
+            return (
+              <motion.article
+                key={project.id}
+                variants={cardVariants}
+                whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                transition={{ duration: 0.25, ease: "easeOut" }}
+                onClick={() => setSelectedProject(project)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelectedProject(project);
+                  }
+                }}
+                tabIndex={0}
+                role="button"
+                aria-haspopup="dialog"
+                aria-label={`View full case study for ${project.title}`}
+                className="group relative rounded-2xl bg-[#FFFFFF] border border-[#E6E1D7] hover:border-[#C7A55A]/90 shadow-xs hover:shadow-card transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]"
+              >
+                {/* Visual Architectural Canvas Banner */}
+                <div
+                  className={`relative h-48 sm:h-52 w-full bg-gradient-to-br ${project.gradient} p-5 flex flex-col justify-between overflow-hidden border-b border-[#E6E1D7]`}
+                >
+                  {/* Subtle Grid Canvas Pattern */}
+                  <div
+                    className="absolute inset-0 opacity-15 bg-[radial-gradient(#FAF9F6_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"
+                    aria-hidden="true"
+                  />
+
+                  {/* Top Canvas Coordinates & Aspect Ratio Badge */}
+                  <div className="relative z-10 flex items-center justify-between text-[10px] font-mono font-medium text-[#FAF9F6]/80">
+                    <span className="flex items-center gap-1.5 bg-[#171717]/60 backdrop-blur-xs px-2 py-0.5 rounded border border-white/10">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" />
+                      <span>{project.aspectRatio}</span>
+                    </span>
+                    <span className="text-[#C7A55A] font-bold font-mono tracking-wider">
+                      {project.year}
+                    </span>
+                  </div>
+
+                  {/* Center Artistic Emblem Watermark */}
+                  <div
+                    className="absolute inset-0 flex items-center justify-center opacity-10 group-hover:opacity-20 group-hover:scale-105 transition-all duration-500 pointer-events-none"
+                    aria-hidden="true"
+                  >
+                    <Icon className="w-28 h-28 text-white" />
+                  </div>
+
+                  {/* Bottom Canvas Client Label */}
+                  <div className="relative z-10 flex items-end justify-between">
+                    <div>
+                      <span className="text-[10px] font-mono text-[#C7A55A] uppercase tracking-wider block font-semibold">
+                        {project.client}
+                      </span>
+                      <span className="text-xs font-mono font-bold text-[#FAF9F6]">
+                        {project.disciplineTag}
+                      </span>
+                    </div>
+
+                    <div className="w-8 h-8 rounded-full bg-[#FAF9F6]/10 backdrop-blur-xs border border-white/20 flex items-center justify-center text-[#FAF9F6] group-hover:bg-[#C7A55A] group-hover:text-[#171717] group-hover:border-[#C7A55A] transition-all">
+                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Card Content Area */}
+                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between text-xs font-mono text-[#8E8B83]">
+                      <span>CASE // {project.number}</span>
+                      <span className="text-[#C7A55A] font-semibold">{project.category}</span>
+                    </div>
+
+                    <h3 className="text-lg sm:text-xl font-bold text-[#171717] group-hover:text-black tracking-tight leading-snug">
+                      {project.title}
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-[#68655D] leading-relaxed line-clamp-2">
+                      {project.shortDescription}
+                    </p>
+                  </div>
+
+                  {/* Tech Stack Pills & View Action */}
+                  <div className="pt-4 border-t border-[#E6E1D7]/70 space-y-3">
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.techStack.slice(0, 3).map((tool) => (
+                        <span
+                          key={tool}
+                          className="px-2 py-0.5 rounded bg-[#FAF9F6] text-[10px] font-mono text-[#68655D] border border-[#E6E1D7]/70"
+                        >
+                          {tool}
+                        </span>
+                      ))}
+                      {project.techStack.length > 3 && (
+                        <span className="px-2 py-0.5 rounded bg-[#FAF9F6] text-[10px] font-mono text-[#C7A55A] border border-[#E6E1D7]/70 font-semibold">
+                          +{project.techStack.length - 3} more
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex items-center justify-between text-[11px] font-mono font-semibold text-[#171717] group-hover:text-[#C7A55A] transition-colors pt-1">
+                      <span>Inspect case study</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                    </div>
+                  </div>
+                </div>
+              </motion.article>
+            );
+          })}
+        </motion.div>
+
+        {/* Bottom Collaboration Callout */}
+        <div className="p-6 sm:p-8 rounded-2xl bg-[#FAF9F6] border border-[#E6E1D7] flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-xs">
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-xl bg-white border border-[#E6E1D7] flex items-center justify-center text-[#C7A55A] shrink-0 shadow-xs">
+              <Layers className="w-5 h-5" aria-hidden="true" />
+            </div>
+            <div className="space-y-0.5">
+              <div className="text-sm font-bold text-[#171717]">
+                Ready to elevate your visual presence?
+              </div>
+              <div className="text-xs text-[#68655D]">
+                Whether you need high-fidelity 3D, commercial motion graphics, or turnkey visual campaigns.
+              </div>
+            </div>
+          </div>
+
+          <a
+            href="#contact"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#171717] text-[#FAF9F6] text-xs font-bold uppercase tracking-wider hover:bg-[#262626] transition-colors shrink-0 shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]"
+          >
+            <span>Commission A Project</span>
+            <ArrowRight className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
+      {/* Interactive Project Case Study Popup Modal */}
+      <AnimatePresence>
+        {selectedProject && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-6 overflow-hidden overscroll-contain"
+            role="presentation"
+            data-lenis-prevent="true"
+            onWheel={(e) => e.stopPropagation()}
+            onTouchMove={(e) => e.stopPropagation()}
+          >
+            {/* Modal Backdrop with Blur */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setSelectedProject(null)}
+              className="fixed inset-0 bg-[#171717]/65 backdrop-blur-xs -z-10 cursor-pointer"
+              aria-hidden="true"
+            />
+
+            {/* Modal Dialog Card - Wide 2-Column Balanced Dashboard (Fits all in one on desktop) */}
+            <motion.div
+              ref={modalRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-modal-title"
+              initial={{ opacity: 0, scale: 0.97, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.97, y: 12 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              data-lenis-prevent="true"
+              className="relative w-full max-w-5xl bg-[#FFFFFF] border border-[#E6E1D7] rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col justify-between overscroll-contain"
+            >
+              {/* Luxury Gold Architectural Top Trim */}
+              <div
+                className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#C7A55A] to-transparent"
+                aria-hidden="true"
+              />
+
+              {/* Modal Header Row - Fixed Top Bar */}
+              <div className="px-5 py-3.5 sm:px-7 sm:py-4 border-b border-[#E6E1D7] flex items-center justify-between gap-4 bg-[#FFFFFF] shrink-0">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7] flex items-center justify-center text-[#C7A55A] shrink-0 shadow-xs">
+                    {React.createElement(selectedProject.icon, { className: "w-5 h-5" })}
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-[11px] font-bold text-[#8E8B83]">
+                        CASE // {selectedProject.number}
+                      </span>
+                      <span className="w-1 h-1 rounded-full bg-[#C7A55A]" />
+                      <span className="text-[10px] font-mono uppercase tracking-[0.18em] font-semibold text-[#C7A55A]">
+                        {selectedProject.category} • {selectedProject.year}
+                      </span>
+                    </div>
+                    <h3
+                      id="project-modal-title"
+                      className="text-lg sm:text-xl md:text-2xl font-extrabold text-[#171717] tracking-tight leading-snug"
+                    >
+                      {selectedProject.title}
+                    </h3>
+                  </div>
+                </div>
+
+                {/* Close Modal Button (X) */}
+                <button
+                  ref={closeButtonRef}
+                  type="button"
+                  onClick={() => setSelectedProject(null)}
+                  className="w-9 h-9 rounded-full bg-[#FAF9F6] border border-[#E6E1D7] flex items-center justify-center text-[#171717] hover:bg-[#171717] hover:text-[#FAF9F6] hover:border-[#171717] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] shrink-0 cursor-pointer"
+                  aria-label="Close project case study dialog"
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+
+              {/* Modal Body - 2-Column Dashboard on lg: (Fits in one view!), scrollable only if screen is very short */}
+              <div
+                data-lenis-prevent="true"
+                className="p-5 sm:p-6 md:p-7 overflow-y-auto overscroll-contain flex-1 space-y-6"
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-start">
+                  {/* Left Column (5 cols on lg) - Challenge, Solution, Specs, Tech Stack */}
+                  <div className="lg:col-span-5 space-y-4">
+                    {/* Client & Discipline Metadata */}
+                    <div className="grid grid-cols-2 gap-2 pb-3 border-b border-[#E6E1D7]">
+                      <div className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70">
+                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#8E8B83] font-semibold">
+                          <Building2 className="w-3 h-3 text-[#C7A55A]" aria-hidden="true" />
+                          <span>Client Partner</span>
+                        </div>
+                        <p className="text-xs font-bold text-[#171717] mt-0.5 truncate">
+                          {selectedProject.client}
+                        </p>
+                      </div>
+
+                      <div className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70">
+                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#8E8B83] font-semibold">
+                          <Tag className="w-3 h-3 text-[#C7A55A]" aria-hidden="true" />
+                          <span>Format</span>
+                        </div>
+                        <p className="text-xs font-bold text-[#171717] mt-0.5 truncate">
+                          {selectedProject.aspectRatio}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* The Creative Challenge */}
+                    <div className="space-y-1">
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#8E8B83] block">
+                        The Creative Challenge
+                      </span>
+                      <p className="text-xs text-[#68655D] leading-relaxed">
+                        {selectedProject.challenge}
+                      </p>
+                    </div>
+
+                    {/* The Visual Solution */}
+                    <div className="space-y-1 pt-2 border-t border-[#E6E1D7]">
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#8E8B83] block">
+                        The Visual Solution
+                      </span>
+                      <p className="text-xs text-[#171717] leading-relaxed font-medium">
+                        {selectedProject.solution}
+                      </p>
+                    </div>
+
+                    {/* Production Tech Stack */}
+                    <div className="space-y-2 pt-3 border-t border-[#E6E1D7]">
+                      <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#8E8B83] font-semibold">
+                        <Cpu className="w-3 h-3 text-[#C7A55A]" aria-hidden="true" />
+                        <span>Production Pipeline & Software</span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {selectedProject.techStack.map((tool) => (
+                          <span
+                            key={tool}
+                            className="px-2.5 py-1 rounded-md bg-[#FAF9F6] text-[10px] font-mono text-[#171717] border border-[#E6E1D7] font-medium"
+                          >
+                            {tool}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Deliverables Output */}
+                    <div className="p-3 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 space-y-0.5">
+                      <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#8E8B83] font-semibold">
+                        <MonitorCheck className="w-3 h-3 text-[#C7A55A]" aria-hidden="true" />
+                        <span>Delivered Master Formats</span>
+                      </div>
+                      <p className="text-[11px] text-[#171717] leading-relaxed font-medium">
+                        {selectedProject.deliverables}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Right Column (7 cols on lg) - 4 Technical Execution Highlights */}
+                  <div className="lg:col-span-7 space-y-3">
+                    <div className="flex items-center justify-between pb-1.5 border-b border-[#E6E1D7]">
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#8E8B83] flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+                        <span>Execution Breakthroughs & Highlights</span>
+                      </span>
+                      <span className="text-[9px] font-mono font-bold text-[#C7A55A] bg-[#C7A55A]/10 px-2 py-0.5 rounded-full uppercase tracking-wider">
+                        Production Highlights
+                      </span>
+                    </div>
+
+                    <div className="relative pl-6 space-y-2.5 border-l-2 border-[#E6E1D7] ml-2.5 pt-0.5">
+                      {selectedProject.highlights.map((item, idx) => (
+                        <div key={item.title} className="relative group">
+                          {/* Numbered Milestone Node */}
+                          <div className="absolute -left-[31px] top-1 w-5 h-5 rounded-full bg-[#FFFFFF] border-2 border-[#C7A55A] flex items-center justify-center text-[9px] font-mono font-bold text-[#171717] shadow-2xs">
+                            {idx + 1}
+                          </div>
+
+                          {/* Highlight Card */}
+                          <div className="p-3 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 space-y-0.5 hover:border-[#C7A55A]/60 transition-colors">
+                            <span className="text-xs sm:text-[13px] font-bold text-[#171717] leading-tight block">
+                              {item.title}
+                            </span>
+                            <p className="text-[11px] sm:text-xs text-[#68655D] leading-relaxed">
+                              {item.description}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Modal Bottom Sticky Actions */}
+              <div className="px-5 py-3.5 sm:px-7 sm:py-4 bg-[#F7F5EF] border-t border-[#E6E1D7] flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+                <div className="text-[11px] sm:text-xs text-[#68655D]">
+                  Direct director consultation • Response within 24 hours
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => handleCommissionClick(selectedProject.title)}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 rounded-full bg-[#171717] text-[#FAF9F6] text-xs font-bold uppercase tracking-wider shadow-sm hover:bg-[#262626] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] focus-visible:ring-offset-2 shrink-0 cursor-pointer"
+                >
+                  <span>Commission A Similar Project</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}

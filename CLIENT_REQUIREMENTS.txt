@@ -1,0 +1,92 @@
+====================================================================
+MOTIONMYTH STUDIOS — CLIENT CONTENT & ASSET REQUIREMENTS
+What to ask from your client before starting any project
+====================================================================
+
+1. BRAND & BUSINESS ASSETS
+---------------------------
+[ ] Brand Name & Website
+[ ] Official Logo: Vector (.SVG, .AI, .EPS) or transparent .PNG
+[ ] Brand Colors: Primary and secondary HEX codes (e.g. #15141A, #C7A55A)
+[ ] Brand Fonts: Font files (.TTF / .OTF) or Google font names
+[ ] Product Summary: 1-2 lines on what the product/service is
+[ ] Target Audience: Who is this for? (B2B, Gen-Z, luxury buyers, etc.)
+
+2. PROJECT & SERVICE DETAILS
+----------------------------
+[ ] Service Needed:
+    - 3D Visualisation / CGI Product Renders
+    - Motion Graphics & 2D/3D Animation
+    - Video Editing & Post-Production
+    - VFX & Compositing
+    - Social Media Content / Paid Ads
+    - Graphic Design & Brand Identity
+[ ] Main Goal: Launch, Paid Ads, Website Hero, Investor Pitch
+[ ] Call to Action (CTA): e.g. "Buy Now", "Pre-Order", "Visit Website"
+[ ] Video Formats:
+    - 9:16 Vertical (Instagram Reels, YouTube Shorts, TikTok)
+    - 16:9 Horizontal (YouTube, Website, TV)
+    - 1:1 Square (Feed posts, LinkedIn)
+    - 4:5 Portrait (Instagram Feed Ads)
+[ ] Target Duration: 15s, 30s, 60s, or still renders
+[ ] Resolution: 1080p Full HD, 4K UHD, or 8K
+
+3. TECHNICAL FILES NEEDED (BASED ON SERVICE)
+--------------------------------------------
+A. For 3D Visualisation & CGI:
+   - 3D / CAD Model: .STEP, .STP, .OBJ, .FBX, .STL or SolidWorks/Blender
+   - If no 3D file exists: Real product photos from all 6 angles + physical dimensions (H x W x D)
+   - Materials & Finishes: Matte, glossy, chrome, aluminum, glass, leather, etc.
+   - Label / Packaging Artwork: Vector .AI or .PDF files for product labels
+
+B. For Video Editing & VFX:
+   - Raw Footage Link: Google Drive, Dropbox, or OneDrive folder
+   - Audio / Music: Voiceover audio (.WAV / .MP3) + background music preferences
+   - Script / Outline: Script with timestamps or bullet points
+
+C. For Motion Graphics & Social Ads:
+   - Approved Script: Exact on-screen text to animate
+   - Voiceover: Audio file (or tell MotionMyth to record it)
+   - UI / App Screens: High-res screenshots or Figma exports
+
+4. CREATIVE REFERENCES
+----------------------
+[ ] 2-3 Reference Links: YouTube or Instagram links showing the style they like
+[ ] What they like about them: Camera movement, lighting, pacing, music
+[ ] Styles to Avoid: Any competitor styles or colors they dislike
+
+5. TIMELINE & COMMERCIALS
+-------------------------
+[ ] Target Delivery Deadline: Exact delivery date
+[ ] Decision-Maker Contact: Single person with final approval authority
+[ ] Budget Bracket: Target budget to match production depth
+
+====================================================================
+READY-TO-SEND CLIENT MESSAGE (COPY & PASTE TO WHATSAPP OR EMAIL)
+====================================================================
+
+Hi [Client Name], 
+
+To get your project started and ensure we deliver the highest quality visuals, please share the following details and files:
+
+1. BRAND ASSETS:
+   • Vector Logo (.SVG, .AI, or transparent .PNG)
+   • Brand Colors (HEX codes) and Font files (.TTF/.OTF)
+
+2. PROJECT SCOPE:
+   • Which service do you need? (3D Render, Motion Graphics, Video Edit, Social Ads, etc.)
+   • Target duration (e.g., 15s, 30s, 60s) and formats (9:16 Reel, 16:9 YouTube, etc.)
+   • Primary goal & Call to Action (e.g., Launch, Pre-order, Website visit)
+
+3. RAW FILES & ASSETS:
+   • For 3D: CAD / 3D model (.STEP, .OBJ, .FBX) or clear photos with physical dimensions.
+   • For Video/VFX: Cloud link (Google Drive / Dropbox) to raw footage and voiceover.
+   • For Motion/Ads: Final script and text to appear on screen.
+
+4. REFERENCES & DEADLINE:
+   • 2 to 3 reference links (YouTube/Instagram) showing the visual style you like.
+   • Your target delivery deadline.
+
+Looking forward to creating something outstanding together!
+— MotionMyth Studios
+
