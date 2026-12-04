@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Logo } from "@/lib/logo";
 import { siteConfig } from "@/lib/site";
 import { useSmoothScroll } from "@/lib/scroll";
@@ -50,8 +51,11 @@ function LinkedInIcon({ className }: { className?: string }) {
   );
 }
 
+const BRAND_LETTERS = ["M", "O", "T", "I", "O", "N", "M", "Y", "T", "H"];
+
 export function Footer() {
   const { scrollTo } = useSmoothScroll();
+  const shouldReduceMotion = useReducedMotion();
 
   const handleAnchorClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -330,14 +334,34 @@ export function Footer() {
         </div>
       </div>
 
-      {/* LAYER 3 — Oversized Decorative Brand Typography (Cleanly positioned below copyright) */}
+      {/* LAYER 3 — Oversized Decorative Brand Typography with Default Continuous Wave */}
       <div
         className="w-full overflow-hidden select-none pointer-events-none relative z-0 flex justify-center items-center pt-8 sm:pt-10 md:pt-12 pb-6 sm:pb-8 md:pb-10"
         aria-hidden="true"
       >
-        <span className="font-black tracking-[-0.035em] uppercase text-center leading-none whitespace-nowrap block kretoss-typography-text">
-          MOTIONMYTH
-        </span>
+        <div className="flex justify-center items-center tracking-[-0.035em] whitespace-nowrap">
+          {BRAND_LETTERS.map((letter, i) => (
+            <motion.span
+              key={`${letter}-${i}`}
+              animate={
+                shouldReduceMotion
+                  ? { y: 0 }
+                  : {
+                      y: [0, -6, 0],
+                    }
+              }
+              transition={{
+                duration: 3.6,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: i * 0.14,
+              }}
+              className="font-black uppercase text-center leading-none inline-block kretoss-typography-letter will-change-transform"
+            >
+              {letter}
+            </motion.span>
+          ))}
+        </div>
       </div>
     </footer>
   );

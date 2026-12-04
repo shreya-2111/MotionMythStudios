@@ -1,4 +1,5 @@
 import { Hero } from "@/components/Hero";
+import { SoftwareStack } from "@/components/SoftwareStack";
 import { About } from "@/components/About";
 import { Services } from "@/components/Services";
 import { Statement } from "@/components/Statement";
@@ -18,6 +19,9 @@ export default function Home() {
       >
         {/* #home - Studio Hero Section */}
         <Hero />
+
+        {/* Studio Platforms & 3D Pipeline Loop */}
+        <SoftwareStack />
 
         {/* #about - Studio Philosophy & Vision Section */}
         <About />
