@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import LogoLoop, { type LogoItem } from "./LogoLoop";
 import { SiUnrealengine, SiCinema4D } from "react-icons/si";
 
 // 1. Official Adobe After Effects Vector Mark
@@ -128,90 +127,63 @@ function BlenderLogo({ className = "w-12 h-10 sm:w-13 sm:h-11" }: { className?: 
   );
 }
 
-// 9 Pure Official Logos without any names or text
-const officialPlatformLogos: LogoItem[] = [
+interface PlatformTool {
+  id: string;
+  name: string;
+  renderLogo: () => React.ReactNode;
+}
+
+const PLATFORM_TOOLS: PlatformTool[] = [
   {
-    node: (
-      <div className="flex items-center justify-center p-1.5 hover:scale-115 transition-transform duration-300 cursor-pointer select-none">
-        <AfterEffectsLogo />
-      </div>
-    ),
-    title: "Adobe After Effects",
-    ariaLabel: "Adobe After Effects",
+    id: "after-effects",
+    name: "Adobe After Effects",
+    renderLogo: () => <AfterEffectsLogo />,
   },
   {
-    node: (
-      <div className="flex items-center justify-center p-1.5 hover:scale-115 transition-transform duration-300 cursor-pointer select-none">
-        <PremiereProLogo />
-      </div>
-    ),
-    title: "Adobe Premiere Pro",
-    ariaLabel: "Adobe Premiere Pro",
+    id: "premiere-pro",
+    name: "Adobe Premiere Pro",
+    renderLogo: () => <PremiereProLogo />,
   },
   {
-    node: (
-      <div className="flex items-center justify-center p-1.5 hover:scale-115 transition-transform duration-300 cursor-pointer select-none">
-        <PhotoshopLogo />
-      </div>
-    ),
-    title: "Adobe Photoshop",
-    ariaLabel: "Adobe Photoshop",
+    id: "photoshop",
+    name: "Adobe Photoshop",
+    renderLogo: () => <PhotoshopLogo />,
   },
   {
-    node: (
-      <div className="flex items-center justify-center p-1.5 hover:scale-115 transition-transform duration-300 cursor-pointer select-none">
-        <IllustratorLogo />
-      </div>
-    ),
-    title: "Adobe Illustrator",
-    ariaLabel: "Adobe Illustrator",
+    id: "illustrator",
+    name: "Adobe Illustrator",
+    renderLogo: () => <IllustratorLogo />,
   },
   {
-    node: (
-      <div className="flex items-center justify-center p-1.5 hover:scale-115 transition-transform duration-300 cursor-pointer select-none">
-        <FigmaLogo />
-      </div>
-    ),
-    title: "Figma",
-    ariaLabel: "Figma",
+    id: "figma",
+    name: "Figma",
+    renderLogo: () => <FigmaLogo />,
   },
   {
-    node: (
-      <div className="flex items-center justify-center p-1.5 hover:scale-115 transition-transform duration-300 cursor-pointer select-none">
-        <AnimateLogo />
-      </div>
-    ),
-    title: "Adobe Animator",
-    ariaLabel: "Adobe Animator",
+    id: "animator",
+    name: "Adobe Animator",
+    renderLogo: () => <AnimateLogo />,
   },
   {
-    node: (
-      <div className="flex items-center justify-center p-1.5 hover:scale-115 transition-transform duration-300 cursor-pointer select-none">
-        <BlenderLogo />
-      </div>
-    ),
-    title: "Blender 3D",
-    ariaLabel: "Blender 3D",
+    id: "blender",
+    name: "Blender 3D",
+    renderLogo: () => <BlenderLogo />,
   },
   {
-    node: (
-      <div className="flex items-center justify-center p-1.5 hover:scale-115 transition-transform duration-300 cursor-pointer select-none">
-        <SiUnrealengine className="w-10 h-10 sm:w-11 sm:h-11 text-[#171717] drop-shadow-sm" />
-      </div>
-    ),
-    title: "Unreal Engine",
-    ariaLabel: "Unreal Engine",
+    id: "unreal-engine",
+    name: "Unreal Engine",
+    renderLogo: () => <SiUnrealengine className="w-10 h-10 sm:w-11 sm:h-11 text-[#171717] drop-shadow-sm" />,
   },
   {
-    node: (
-      <div className="flex items-center justify-center p-1.5 hover:scale-115 transition-transform duration-300 cursor-pointer select-none">
-        <SiCinema4D className="w-10 h-10 sm:w-11 sm:h-11 text-[#0066FF] drop-shadow-sm" />
-      </div>
-    ),
-    title: "Cinema 4D",
-    ariaLabel: "Cinema 4D",
+    id: "cinema-4d",
+    name: "Cinema 4D",
+    renderLogo: () => <SiCinema4D className="w-10 h-10 sm:w-11 sm:h-11 text-[#0066FF] drop-shadow-sm" />,
   },
 ];
+
+// Four duplicated sequences grouped into two identical halves (18 items per half)
+// guarantees seamless -50% translate3d looping with zero blank gaps on any screen width.
+const MARQUEE_COPIES = [0, 1, 2, 3] as const;
 
 export function SoftwareStack() {
   return (
@@ -219,6 +191,41 @@ export function SoftwareStack() {
       aria-label="Studio Creative Platforms & 3D Pipeline"
       className="w-full relative py-6 sm:py-8 bg-[#FAF9F6] border-y border-[#E6E1D7]/70 overflow-hidden"
     >
+      {/* Scoped CSS keyframes & reduced-motion support for GPU-composited marquee */}
+      <style>{`
+        @keyframes mm-infinite-marquee {
+          0% {
+            transform: translate3d(0, 0, 0);
+          }
+          100% {
+            transform: translate3d(-50%, 0, 0);
+          }
+        }
+
+        .mm-marquee-track {
+          animation: mm-infinite-marquee 48s linear infinite;
+        }
+
+        .mm-marquee-viewport:hover .mm-marquee-track,
+        .mm-marquee-viewport:focus-within .mm-marquee-track {
+          animation-play-state: paused;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .mm-marquee-track {
+            animation: none !important;
+            transform: none !important;
+            width: 100% !important;
+            flex-wrap: wrap;
+            justify-content: center;
+          }
+
+          .mm-marquee-duplicate {
+            display: none !important;
+          }
+        }
+      `}</style>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4 sm:mb-5">
         <div className="flex items-center justify-center gap-2 text-center">
           <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" aria-hidden="true" />
@@ -229,23 +236,56 @@ export function SoftwareStack() {
         </div>
       </div>
 
-      <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 relative">
-        <LogoLoop
-          logos={officialPlatformLogos}
-          speed={35}
-          direction="left"
-          logoHeight={44}
-          gap={72}
-          fadeOut={true}
-          fadeOutWidth={0.15}
-          pauseOnHover={true}
-          scaleOnHover={true}
-          noDuplicates={true}
-          labels="none"
-          draggable={true}
-          ariaLabel="MotionMyth Studios Creative Platforms"
-          className="py-1"
-        />
+      {/* Responsive Marquee Viewport with Soft Side Fade Mask */}
+      <div
+        className="mm-marquee-viewport relative w-full max-w-5xl mx-auto overflow-hidden pt-2 pb-8"
+        style={{
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%)",
+          maskImage:
+            "linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%)",
+        }}
+      >
+        <div className="mm-marquee-track flex w-max items-center will-change-transform">
+          {MARQUEE_COPIES.map((copyIndex) => {
+            const isPrimary = copyIndex === 0;
+            return (
+              <ul
+                key={copyIndex}
+                role="list"
+                aria-hidden={isPrimary ? undefined : true}
+                className={`m-0 flex list-none items-center p-0 ${
+                  isPrimary ? "" : "mm-marquee-duplicate"
+                }`}
+              >
+                {PLATFORM_TOOLS.map((tool) => (
+                  <li
+                    key={`${copyIndex}-${tool.id}`}
+                    className="flex items-center justify-center shrink-0 px-6 sm:px-8 md:px-10"
+                  >
+                    <button
+                      type="button"
+                      tabIndex={isPrimary ? 0 : -1}
+                      aria-label={isPrimary ? tool.name : undefined}
+                      className="group/tool relative flex items-center justify-center h-12 sm:h-14 px-1 cursor-pointer select-none rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF9F6]"
+                    >
+                      <span className="flex items-center justify-center transition-all duration-300 ease-out group-hover/tool:scale-110 group-hover/tool:brightness-110 group-focus-visible/tool:scale-110 group-focus-visible/tool:brightness-110">
+                        {tool.renderLogo()}
+                      </span>
+
+                      <span
+                        role="tooltip"
+                        className="pointer-events-none absolute top-[calc(100%+4px)] left-1/2 -translate-x-1/2 z-20 whitespace-nowrap px-2 py-0.5 rounded-full bg-[#FAF9F6]/95 border border-[#C7A55A]/35 text-[10px] sm:text-[11px] font-mono font-medium tracking-[0.04em] text-[#171717] opacity-0 transition-opacity duration-200 ease-out group-hover/tool:opacity-100 group-focus-visible/tool:opacity-100"
+                      >
+                        {tool.name}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
