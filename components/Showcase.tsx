@@ -52,8 +52,8 @@ const projectsData: ProjectData[] = [
     id: "chronos-horizon",
     number: "01",
     title: "Chronos Horizon — Luxury Horology CGI",
-    client: "Chronos Atelier (Geneva)",
-    year: "2026",
+    client: "Capability Concept • Product CGI",
+    year: "CONCEPT",
     category: "3D Visualisation",
     disciplineTag: "Product CGI • Exploded 3D Assembly",
     aspectRatio: "16:9 • 4K UHD",
@@ -91,8 +91,8 @@ const projectsData: ProjectData[] = [
     id: "aether-os",
     number: "02",
     title: "Aether OS — Spatial Computing Brand Launch",
-    client: "Aether Spatial Systems",
-    year: "2026",
+    client: "Capability Concept • Motion Design",
+    year: "CONCEPT",
     category: "Motion Graphics",
     disciplineTag: "Kinetic Typography • Spatial Identity",
     aspectRatio: "16:9 & 9:16 Hybrid",
@@ -130,8 +130,8 @@ const projectsData: ProjectData[] = [
     id: "kassapa-monolith",
     number: "03",
     title: "Kassapa Monolith — Desert Architectural Pavilion",
-    client: "Vanguard Architecture Group",
-    year: "2026",
+    client: "Capability Concept • Architecture",
+    year: "CONCEPT",
     category: "3D Visualisation",
     disciplineTag: "Architectural Depth • Spatial Environment",
     aspectRatio: "2.39:1 Anamorphic",
@@ -169,8 +169,8 @@ const projectsData: ProjectData[] = [
     id: "neon-protocol",
     number: "04",
     title: "Neon Protocol — Cybernetic Live-Plate VFX",
-    client: "Apex Entertainment Worldwide",
-    year: "2026",
+    client: "Capability Concept • Live-Plate VFX",
+    year: "CONCEPT",
     category: "Video & VFX",
     disciplineTag: "3D Camera Solving • Multi-Layer Node VFX",
     aspectRatio: "2.39:1 Cinematic Scope",
@@ -208,8 +208,8 @@ const projectsData: ProjectData[] = [
     id: "veloce-hypercar",
     number: "05",
     title: "Veloce Hypercar — Aerodynamic Launch Commercial",
-    client: "Veloce Automobili",
-    year: "2026",
+    client: "Capability Concept • Commercial Edit",
+    year: "CONCEPT",
     category: "Video & VFX",
     disciplineTag: "Commercial Editorial • Speed Pacing & SFX",
     aspectRatio: "16:9 Broadcast Master",
@@ -247,8 +247,8 @@ const projectsData: ProjectData[] = [
     id: "origin-botanica",
     number: "06",
     title: "Origin Botanica — Minimalist Luxury Brand System",
-    client: "Origin Wellness Labs",
-    year: "2026",
+    client: "Capability Concept • Packaging & KV",
+    year: "CONCEPT",
     category: "Brand Systems",
     disciplineTag: "Key Visual Architecture • Packaging Design",
     aspectRatio: "Square & Vertical Editorial",
@@ -417,8 +417,8 @@ export function Showcase() {
           <div className="space-y-3 max-w-2xl">
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" />
-              <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#C7A55A]">
-                Selected Repertory • Case Studies
+              <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#886214]">
+                Visual Pipeline • Studio Concepts
               </span>
             </div>
 
@@ -428,7 +428,7 @@ export function Showcase() {
           </div>
 
           <p className="text-xs sm:text-sm text-[#68655D] max-w-md leading-relaxed">
-            A curated showcase of our commercial 3D visualisations, kinetic brand launches, cinematic edits, and visual effects productions. Click any project to inspect the case breakdown.
+            Illustrative production concepts demonstrating our technical pipelines across 3D visualisation, motion design, editorial, and VFX. Click any concept to inspect the studio workflow breakdown.
           </p>
         </div>
 
@@ -440,6 +440,7 @@ export function Showcase() {
               <button
                 key={cat}
                 type="button"
+                aria-pressed={isActive}
                 onClick={() => setActiveCategory(cat)}
                 className={`px-4 py-2 rounded-full text-xs font-mono font-semibold transition-all shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] ${
                   isActive
@@ -479,8 +480,7 @@ export function Showcase() {
                 tabIndex={0}
                 role="button"
                 aria-haspopup="dialog"
-                aria-label={`View full case study for ${project.title}`}
-                className="group relative rounded-2xl bg-[#FFFFFF] border border-[#E6E1D7] hover:border-[#C7A55A]/90 shadow-xs hover:shadow-card transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]"
+                className="group relative rounded-2xl bg-[#FFFFFF] border border-[#E6E1D7] hover:border-[#C7A55A]/90 shadow-xs hover:shadow-card transition-[border-color,box-shadow] duration-300 flex flex-col justify-between overflow-hidden cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]"
               >
                 {/* Visual Architectural Canvas Banner */}
                 <div
@@ -531,12 +531,15 @@ export function Showcase() {
                 {/* Card Content Area */}
                 <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between text-xs font-mono text-[#8E8B83]">
-                      <span>CASE // {project.number}</span>
-                      <span className="text-[#C7A55A] font-semibold">{project.category}</span>
+                    <div className="flex items-center justify-between text-xs font-mono text-[#68655D]">
+                      <span>CONCEPT // {project.number}</span>
+                      <span className="text-[#8F6817] font-semibold">{project.category}</span>
                     </div>
 
-                    <h3 className="text-lg sm:text-xl font-bold text-[#171717] group-hover:text-black tracking-tight leading-snug">
+                    <h3
+                      id={`showcase-title-${project.id}`}
+                      className="text-lg sm:text-xl font-bold text-[#171717] group-hover:text-black tracking-tight leading-snug"
+                    >
                       {project.title}
                     </h3>
 
@@ -557,13 +560,13 @@ export function Showcase() {
                         </span>
                       ))}
                       {project.techStack.length > 3 && (
-                        <span className="px-2 py-0.5 rounded bg-[#FAF9F6] text-[10px] font-mono text-[#C7A55A] border border-[#E6E1D7]/70 font-semibold">
+                        <span className="px-2 py-0.5 rounded bg-[#FAF9F6] text-[10px] font-mono text-[#8F6817] border border-[#E6E1D7]/70 font-semibold">
                           +{project.techStack.length - 3} more
                         </span>
                       )}
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] font-mono font-semibold text-[#171717] group-hover:text-[#C7A55A] transition-colors pt-1">
+                    <div className="flex items-center justify-between text-[11px] font-mono font-semibold text-[#171717] group-hover:text-[#8F6817] transition-colors pt-1">
                       <span>Inspect case study</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                     </div>
@@ -648,11 +651,11 @@ export function Showcase() {
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] font-bold text-[#8E8B83]">
-                        CASE // {selectedProject.number}
+                      <span className="font-mono text-[11px] font-bold text-[#68655D]">
+                        CONCEPT // {selectedProject.number}
                       </span>
                       <span className="w-1 h-1 rounded-full bg-[#C7A55A]" />
-                      <span className="text-[10px] font-mono uppercase tracking-[0.18em] font-semibold text-[#C7A55A]">
+                      <span className="text-[10px] font-mono uppercase tracking-[0.18em] font-semibold text-[#8F6817]">
                         {selectedProject.category} • {selectedProject.year}
                       </span>
                     </div>
@@ -671,7 +674,7 @@ export function Showcase() {
                   type="button"
                   onClick={() => setSelectedProject(null)}
                   className="w-9 h-9 rounded-full bg-[#FAF9F6] border border-[#E6E1D7] flex items-center justify-center text-[#171717] hover:bg-[#171717] hover:text-[#FAF9F6] hover:border-[#171717] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] shrink-0 cursor-pointer"
-                  aria-label="Close project case study dialog"
+                  aria-label="Close studio concept dialog"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -688,9 +691,9 @@ export function Showcase() {
                     {/* Client & Discipline Metadata */}
                     <div className="grid grid-cols-2 gap-2 pb-3 border-b border-[#E6E1D7]">
                       <div className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70">
-                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#8E8B83] font-semibold">
+                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
                           <Building2 className="w-3 h-3 text-[#C7A55A]" aria-hidden="true" />
-                          <span>Client Partner</span>
+                          <span>Concept Scope</span>
                         </div>
                         <p className="text-xs font-bold text-[#171717] mt-0.5 truncate">
                           {selectedProject.client}
@@ -698,7 +701,7 @@ export function Showcase() {
                       </div>
 
                       <div className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70">
-                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#8E8B83] font-semibold">
+                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
                           <Tag className="w-3 h-3 text-[#C7A55A]" aria-hidden="true" />
                           <span>Format</span>
                         </div>
@@ -710,7 +713,7 @@ export function Showcase() {
 
                     {/* The Creative Challenge */}
                     <div className="space-y-1">
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#8E8B83] block">
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68655D] block">
                         The Creative Challenge
                       </span>
                       <p className="text-xs text-[#68655D] leading-relaxed">
@@ -720,7 +723,7 @@ export function Showcase() {
 
                     {/* The Visual Solution */}
                     <div className="space-y-1 pt-2 border-t border-[#E6E1D7]">
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#8E8B83] block">
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68655D] block">
                         The Visual Solution
                       </span>
                       <p className="text-xs text-[#171717] leading-relaxed font-medium">
@@ -730,7 +733,7 @@ export function Showcase() {
 
                     {/* Production Tech Stack */}
                     <div className="space-y-2 pt-3 border-t border-[#E6E1D7]">
-                      <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#8E8B83] font-semibold">
+                      <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
                         <Cpu className="w-3 h-3 text-[#C7A55A]" aria-hidden="true" />
                         <span>Production Pipeline & Software</span>
                       </div>
@@ -748,9 +751,9 @@ export function Showcase() {
 
                     {/* Deliverables Output */}
                     <div className="p-3 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 space-y-0.5">
-                      <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#8E8B83] font-semibold">
+                      <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
                         <MonitorCheck className="w-3 h-3 text-[#C7A55A]" aria-hidden="true" />
-                        <span>Delivered Master Formats</span>
+                        <span>Target Delivery Spec</span>
                       </div>
                       <p className="text-[11px] text-[#171717] leading-relaxed font-medium">
                         {selectedProject.deliverables}
@@ -761,12 +764,12 @@ export function Showcase() {
                   {/* Right Column (7 cols on lg) - 4 Technical Execution Highlights */}
                   <div className="lg:col-span-7 space-y-3">
                     <div className="flex items-center justify-between pb-1.5 border-b border-[#E6E1D7]">
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#8E8B83] flex items-center gap-1.5">
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68655D] flex items-center gap-1.5">
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
-                        <span>Execution Breakthroughs & Highlights</span>
+                        <span>Pipeline Focus & Execution</span>
                       </span>
-                      <span className="text-[9px] font-mono font-bold text-[#C7A55A] bg-[#C7A55A]/10 px-2 py-0.5 rounded-full uppercase tracking-wider">
-                        Production Highlights
+                      <span className="text-[9px] font-mono font-bold text-[#7B5812] bg-[#C7A55A]/15 px-2 py-0.5 rounded-full uppercase tracking-wider">
+                        Technical Blueprint
                       </span>
                     </div>
 

@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { SiUnrealengine, SiCinema4D } from "react-icons/si";
 
@@ -172,12 +170,12 @@ const PLATFORM_TOOLS: PlatformTool[] = [
   {
     id: "unreal-engine",
     name: "Unreal Engine",
-    renderLogo: () => <SiUnrealengine className="w-10 h-10 sm:w-11 sm:h-11 text-[#171717] drop-shadow-sm" />,
+    renderLogo: () => <SiUnrealengine aria-hidden="true" className="w-10 h-10 sm:w-11 sm:h-11 text-[#171717] drop-shadow-sm" />,
   },
   {
     id: "cinema-4d",
     name: "Cinema 4D",
-    renderLogo: () => <SiCinema4D className="w-10 h-10 sm:w-11 sm:h-11 text-[#0066FF] drop-shadow-sm" />,
+    renderLogo: () => <SiCinema4D aria-hidden="true" className="w-10 h-10 sm:w-11 sm:h-11 text-[#0066FF] drop-shadow-sm" />,
   },
 ];
 
@@ -191,41 +189,6 @@ export function SoftwareStack() {
       aria-label="Studio Creative Platforms & 3D Pipeline"
       className="w-full relative py-6 sm:py-8 bg-[#FAF9F6] border-y border-[#E6E1D7]/70 overflow-hidden"
     >
-      {/* Scoped CSS keyframes & reduced-motion support for GPU-composited marquee */}
-      <style>{`
-        @keyframes mm-infinite-marquee {
-          0% {
-            transform: translate3d(0, 0, 0);
-          }
-          100% {
-            transform: translate3d(-50%, 0, 0);
-          }
-        }
-
-        .mm-marquee-track {
-          animation: mm-infinite-marquee 48s linear infinite;
-        }
-
-        .mm-marquee-viewport:hover .mm-marquee-track,
-        .mm-marquee-viewport:focus-within .mm-marquee-track {
-          animation-play-state: paused;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .mm-marquee-track {
-            animation: none !important;
-            transform: none !important;
-            width: 100% !important;
-            flex-wrap: wrap;
-            justify-content: center;
-          }
-
-          .mm-marquee-duplicate {
-            display: none !important;
-          }
-        }
-      `}</style>
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4 sm:mb-5">
         <div className="flex items-center justify-center gap-2 text-center">
           <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" aria-hidden="true" />

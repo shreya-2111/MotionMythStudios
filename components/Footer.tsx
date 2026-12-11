@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useCallback } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { Logo } from "@/lib/logo";
+import { Logo, InstagramIcon, LinkedInIcon } from "@/lib/logo";
 import { siteConfig } from "@/lib/site";
 import { useSmoothScroll } from "@/lib/scroll";
 import {
@@ -13,49 +12,10 @@ import {
   MapPin,
 } from "lucide-react";
 
-function InstagramIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </svg>
-  );
-}
-
-function LinkedInIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect width="4" height="12" x="2" y="9" />
-      <circle cx="4" cy="4" r="2" />
-    </svg>
-  );
-}
-
 const BRAND_LETTERS = ["M", "O", "T", "I", "O", "N", "M", "Y", "T", "H"];
 
 export function Footer() {
   const { scrollTo } = useSmoothScroll();
-  const shouldReduceMotion = useReducedMotion();
 
   const handleAnchorClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -120,7 +80,6 @@ export function Footer() {
               href="#home"
               onClick={(e) => handleAnchorClick(e, "#home")}
               className="inline-block transition-transform hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]"
-              aria-label="MotionMyth Studios - Back to Home"
             >
               <Logo size="lg" />
             </a>
@@ -141,8 +100,8 @@ export function Footer() {
             <button
               type="button"
               onClick={handleBackToTop}
+              aria-label="Back to Top — Scroll to the top of the page"
               className="group flex items-center gap-2.5 px-5 py-3 rounded-full border border-[#E6E1D7] bg-[#FAF9F6] text-xs font-semibold text-[#171717] hover:border-[#C7A55A] hover:bg-white transition-all shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]"
-              aria-label="Scroll back to the top of the page"
             >
               <span>Back to Top</span>
               <ArrowUp className="w-3.5 h-3.5 text-[#C7A55A] group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
@@ -156,9 +115,9 @@ export function Footer() {
           <div className="lg:col-span-3 space-y-5">
             <div className="flex items-center gap-2">
               <span className="w-1 h-3 rounded-full bg-[#C7A55A]" aria-hidden="true" />
-              <h3 className="text-[11px] font-mono uppercase tracking-[0.2em] font-semibold text-[#68655D]">
+              <h2 className="text-[11px] font-mono uppercase tracking-[0.2em] font-semibold text-[#68655D]">
                 Navigation
-              </h3>
+              </h2>
             </div>
 
             <ul className="space-y-2.5" role="list">
@@ -181,9 +140,9 @@ export function Footer() {
           <div className="lg:col-span-3 space-y-5">
             <div className="flex items-center gap-2">
               <span className="w-1 h-3 rounded-full bg-[#C7A55A]" aria-hidden="true" />
-              <h3 className="text-[11px] font-mono uppercase tracking-[0.2em] font-semibold text-[#68655D]">
+              <h2 className="text-[11px] font-mono uppercase tracking-[0.2em] font-semibold text-[#68655D]">
                 Services
-              </h3>
+              </h2>
             </div>
 
             <ul className="space-y-2.5" role="list">
@@ -206,9 +165,9 @@ export function Footer() {
           <div className="lg:col-span-3 space-y-5">
             <div className="flex items-center gap-2">
               <span className="w-1 h-3 rounded-full bg-[#C7A55A]" aria-hidden="true" />
-              <h3 className="text-[11px] font-mono uppercase tracking-[0.2em] font-semibold text-[#68655D]">
+              <h2 className="text-[11px] font-mono uppercase tracking-[0.2em] font-semibold text-[#68655D]">
                 Direct Contact
-              </h3>
+              </h2>
             </div>
 
             <div className="space-y-3.5 text-xs text-[#171717]">
@@ -263,9 +222,9 @@ export function Footer() {
           <div className="lg:col-span-3 space-y-5">
             <div className="flex items-center gap-2">
               <span className="w-1 h-3 rounded-full bg-[#C7A55A]" aria-hidden="true" />
-              <h3 className="text-[11px] font-mono uppercase tracking-[0.2em] font-semibold text-[#68655D]">
+              <h2 className="text-[11px] font-mono uppercase tracking-[0.2em] font-semibold text-[#68655D]">
                 Social & Network
-              </h3>
+              </h2>
             </div>
 
             <div className="space-y-3">
@@ -274,7 +233,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex items-center justify-between p-3.5 min-h-[48px] rounded-xl border border-[#E6E1D7] bg-[#FAF9F6] hover:bg-white hover:border-[#C7A55A] transition-all duration-300 shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] focus-visible:ring-offset-2"
-                aria-label="Follow MotionMyth Studios on Instagram (opens in new tab)"
+                aria-label="Instagram @motion_myth — Follow MotionMyth Studios (opens in new tab)"
               >
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-lg bg-[#F3F0E8] flex items-center justify-center text-[#171717] group-hover:text-[#C7A55A] group-hover:bg-[#C7A55A]/10 transition-colors">
@@ -298,12 +257,12 @@ export function Footer() {
                 title="Official Company LinkedIn coming soon"
                 aria-label="LinkedIn profile coming soon"
               >
-                <div className="flex items-center gap-3 opacity-60">
+                <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-lg bg-[#EAE6DD] flex items-center justify-center text-[#68655D]">
                     <LinkedInIcon className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-sm font-medium text-[#171717] block leading-none">
+                    <span className="text-sm font-medium text-[#68655D] block leading-none">
                       LinkedIn
                     </span>
                     <span className="text-[11px] text-[#68655D] block mt-1">
@@ -311,7 +270,7 @@ export function Footer() {
                     </span>
                   </div>
                 </div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#8E8B83] bg-[#EAE6DD] px-2 py-0.5 rounded">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#68655D] bg-[#EAE6DD] px-2 py-0.5 rounded font-semibold">
                   Soon
                 </span>
               </div>
@@ -334,32 +293,20 @@ export function Footer() {
         </div>
       </div>
 
-      {/* LAYER 3 — Oversized Decorative Brand Typography with Default Continuous Wave */}
+      {/* LAYER 3 — Oversized Decorative Brand Typography with GPU CSS Continuous Wave */}
       <div
         className="w-full overflow-hidden select-none pointer-events-none relative z-0 flex justify-center items-center pt-8 sm:pt-10 md:pt-12 pb-6 sm:pb-8 md:pb-10"
         aria-hidden="true"
       >
         <div className="flex justify-center items-center tracking-[-0.035em] whitespace-nowrap">
           {BRAND_LETTERS.map((letter, i) => (
-            <motion.span
+            <span
               key={`${letter}-${i}`}
-              animate={
-                shouldReduceMotion
-                  ? { y: 0 }
-                  : {
-                      y: [0, -6, 0],
-                    }
-              }
-              transition={{
-                duration: 3.6,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: i * 0.14,
-              }}
-              className="font-black uppercase text-center leading-none inline-block kretoss-typography-letter will-change-transform"
+              style={{ animationDelay: `${(i * 0.14).toFixed(2)}s` }}
+              className="font-black uppercase text-center leading-none inline-block kretoss-typography-letter mm-footer-wave-letter will-change-transform"
             >
               {letter}
-            </motion.span>
+            </span>
           ))}
         </div>
       </div>

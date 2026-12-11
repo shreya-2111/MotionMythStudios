@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 export function CustomCursor() {
   const [isVisible, setIsVisible] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isClicked, setIsClicked] = useState(false);
+  const visibleRef = useRef(false);
 
   // Track raw cursor coordinates
   const mouseX = useMotionValue(-100);
@@ -22,51 +23,46 @@ export function CustomCursor() {
       return;
     }
 
-    const updatePosition = (x: number, y: number) => {
-      mouseX.set(x);
-      mouseY.set(y);
-      setIsVisible(true);
-    };
-
     const handlePointerMove = (e: PointerEvent) => {
       if (e.pointerType === "touch") return;
-      updatePosition(e.clientX, e.clientY);
-    };
-
-    const handleMouseMove = (e: MouseEvent) => {
-      updatePosition(e.clientX, e.clientY);
+      mouseX.set(e.clientX);
+      mouseY.set(e.clientY);
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setIsVisible(true);
+      }
     };
 
     const handleMouseDown = () => setIsClicked(true);
     const handleMouseUp = () => setIsClicked(false);
-    const handleMouseLeave = () => setIsVisible(false);
-    const handleMouseEnter = () => setIsVisible(true);
+    const handleMouseLeave = () => {
+      visibleRef.current = false;
+      setIsVisible(false);
+    };
+    const handleMouseEnter = () => {
+      visibleRef.current = true;
+      setIsVisible(true);
+    };
 
     const handleMouseOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
-      if (
-        target &&
-        target.closest(
+      const interactive = Boolean(
+        target?.closest(
           'a, button, [role="button"], input, textarea, select, label, [data-cursor="pointer"], .cursor-pointer'
         )
-      ) {
-        setIsHovered(true);
-      } else {
-        setIsHovered(false);
-      }
+      );
+      setIsHovered((prev) => (prev === interactive ? prev : interactive));
     };
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    window.addEventListener("mousedown", handleMouseDown);
-    window.addEventListener("mouseup", handleMouseUp);
+    window.addEventListener("mousedown", handleMouseDown, { passive: true });
+    window.addEventListener("mouseup", handleMouseUp, { passive: true });
     document.addEventListener("mouseleave", handleMouseLeave);
     document.addEventListener("mouseenter", handleMouseEnter);
     document.addEventListener("mouseover", handleMouseOver, { passive: true });
 
     return () => {
       window.removeEventListener("pointermove", handlePointerMove);
-      window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mousedown", handleMouseDown);
       window.removeEventListener("mouseup", handleMouseUp);
       document.removeEventListener("mouseleave", handleMouseLeave);

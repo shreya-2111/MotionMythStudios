@@ -69,12 +69,13 @@ export function Statement() {
       className="relative py-20 sm:py-28 md:py-36 bg-[#F7F5EF] text-[#171717] overflow-hidden border-b border-[#E6E1D7]"
     >
       {/* Architectural Watermark Emblem */}
-      <div
-        ref={watermarkRef}
-        className="pointer-events-none absolute right-1/2 translate-x-1/2 top-1/2 -translate-y-1/2 opacity-[0.03] select-none z-0"
-        aria-hidden="true"
-      >
-        <LogoEmblem className="w-[380px] sm:w-[680px] md:w-[920px] h-auto" />
+      <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden" aria-hidden="true">
+        <div
+          ref={watermarkRef}
+          className="absolute right-1/2 translate-x-1/2 top-1/2 -translate-y-1/2 opacity-[0.03]"
+        >
+          <LogoEmblem className="w-[380px] sm:w-[680px] md:w-[920px] h-auto" />
+        </div>
       </div>
 
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 text-center max-w-4xl mx-auto space-y-6 sm:space-y-8">
@@ -84,7 +85,7 @@ export function Statement() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: shouldReduceMotion ? 0.2 : 0.5 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#E6E1D7] bg-[#FAF9F6] text-[11px] font-mono uppercase tracking-[0.2em] text-[#C7A55A] shadow-xs"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#E6E1D7] bg-[#FAF9F6] text-[11px] font-mono uppercase tracking-[0.2em] text-[#8F6817] shadow-xs"
         >
           <Sparkles className="w-3 h-3 text-[#C7A55A]" aria-hidden="true" />
           <span>The Motion Mythos</span>
@@ -137,7 +138,7 @@ export function Statement() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ delay: 0.35, duration: 0.5 }}
-          className="pt-6 flex items-center justify-center gap-3 text-xs font-mono text-[#8E8B83]"
+          className="pt-6 flex items-center justify-center gap-3 text-xs font-mono text-[#68655D]"
         >
           <span>AHMEDABAD, GUJARAT</span>
           <span>•</span>

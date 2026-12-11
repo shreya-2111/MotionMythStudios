@@ -16,6 +16,7 @@ export interface SiteConfig {
   title: string;
   description: string;
   url: string;
+  isConfiguredDomain: boolean;
   businessType: string;
   location: {
     city: string;
@@ -36,13 +37,45 @@ export interface SiteConfig {
   services: ServiceItem[];
 }
 
+function resolveSiteUrl(): { url: string; isConfiguredDomain: boolean } {
+  const candidates: Array<{ value?: string; isExplicit: boolean }> = [
+    { value: process.env.NEXT_PUBLIC_SITE_URL, isExplicit: true },
+    {
+      value: process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : undefined,
+      isExplicit: true,
+    },
+  ];
+
+  for (const candidate of candidates) {
+    if (!candidate.value) continue;
+    try {
+      const normalizedInput = /^https?:\/\//i.test(candidate.value.trim())
+        ? candidate.value.trim()
+        : `https://${candidate.value.trim()}`;
+      const parsed = new URL(normalizedInput);
+      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+        return { url: parsed.origin, isConfiguredDomain: candidate.isExplicit };
+      }
+    } catch {
+      // Ignore malformed candidate and fall through to next safe value
+    }
+  }
+
+  return { url: "http://localhost:3000", isConfiguredDomain: false };
+}
+
+const resolvedSite = resolveSiteUrl();
+
 export const siteConfig: SiteConfig = {
   name: "MotionMyth Studios",
   tagline: "Where Creativity Never Sleeps.",
   title: "MotionMyth Studios | Creative Visual & Motion Studio in Ahmedabad",
   description:
-    "MotionMyth Studios is a creative visual studio in Ahmedabad specializing in 3D visualisation, motion graphics, video editing, VFX, social media content and graphic design.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://motionmythstudios.com",
+    "MotionMyth Studios is a creative visual studio in Ahmedabad specializing in 3D visualisation, motion graphics, video editing, VFX, social content, and design.",
+  url: resolvedSite.url,
+  isConfiguredDomain: resolvedSite.isConfiguredDomain,
   businessType: "Creative Visual Studio",
   location: {
     city: "Ahmedabad",

@@ -1,6 +1,7 @@
 "use client";
 
 import { ReactNode, useEffect, useCallback } from "react";
+import { MotionConfig } from "framer-motion";
 import { ReactLenis, useLenis } from "lenis/react";
 import { ScrollTrigger } from "@/lib/gsap";
 import "lenis/dist/lenis.css";
@@ -122,26 +123,34 @@ export function useSmoothScroll() {
   return { scrollTo, lenis };
 }
 
-export function SmoothScrollProvider({ children }: { children: ReactNode }) {
+export function SmoothScrollProvider({
+  children,
+  nonce,
+}: {
+  children: ReactNode;
+  nonce?: string;
+}) {
   return (
-    <ReactLenis
-      root
-      options={{
-        lerp: 0.08,
-        duration: 1.2,
-        smoothWheel: true,
-        syncTouch: false,
-        touchMultiplier: 1,
-        wheelMultiplier: 1,
-        autoRaf: true,
-        respectReducedMotion: true,
-        autoResize: true,
-      }}
-    >
-      <ScrollTriggerSync />
-      <AnchorHandler />
-      {children}
-    </ReactLenis>
+    <MotionConfig nonce={nonce}>
+      <ReactLenis
+        root
+        options={{
+          lerp: 0.08,
+          duration: 1.2,
+          smoothWheel: true,
+          syncTouch: false,
+          touchMultiplier: 1,
+          wheelMultiplier: 1,
+          autoRaf: true,
+          respectReducedMotion: true,
+          autoResize: true,
+        }}
+      >
+        <ScrollTriggerSync />
+        <AnchorHandler />
+        {children}
+      </ReactLenis>
+    </MotionConfig>
   );
 }
 

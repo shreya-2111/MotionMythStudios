@@ -465,7 +465,7 @@ export function Services() {
           <div className="space-y-3 max-w-2xl">
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" />
-              <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#C7A55A]">
+              <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#8F6817]">
                 Disciplines & Capabilities
               </span>
             </div>
@@ -506,13 +506,13 @@ export function Services() {
                 tabIndex={0}
                 role="button"
                 aria-haspopup="dialog"
-                aria-label={`View full roadmap and details for ${service.title}`}
-                className="group relative p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#E6E1D7] hover:border-[#C7A55A]/90 shadow-xs hover:shadow-card transition-all duration-300 flex flex-col justify-between cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]"
+                aria-labelledby={`service-title-${service.id}`}
+                className="group relative p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#E6E1D7] hover:border-[#C7A55A]/90 shadow-xs hover:shadow-card transition-[border-color,box-shadow] duration-300 flex flex-col justify-between cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]"
               >
                 {/* Top Card Navigation Row */}
                 <div className="space-y-6">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold text-[#8E8B83] group-hover:text-[#C7A55A] transition-colors">
+                    <span className="font-mono text-xs font-bold text-[#68655D] group-hover:text-[#8F6817] transition-colors">
                       {service.number}
                     </span>
 
@@ -523,9 +523,12 @@ export function Services() {
 
                   {/* Title & Description */}
                   <div className="space-y-3">
-                    <h3 className="text-lg sm:text-xl font-bold text-[#171717] group-hover:text-black tracking-tight flex items-center justify-between">
+                    <h3
+                      id={`service-title-${service.id}`}
+                      className="text-lg sm:text-xl font-bold text-[#171717] group-hover:text-black tracking-tight flex items-center justify-between"
+                    >
                       <span>{service.title}</span>
-                      <ArrowUpRight className="w-4 h-4 text-[#8E8B83] group-hover:text-[#C7A55A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" aria-hidden="true" />
+                      <ArrowUpRight className="w-4 h-4 text-[#68655D] group-hover:text-[#C7A55A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" aria-hidden="true" />
                     </h3>
                     <p className="text-xs sm:text-sm text-[#68655D] leading-relaxed">
                       {service.description}
@@ -546,12 +549,12 @@ export function Services() {
                     ))}
                   </div>
 
-                  <div className="pt-1 flex items-center justify-between text-xs font-bold text-[#171717] group-hover:text-[#C7A55A] transition-colors">
+                  <div className="pt-1 flex items-center justify-between text-xs font-bold text-[#171717] group-hover:text-[#8F6817] transition-colors">
                     <span className="inline-flex items-center gap-1.5">
                       <span>Inquire this discipline</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                     </span>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#8E8B83] group-hover:text-[#C7A55A]">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#68655D] group-hover:text-[#8F6817]">
                       View Roadmap
                     </span>
                   </div>
@@ -642,11 +645,11 @@ export function Services() {
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] font-bold text-[#8E8B83]">
+                      <span className="font-mono text-[11px] font-bold text-[#68655D]">
                         {selectedService.number}
                       </span>
                       <span className="w-1 h-1 rounded-full bg-[#C7A55A]" />
-                      <span className="text-[10px] font-mono uppercase tracking-[0.18em] font-semibold text-[#C7A55A]">
+                      <span className="text-[10px] font-mono uppercase tracking-[0.18em] font-semibold text-[#8F6817]">
                         Visual Discipline
                       </span>
                     </div>
@@ -681,7 +684,7 @@ export function Services() {
                   <div className="lg:col-span-5 space-y-4">
                     {/* In-depth Overview Paragraph */}
                     <div className="space-y-1.5">
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#8E8B83] block">
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68655D] block">
                         Discipline Overview
                       </span>
                       <p className="text-xs sm:text-[13px] text-[#68655D] leading-relaxed">
@@ -691,7 +694,7 @@ export function Services() {
 
                     {/* Core Capabilities List */}
                     <div className="space-y-2 pt-3 border-t border-[#E6E1D7]">
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#8E8B83] block">
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68655D] block">
                         Key Capabilities & Scope
                       </span>
                       <div className="space-y-1.5">
@@ -710,7 +713,7 @@ export function Services() {
                     {/* Typical Turnaround Detail */}
                     <div className="pt-3 border-t border-[#E6E1D7]">
                       <div className="p-3 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 space-y-0.5">
-                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#8E8B83] font-semibold">
+                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
                           <Clock className="w-3 h-3 text-[#C7A55A]" aria-hidden="true" />
                           <span>Typical Turnaround</span>
                         </div>
@@ -724,11 +727,11 @@ export function Services() {
                   {/* Right Column (7 cols on lg) - 5-Stage Production Roadmap Pipeline */}
                   <div className="lg:col-span-7 space-y-3">
                     <div className="flex items-center justify-between pb-1.5 border-b border-[#E6E1D7]">
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#8E8B83] flex items-center gap-1.5">
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68655D] flex items-center gap-1.5">
                         <GitCommit className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
                         <span>5-Stage Development Roadmap</span>
                       </span>
-                      <span className="text-[9px] font-mono font-bold text-[#C7A55A] bg-[#C7A55A]/10 px-2 py-0.5 rounded-full uppercase tracking-wider">
+                      <span className="text-[9px] font-mono font-bold text-[#7B5812] bg-[#C7A55A]/15 px-2 py-0.5 rounded-full uppercase tracking-wider">
                         Production Pipeline
                       </span>
                     </div>
@@ -747,7 +750,7 @@ export function Services() {
                               <span className="text-xs sm:text-[13px] font-bold text-[#171717] leading-tight">
                                 {item.title}
                               </span>
-                              <span className="text-[9px] font-mono text-[#C7A55A] font-semibold tracking-wider uppercase shrink-0">
+                              <span className="text-[9px] font-mono text-[#8F6817] font-semibold tracking-wider uppercase shrink-0">
                                 {item.step}
                               </span>
                             </div>
@@ -771,8 +774,10 @@ export function Services() {
                 <button
                   type="button"
                   onClick={() => handleInquiryFromModal(selectedService.title)}
+                  aria-label={`Inquire about ${selectedService.title}`}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 rounded-full bg-[#171717] text-[#FAF9F6] text-xs font-bold uppercase tracking-wider shadow-sm hover:bg-[#262626] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] focus-visible:ring-offset-2 shrink-0 cursor-pointer"
                 >
+                  <span>Inquire This Discipline</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
                 </button>
               </div>

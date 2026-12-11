@@ -25,6 +25,33 @@ const securityHeaders = [
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
   },
+  {
+    key: "Cross-Origin-Opener-Policy",
+    value: "same-origin",
+  },
+  {
+    key: "Cross-Origin-Resource-Policy",
+    value: "same-origin",
+  },
+];
+
+const apiSecurityHeaders = [
+  {
+    key: "Cache-Control",
+    value: "no-store, no-cache, must-revalidate, proxy-revalidate",
+  },
+  {
+    key: "Pragma",
+    value: "no-cache",
+  },
+  {
+    key: "Content-Security-Policy",
+    value: "default-src 'none'; frame-ancestors 'none'",
+  },
+  {
+    key: "X-Robots-Tag",
+    value: "noindex, nofollow",
+  },
 ];
 
 const nextConfig: NextConfig = {
@@ -32,8 +59,6 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
 
   /* Performance & Optimization Settings */
-  cacheComponents: true,
-  partialPrefetching: true,
   experimental: {
     agentUpgrade: "security",
     optimizePackageImports: ["lucide-react", "framer-motion"],
@@ -47,6 +72,10 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: securityHeaders,
+      },
+      {
+        source: "/api/(.*)",
+        headers: apiSecurityHeaders,
       },
     ];
   },

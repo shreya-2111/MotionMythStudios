@@ -341,7 +341,7 @@ export function Process() {
           <div className="space-y-3 max-w-2xl">
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" />
-              <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#C7A55A]">
+              <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#8F6817]">
                 How We Collaborate
               </span>
             </div>
@@ -395,8 +395,8 @@ export function Process() {
                   tabIndex={0}
                   role="button"
                   aria-haspopup="dialog"
-                  aria-label={`View full details and milestones for ${step.headline}`}
-                  className="group relative p-6 sm:p-7 rounded-2xl bg-[#FFFFFF] border border-[#E6E1D7] hover:border-[#C7A55A]/90 shadow-xs hover:shadow-card transition-all duration-300 flex flex-col justify-between cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]"
+                  aria-labelledby={`process-title-${step.number}`}
+                  className="group relative p-6 sm:p-7 rounded-2xl bg-[#FFFFFF] border border-[#E6E1D7] hover:border-[#C7A55A]/90 shadow-xs hover:shadow-card transition-[border-color,box-shadow] duration-300 flex flex-col justify-between cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]"
                 >
                   <div className="space-y-6">
                     {/* Top Step Number Badge & Icon */}
@@ -405,7 +405,7 @@ export function Process() {
                         <span className="w-8 h-8 rounded-full bg-[#FAF9F6] border border-[#E6E1D7] group-hover:border-[#C7A55A] flex items-center justify-center font-mono text-xs font-bold text-[#171717] transition-colors">
                           {step.number}
                         </span>
-                        <span className="text-[10px] font-mono uppercase tracking-wider text-[#8E8B83]">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-[#68655D]">
                           {step.code}
                         </span>
                       </div>
@@ -417,10 +417,13 @@ export function Process() {
 
                     {/* Step Title & Copy */}
                     <div className="space-y-2">
-                      <h3 className="text-base sm:text-lg font-bold text-[#171717] group-hover:text-black tracking-tight flex items-center justify-between">
+                      <h3
+                        id={`process-title-${step.number}`}
+                        className="text-base sm:text-lg font-bold text-[#171717] group-hover:text-black tracking-tight flex items-center justify-between"
+                      >
                         <span>{step.headline}</span>
                         <ArrowUpRight
-                          className="w-4 h-4 text-[#8E8B83] group-hover:text-[#C7A55A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                          className="w-4 h-4 text-[#68655D] group-hover:text-[#C7A55A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                           aria-hidden="true"
                         />
                       </h3>
@@ -433,7 +436,7 @@ export function Process() {
                   {/* Bottom Deliverables Pill & Click Hint */}
                   <div className="pt-6 mt-6 border-t border-[#E6E1D7]/70 space-y-3">
                     <div>
-                      <span className="text-[9px] font-mono uppercase tracking-widest text-[#8E8B83] block mb-1 font-semibold">
+                      <span className="text-[9px] font-mono uppercase tracking-widest text-[#68655D] block mb-1 font-semibold">
                         Key Outputs:
                       </span>
                       <p className="text-[11px] font-mono text-[#171717] bg-[#FAF9F6] p-2 rounded-lg border border-[#E6E1D7]/60 leading-snug">
@@ -441,7 +444,7 @@ export function Process() {
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between text-[10px] font-mono font-medium text-[#C7A55A] pt-1">
+                    <div className="flex items-center justify-between text-[10px] font-mono font-semibold text-[#8F6817] pt-1">
                       <span>Explore stage details</span>
                       <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                     </div>
@@ -533,11 +536,11 @@ export function Process() {
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] font-bold text-[#8E8B83]">
+                      <span className="font-mono text-[11px] font-bold text-[#68655D]">
                         {selectedStep.number}
                       </span>
                       <span className="w-1 h-1 rounded-full bg-[#C7A55A]" />
-                      <span className="text-[10px] font-mono uppercase tracking-[0.18em] font-semibold text-[#C7A55A]">
+                      <span className="text-[10px] font-mono uppercase tracking-[0.18em] font-semibold text-[#8F6817]">
                         {selectedStep.code} • Creative Methodology
                       </span>
                     </div>
@@ -572,7 +575,7 @@ export function Process() {
                   <div className="lg:col-span-5 space-y-4">
                     {/* Stage Overview Paragraph */}
                     <div className="space-y-1.5">
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#8E8B83] block">
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68655D] block">
                         Phase Objective & Scope
                       </span>
                       <p className="text-xs sm:text-[13px] text-[#68655D] leading-relaxed">
@@ -583,7 +586,7 @@ export function Process() {
                     {/* What Client Provides */}
                     <div className="space-y-2 pt-3 border-t border-[#E6E1D7]">
                       <div className="p-3 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 space-y-1">
-                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#8E8B83] font-semibold">
+                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
                           <UploadCloud className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
                           <span>What You Provide (Client Input)</span>
                         </div>
@@ -596,7 +599,7 @@ export function Process() {
                     {/* What Studio Delivers & Timeline */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 pt-3 border-t border-[#E6E1D7]">
                       <div className="p-3 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 space-y-1">
-                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#8E8B83] font-semibold">
+                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
                           <FolderDown className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
                           <span>Phase Key Outputs</span>
                         </div>
@@ -606,7 +609,7 @@ export function Process() {
                       </div>
 
                       <div className="p-3 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 space-y-0.5">
-                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#8E8B83] font-semibold">
+                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
                           <Clock className="w-3 h-3 text-[#C7A55A]" aria-hidden="true" />
                           <span>Typical Turnaround</span>
                         </div>
@@ -620,11 +623,11 @@ export function Process() {
                   {/* Right Column (7 cols on lg) - 4 Workflow Milestones Pipeline */}
                   <div className="lg:col-span-7 space-y-3">
                     <div className="flex items-center justify-between pb-1.5 border-b border-[#E6E1D7]">
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#8E8B83] flex items-center gap-1.5">
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68655D] flex items-center gap-1.5">
                         <GitCommit className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
                         <span>Execution Milestones & Workflow</span>
                       </span>
-                      <span className="text-[9px] font-mono font-bold text-[#C7A55A] bg-[#C7A55A]/10 px-2 py-0.5 rounded-full uppercase tracking-wider">
+                      <span className="text-[9px] font-mono font-bold text-[#7B5812] bg-[#C7A55A]/15 px-2 py-0.5 rounded-full uppercase tracking-wider">
                         4 Checkpoints
                       </span>
                     </div>
@@ -643,7 +646,7 @@ export function Process() {
                               <span className="text-xs sm:text-[13px] font-bold text-[#171717] leading-tight">
                                 {item.title}
                               </span>
-                              <span className="text-[9px] font-mono text-[#C7A55A] font-semibold tracking-wider uppercase shrink-0">
+                              <span className="text-[9px] font-mono text-[#8F6817] font-semibold tracking-wider uppercase shrink-0">
                                 {item.step}
                               </span>
                             </div>
@@ -667,8 +670,10 @@ export function Process() {
                 <button
                   type="button"
                   onClick={handleInquiryFromModal}
+                  aria-label={`Start project inquiry from ${selectedStep.title}`}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 rounded-full bg-[#171717] text-[#FAF9F6] text-xs font-bold uppercase tracking-wider shadow-sm hover:bg-[#262626] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] focus-visible:ring-offset-2 shrink-0 cursor-pointer"
                 >
+                  <span>Start Your Project</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
                 </button>
               </div>

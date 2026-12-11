@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useReducedMotion, type Variants } from "framer-motion";
 import { siteConfig } from "@/lib/site";
+import { InstagramIcon } from "@/lib/logo";
 import { useSmoothScroll } from "@/lib/scroll";
 import {
   Mail,
@@ -46,25 +47,6 @@ interface FormErrors {
   phone?: string;
   service?: string;
   message?: string;
-}
-
-function InstagramIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </svg>
-  );
 }
 
 export function Contact() {
@@ -321,7 +303,7 @@ export function Contact() {
           >
             <motion.div variants={itemVariants} className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" />
-              <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#C7A55A]">
+              <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#8F6817]">
                 Start A Project
               </span>
               <span className="text-[#E6E1D7] hidden xs:inline">•</span>
@@ -377,8 +359,8 @@ export function Contact() {
           {/* Left Column: Direct Studio Channels & Pledge in Matching Luxury Card */}
           <div className="p-8 sm:p-10 md:p-12 rounded-3xl bg-[#FFFFFF] border border-[#E6E1D7] shadow-card flex flex-col justify-between h-full space-y-6">
             <div className="border-b border-[#E6E1D7] pb-4">
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] font-semibold text-[#C7A55A] flex items-center gap-1.5">
-                <Globe2 className="w-3.5 h-3.5" aria-hidden="true" />
+              <span className="text-[10px] font-mono uppercase tracking-[0.2em] font-semibold text-[#8F6817] flex items-center gap-1.5">
+                <Globe2 className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
                 Direct Channels
               </span>
               <h3 className="text-xl sm:text-2xl font-bold text-[#171717] mt-1">
@@ -397,12 +379,12 @@ export function Contact() {
                     <Mail className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div className="space-y-0.5 min-w-0 flex-1">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#8E8B83] font-semibold">
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
                       Primary Inquiries
                     </div>
                     <a
                       href={`mailto:${siteConfig.contact.email}`}
-                      className="text-xs sm:text-sm font-bold text-[#171717] hover:text-[#C7A55A] transition-colors break-all block truncate focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] rounded px-0.5"
+                      className="text-xs sm:text-sm font-bold text-[#171717] hover:text-[#8F6817] transition-colors break-all block truncate focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] rounded px-0.5"
                     >
                       {siteConfig.contact.email}
                     </a>
@@ -417,20 +399,20 @@ export function Contact() {
                     <Phone className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div className="space-y-0.5 min-w-0 flex-1">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#8E8B83] font-semibold">
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
                       Studio Lines (Voice & WhatsApp)
                     </div>
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs sm:text-sm font-bold text-[#171717]">
                       <a
                         href="tel:+919725874339"
-                        className="hover:text-[#C7A55A] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] rounded px-0.5"
+                        className="hover:text-[#8F6817] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] rounded px-0.5"
                       >
                         +91 97258 74339
                       </a>
                       <span className="text-[#E6E1D7] font-normal">•</span>
                       <a
                         href="tel:+919428885411"
-                        className="hover:text-[#C7A55A] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] rounded px-0.5"
+                        className="hover:text-[#8F6817] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] rounded px-0.5"
                       >
                         +91 94288 85411
                       </a>
@@ -446,7 +428,7 @@ export function Contact() {
                     <MapPin className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div className="space-y-0.5 min-w-0 flex-1">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#8E8B83] font-semibold">
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
                       Studio Headquarters
                     </div>
                     <div className="text-xs sm:text-sm font-bold text-[#171717]">
@@ -466,15 +448,15 @@ export function Contact() {
                     <InstagramIcon className="w-4 h-4" />
                   </div>
                   <div className="space-y-0.5 min-w-0 flex-1">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#8E8B83] font-semibold">
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
                       Instagram Visual Feed
                     </div>
                     <a
                       href={siteConfig.contact.instagram}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs sm:text-sm font-bold text-[#171717] hover:text-[#C7A55A] transition-colors inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] rounded px-0.5"
-                      aria-label="Instagram profile @motion_myth (opens in a new tab)"
+                      className="text-xs sm:text-sm font-bold text-[#171717] hover:text-[#8F6817] transition-colors inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] rounded px-0.5"
+                      aria-label="Instagram @motion_myth (opens in a new tab)"
                     >
                       <span>@motion_myth</span>
                       <ArrowUpRight className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
@@ -532,8 +514,8 @@ export function Contact() {
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-6" aria-label="Project Inquiry Form">
                   <div className="border-b border-[#E6E1D7] pb-4">
-                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] font-semibold text-[#C7A55A] flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] font-semibold text-[#8F6817] flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
                       Direct Project Brief
                     </span>
                     <h3 className="text-xl sm:text-2xl font-bold text-[#171717] mt-1">
@@ -573,7 +555,7 @@ export function Contact() {
                     {/* Name Field */}
                     <div className="space-y-1.5">
                       <label htmlFor="contact_name" className="block text-xs font-bold text-[#171717] tracking-wide uppercase font-mono">
-                        Your Name <span className="text-[#C7A55A]">*</span>
+                        Your Name <span className="text-[#8F6817]">*</span>
                       </label>
                       <input
                         id="contact_name"
@@ -604,7 +586,7 @@ export function Contact() {
                     {/* Email Field */}
                     <div className="space-y-1.5">
                       <label htmlFor="contact_email" className="block text-xs font-bold text-[#171717] tracking-wide uppercase font-mono">
-                        Email Address <span className="text-[#C7A55A]">*</span>
+                        Email Address <span className="text-[#8F6817]">*</span>
                       </label>
                       <input
                         id="contact_email"
@@ -637,7 +619,7 @@ export function Contact() {
                     {/* Phone Field */}
                     <div className="space-y-1.5">
                       <label htmlFor="contact_phone" className="block text-xs font-bold text-[#171717] tracking-wide uppercase font-mono">
-                        Phone / WhatsApp <span className="text-[#C7A55A]">*</span>
+                        Phone / WhatsApp <span className="text-[#8F6817]">*</span>
                       </label>
                       <input
                         id="contact_phone"
@@ -672,7 +654,7 @@ export function Contact() {
                         htmlFor="contact_service_btn"
                         className="block text-xs font-bold text-[#171717] tracking-wide uppercase font-mono"
                       >
-                        Discipline Focus <span className="text-[#C7A55A]">*</span>
+                        Discipline Focus <span className="text-[#8F6817]">*</span>
                       </label>
 
                       <button
@@ -695,11 +677,11 @@ export function Contact() {
                             : "border-[#E6E1D7] hover:border-[#C7A55A]/70 focus:border-[#C7A55A] focus:ring-2 focus:ring-[#C7A55A]/30"
                         }`}
                       >
-                        <span className={formData.service ? "font-bold text-[#171717]" : "text-[#8E8B83]"}>
+                        <span className={formData.service ? "font-bold text-[#171717]" : "text-[#68655D]"}>
                           {formData.service || "Select a service..."}
                         </span>
                         <ChevronDown
-                          className={`w-4 h-4 text-[#8E8B83] transition-transform duration-200 ${
+                          className={`w-4 h-4 text-[#68655D] transition-transform duration-200 ${
                             isDropdownOpen ? "rotate-180 text-[#C7A55A]" : ""
                           }`}
                           aria-hidden="true"
@@ -785,7 +767,7 @@ export function Contact() {
                   {/* Message Field */}
                   <div className="space-y-1.5">
                     <label htmlFor="contact_message" className="block text-xs font-bold text-[#171717] tracking-wide uppercase font-mono">
-                      Project Scope & Timeline <span className="text-[#C7A55A]">*</span>
+                      Project Scope & Timeline <span className="text-[#8F6817]">*</span>
                     </label>
                     <textarea
                       id="contact_message"
@@ -834,7 +816,7 @@ export function Contact() {
                     </button>
                   </div>
 
-                  <p className="text-[11px] text-center text-[#8E8B83] leading-relaxed">
+                  <p className="text-[11px] text-center text-[#68655D] leading-relaxed">
                     By submitting, your inquiry is securely dispatched directly to the MotionMyth Studios directors in Ahmedabad.
                   </p>
                 </form>

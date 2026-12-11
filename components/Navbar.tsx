@@ -34,11 +34,15 @@ export function Navbar() {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const scrolledRef = useRef(false);
 
-  // Synchronize scroll state with Lenis animation frames
+  // Synchronize scroll state with Lenis animation frames only when threshold crosses
   useLenis((lenis) => {
     const scrolled = lenis.scroll > 20;
-    setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
+    if (scrolledRef.current !== scrolled) {
+      scrolledRef.current = scrolled;
+      setIsScrolled(scrolled);
+    }
   });
 
   // Track active section via Intersection Observer
@@ -162,7 +166,6 @@ export function Navbar() {
             href="#home"
             onClick={(e) => handleNavClick(e, "#home")}
             className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] rounded-lg"
-            aria-label="MotionMyth Studios Home"
           >
             <Logo size="md" />
           </a>
@@ -245,7 +248,7 @@ export function Navbar() {
                 <a
                   href="#home"
                   onClick={(e) => handleNavClick(e, "#home")}
-                  aria-label="MotionMyth Studios Home"
+                  className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] rounded-lg"
                 >
                   <Logo size="md" />
                 </a>
@@ -291,7 +294,7 @@ export function Navbar() {
                           <span
                             className={cn(
                               "text-xs font-mono font-bold",
-                              isActive ? "text-[#C7A55A]" : "text-[#8E8B83]"
+                              isActive ? "text-[#8F6817]" : "text-[#68655D]"
                             )}
                           >
                             0{index + 1}
@@ -305,7 +308,7 @@ export function Navbar() {
                             >
                               {item.label}
                             </span>
-                            <span className="text-xs text-[#8E8B83] block">
+                            <span className="text-xs text-[#68655D] block">
                               {item.description}
                             </span>
                           </div>

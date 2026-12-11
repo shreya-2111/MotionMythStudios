@@ -1,24 +1,40 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useSmoothScroll } from "@/lib/scroll";
 
 const EMBLEM_PATH =
   "M689.1 130.2C689.1 242.3 689.1 353.4 689.1 466.1C641.9 437.5 595.6 409.5 548.4 380.9C548.4 420 548.4 458 548.4 496.3C415.4 496.3 282.9 496.3 150 496.3C150 364.3 150 232.5 150 100C282.8 100 415.5 100 548.6 100C548.7 101.4 548.9 102.8 548.9 104.3C548.8 140.1 548.8 176 548.5 211.8C548.5 213.9 547.2 216.7 545.6 218C533.6 227.2 521.3 236.1 508.6 245.5C508.5 243.6 508.3 242.2 508.3 240.8C508.3 208 508.2 175.1 508.4 142.3C508.4 137.8 507.1 136.7 502.8 136.7C401.1 136.8 299.5 136.7 197.8 136.7C195.8 136.7 193.9 136.7 191 136.7C191 141.2 191 145.1 191 149C191 246.3 191 343.7 191 441C191 444.8 191 448.7 190.9 452.5C190.8 455.5 192.1 456.6 195.1 456.6C201.6 456.5 208.1 456.6 214.6 456.6C309.9 456.5 405.3 456.5 500.6 456.4C509 456.4 508.4 457.5 508.4 448.6C508.4 420.8 508.3 392.9 508.1 365.1C508.1 361.5 509.1 359.4 512.2 357.5C523 350.9 533.7 344.2 544.3 337.1C547.1 335.2 548.8 336.3 551 337.6C578.3 353.9 605.6 370.3 632.9 386.6C637.8 389.6 642.8 392.4 648.5 395.7C648.5 332.3 648.5 269.9 648.5 206C601.4 241.5 555 276.3 508.4 311.4C481.4 293.8 454.4 276.2 426.4 258C426.4 261.7 426.4 264.1 426.4 266.5C426.4 302.8 426.4 339.2 426.5 375.5C426.5 379.2 425.5 381.5 422.3 383.7C410.5 391.7 399 400.1 386.6 408.9C386.6 334 386.6 259.8 386.6 185C392.8 189 398.7 192.8 404.6 196.7C437.4 218.1 470.2 239.5 502.8 261.1C506.5 263.5 508.9 263.8 512.7 260.9C554.2 229.3 595.7 197.7 637.5 166.5C654 153.9 671.4 142.5 689.1 130.2Z";
 
+function getStatusText(val: number) {
+  if (val <= 10) return "INITIALIZING STUDIO PIPELINE CORE...";
+  if (val <= 30) return "CALIBRATING 3D SPATIAL & CAMERA RIGS...";
+  if (val <= 50) return "INGESTING PBR SHADERS & PHOTOREAL LIGHTING...";
+  if (val <= 70) return "ORCHESTRATING MOTION & KINETIC GRAPHICS...";
+  if (val <= 85) return "COMPOSITING CINEMATIC VFX & 4K GRADES...";
+  return "STUDIO SUITE ONLINE • CREATIVE EXCELLENCE READY";
+}
+
 export function SplashScreen() {
   const shouldReduceMotion = useReducedMotion();
   const { lenis } = useSmoothScroll();
   const [isVisible, setIsVisible] = useState(true);
-  const [progress, setProgress] = useState(0);
+  const statusTextRef = useRef<HTMLSpanElement>(null);
+  const percentTextRef = useRef<HTMLSpanElement>(null);
+  const progressTrackRef = useRef<HTMLDivElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
 
-  // Lock scrolling when splash screen is active
+  // Lock scrolling when splash screen is active and ensure cleanup on unmount
   useEffect(() => {
     if (isVisible) {
       lenis?.stop();
       document.body.style.overflow = "hidden";
     }
+    return () => {
+      lenis?.start();
+      document.body.style.overflow = "";
+    };
   }, [isVisible, lenis]);
 
   // Only restore scrolling once the exit curtain has completely slid off screen
@@ -27,7 +43,7 @@ export function SplashScreen() {
     document.body.style.overflow = "";
   };
 
-  // Cinematic progress counter pacing (~4.4 seconds for luxurious pacing)
+  // Cinematic progress counter pacing (~5.5s) updated via refs to avoid 100x React re-renders
   useEffect(() => {
     if (!isVisible) return;
 
@@ -38,35 +54,53 @@ export function SplashScreen() {
       return () => clearTimeout(quickTimer);
     }
 
-    const duration = 5500; // 5.5 seconds for cinematic pacing with 2.5s silver sweep
+    const duration = 5500;
     const startTime = performance.now();
+    let maxPercent = 0;
+    let holdTimer: ReturnType<typeof setTimeout> | null = null;
+    let frameId = 0;
+
+    const applyProgress = (pct: number) => {
+      if (progressBarRef.current) {
+        progressBarRef.current.style.width = `${pct}%`;
+      }
+      if (percentTextRef.current) {
+        percentTextRef.current.textContent = `${String(pct).padStart(2, "0")}%`;
+      }
+      if (statusTextRef.current) {
+        statusTextRef.current.textContent = getStatusText(pct);
+      }
+      if (progressTrackRef.current) {
+        progressTrackRef.current.setAttribute("aria-valuenow", String(pct));
+      }
+    };
 
     const updateProgress = (currentTime: number) => {
       const elapsed = currentTime - startTime;
       const raw = Math.min(Math.max(elapsed / duration, 0), 1);
-
-      // Smooth Hermite smoothstep curve: S(t) = 3t^2 - 2t^3
-      // Mathematically guaranteed strictly monotonic (always increasing), continuous, and glitch-free
       const easeProgress = raw * raw * (3 - 2 * raw);
-
       const currentPercent = Math.min(100, Math.max(0, Math.round(easeProgress * 100)));
 
-      // Guarantee progress strictly moves forward without any backward drop, stutter, or replay
-      setProgress((prev) => Math.max(prev, currentPercent));
+      if (currentPercent > maxPercent) {
+        maxPercent = currentPercent;
+        applyProgress(maxPercent);
+      }
 
       if (raw < 1) {
-        requestAnimationFrame(updateProgress);
+        frameId = requestAnimationFrame(updateProgress);
       } else {
-        setProgress(100);
-        // Hold at 100% for 700ms so the completed logo and system status are fully appreciated
-        setTimeout(() => {
+        applyProgress(100);
+        holdTimer = setTimeout(() => {
           setIsVisible(false);
         }, 700);
       }
     };
 
-    const frameId = requestAnimationFrame(updateProgress);
-    return () => cancelAnimationFrame(frameId);
+    frameId = requestAnimationFrame(updateProgress);
+    return () => {
+      cancelAnimationFrame(frameId);
+      if (holdTimer) clearTimeout(holdTimer);
+    };
   }, [isVisible, shouldReduceMotion]);
 
   // Keyboard shortcut (Escape / Space / Enter) to skip
@@ -80,15 +114,6 @@ export function SplashScreen() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isVisible]);
-
-  const getStatusText = (val: number) => {
-    if (val <= 10) return "INITIALIZING STUDIO PIPELINE CORE...";
-    if (val <= 30) return "CALIBRATING 3D SPATIAL & CAMERA RIGS...";
-    if (val <= 50) return "INGESTING PBR SHADERS & PHOTOREAL LIGHTING...";
-    if (val <= 70) return "ORCHESTRATING MOTION & KINETIC GRAPHICS...";
-    if (val <= 85) return "COMPOSITING CINEMATIC VFX & 4K GRADES...";
-    return "STUDIO SUITE ONLINE • CREATIVE EXCELLENCE READY";
-  };
 
   return (
     <AnimatePresence mode="wait" onExitComplete={handleExitComplete}>
@@ -341,25 +366,28 @@ export function SplashScreen() {
           <div className="relative z-10 w-full max-w-md mx-auto flex flex-col items-center space-y-3">
             {/* Top Telemetry Row: Status & Live Counter */}
             <div className="w-full flex items-center justify-between text-[10px] sm:text-[11px] font-mono tracking-wider">
-              <span className="text-[#8E8B83] transition-colors">
-                {getStatusText(progress)}
+              <span ref={statusTextRef} className="text-[#8E8B83] transition-colors">
+                INITIALIZING STUDIO PIPELINE CORE...
               </span>
-              <span className="text-[#C7A55A] font-bold tabular-nums">
-                {String(progress).padStart(2, "0")}%
+              <span ref={percentTextRef} className="text-[#C7A55A] font-bold tabular-nums">
+                00%
               </span>
             </div>
 
             {/* Glowing Razor-Thin Progress Track */}
             <div
+              ref={progressTrackRef}
               className="w-full h-[2px] bg-white/10 rounded-full overflow-hidden relative"
               role="progressbar"
-              aria-valuenow={progress}
+              aria-label="MotionMyth Studios loading progress"
+              aria-valuenow={0}
               aria-valuemin={0}
               aria-valuemax={100}
             >
               <div
+                ref={progressBarRef}
                 className="h-full bg-gradient-to-r from-[#C7A55A]/40 via-[#FFF2D6] to-[#C7A55A] rounded-full shadow-[0_0_10px_rgba(199,165,90,0.85)] transition-[width] duration-75 ease-linear"
-                style={{ width: `${progress}%` }}
+                style={{ width: "0%" }}
               />
             </div>
 

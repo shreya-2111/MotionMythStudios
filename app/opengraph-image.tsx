@@ -148,8 +148,10 @@ export default async function Image() {
           }}
         >
           <span>{siteConfig.contact.email}</span>
-          <span style={{ color: "#C7A55A", fontWeight: 700 }}>
-            {siteConfig.url.replace(/^https?:\/\//, "")}
+          <span style={{ color: "#8F6817", fontWeight: 700 }}>
+            {siteConfig.isConfiguredDomain
+              ? siteConfig.url.replace(/^https?:\/\//, "")
+              : siteConfig.location.formatted}
           </span>
         </div>
       </div>

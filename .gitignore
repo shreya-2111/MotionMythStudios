@@ -54,4 +54,14 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-.vercel
+# local internal security, QA, SEO, and deployment reports
+CLEANUP_REPORT.md
+GIT_RELEASE_REVIEW.md
+PERFORMANCE_AUDIT.md
+POST_CLEANUP_SECURITY_REPORT.md
+PRODUCTION_DEPLOYMENT_CHECKLIST.md
+SECURITY_AUDIT.md
+SECURITY_FIXES.md
+SEO_AUDIT_REPORT.md
+UI_QA_REPORT.md
+VERCEL_DEPLOYMENT_READINESS.md

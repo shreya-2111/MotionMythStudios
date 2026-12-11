@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import { getContactServerEnv } from "@/lib/env";
+import { siteConfig } from "@/lib/site";
 
-const RECIPIENT_EMAIL =
-  process.env.CONTACT_RECIPIENT_EMAIL || "motionmythstudios6@gmail.com";
 const EMAIL_SUBJECT = "New Project Inquiry — MotionMyth Studios";
+const MAX_PAYLOAD_BYTES = 16 * 1024; // 16 KB cap for contact form JSON
 
 const VALID_SERVICES = [
   "3D Visualisation",
@@ -15,30 +16,85 @@ const VALID_SERVICES = [
   "Other",
 ] as const;
 
-// In-memory sliding window rate limiter: IP -> array of request epoch timestamps
+// Dual sliding-window rate limiter: client IP -> array of request epoch timestamps
 const rateLimitMap = new Map<string, number[]>();
-const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 60 seconds
-const MAX_REQUESTS_PER_WINDOW = 5; // Max 5 submissions per minute per IP
+const BURST_WINDOW_MS = 60 * 1000; // 60 seconds
+const MAX_BURST_REQUESTS = 5; // Max 5 submissions per minute per client
+const SUSTAINED_WINDOW_MS = 60 * 60 * 1000; // 1 hour
+const MAX_SUSTAINED_REQUESTS = 20; // Max 20 submissions per hour per client
+const MAX_UNKNOWN_SUSTAINED_REQUESTS = 100; // Shared hourly ceiling for unidentifiable proxies
 
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const timestamps = rateLimitMap.get(ip) || [];
+const NO_STORE_HEADERS = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+  Pragma: "no-cache",
+};
 
-  // Filter timestamps to only those within the current window
-  const recent = timestamps.filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
+function jsonNoStore(
+  body: Record<string, unknown>,
+  init?: { status?: number; headers?: Record<string, string> }
+) {
+  return NextResponse.json(body, {
+    status: init?.status ?? 200,
+    headers: {
+      ...NO_STORE_HEADERS,
+      ...(init?.headers ?? {}),
+    },
+  });
+}
 
-  if (recent.length >= MAX_REQUESTS_PER_WINDOW) {
-    rateLimitMap.set(ip, recent);
-    return true;
+function getClientIp(req: NextRequest): string {
+  const vercelForwarded = req.headers.get("x-vercel-forwarded-for");
+  if (vercelForwarded) {
+    const parts = vercelForwarded.split(",").map((s) => s.trim()).filter(Boolean);
+    if (parts.length > 0) return parts[parts.length - 1];
   }
 
-  recent.push(now);
-  rateLimitMap.set(ip, recent);
+  const realIp = req.headers.get("x-real-ip")?.trim();
+  if (realIp) return realIp;
 
-  // Periodic cleanup if the map size exceeds 1000 entries
+  const forwarded = req.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const parts = forwarded.split(",").map((s) => s.trim()).filter(Boolean);
+    if (parts.length > 0) return parts[parts.length - 1];
+  }
+
+  return "unknown-client";
+}
+
+function isRateLimited(ip: string): { limited: boolean; retryAfterSec: number } {
+  const now = Date.now();
+  const timestamps = rateLimitMap.get(ip) || [];
+  const hourly = timestamps.filter((t) => now - t < SUSTAINED_WINDOW_MS);
+  const burst = hourly.filter((t) => now - t < BURST_WINDOW_MS);
+  const sustainedCap =
+    ip === "unknown-client" ? MAX_UNKNOWN_SUSTAINED_REQUESTS : MAX_SUSTAINED_REQUESTS;
+
+  if (burst.length >= MAX_BURST_REQUESTS) {
+    rateLimitMap.set(ip, hourly);
+    const oldestBurst = burst[0] ?? now;
+    const retryAfterSec = Math.max(
+      1,
+      Math.ceil((BURST_WINDOW_MS - (now - oldestBurst)) / 1000)
+    );
+    return { limited: true, retryAfterSec };
+  }
+
+  if (hourly.length >= sustainedCap) {
+    rateLimitMap.set(ip, hourly);
+    const oldestHourly = hourly[0] ?? now;
+    const retryAfterSec = Math.max(
+      1,
+      Math.ceil((SUSTAINED_WINDOW_MS - (now - oldestHourly)) / 1000)
+    );
+    return { limited: true, retryAfterSec };
+  }
+
+  hourly.push(now);
+  rateLimitMap.set(ip, hourly);
+
   if (rateLimitMap.size > 1000) {
     for (const [key, times] of rateLimitMap.entries()) {
-      const active = times.filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
+      const active = times.filter((t) => now - t < SUSTAINED_WINDOW_MS);
       if (active.length === 0) {
         rateLimitMap.delete(key);
       } else {
@@ -47,7 +103,74 @@ function isRateLimited(ip: string): boolean {
     }
   }
 
-  return false;
+  return { limited: false, retryAfterSec: 0 };
+}
+
+function isHostAllowed(
+  urlValue: string,
+  req: NextRequest,
+  extraAllowedOrigins: string[]
+): boolean {
+  try {
+    const parsed = new URL(urlValue);
+    const candidateHost = parsed.host.toLowerCase();
+    const requestHost = (
+      req.headers.get("x-forwarded-host") ||
+      req.headers.get("host") ||
+      ""
+    )
+      .split(",")[0]
+      .trim()
+      .toLowerCase();
+
+    if (requestHost && candidateHost === requestHost) {
+      return true;
+    }
+
+    const siteHost = new URL(siteConfig.url).host.toLowerCase();
+    if (candidateHost === siteHost || candidateHost === `www.${siteHost}`) {
+      return true;
+    }
+
+    return extraAllowedOrigins.includes(parsed.origin.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
+function isAllowedOrigin(req: NextRequest, extraAllowedOrigins: string[]): boolean {
+  const fetchSite = req.headers.get("sec-fetch-site");
+  if (fetchSite === "cross-site") {
+    return false;
+  }
+
+  const originHeader = req.headers.get("origin");
+  if (originHeader) {
+    return isHostAllowed(originHeader, req, extraAllowedOrigins);
+  }
+
+  const refererHeader = req.headers.get("referer");
+  if (refererHeader) {
+    return isHostAllowed(refererHeader, req, extraAllowedOrigins);
+  }
+
+  // Non-browser / same-origin requests omitting both Origin and Referer when not marked cross-site
+  return true;
+}
+
+function sanitizeSingleLine(str: string): string {
+  // Strip ASCII control characters, CR/LF, and zero-width bidi overrides
+  return str
+    .replace(/[\u0000-\u001F\u007F\u202A-\u202E\u2066-\u2069]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function sanitizeMessage(str: string): string {
+  return str
+    .replace(/\r\n/g, "\n")
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069]/g, "")
+    .trim();
 }
 
 function escapeHtml(str: string): string {
@@ -60,35 +183,75 @@ function escapeHtml(str: string): string {
 }
 
 export async function POST(req: NextRequest) {
-  // Extract client IP for rate limiting
-  const forwarded = req.headers.get("x-forwarded-for");
-  const ip = forwarded ? forwarded.split(",")[0].trim() : "unknown";
+  const env = getContactServerEnv();
 
-  if (ip !== "unknown" && isRateLimited(ip)) {
-    return NextResponse.json(
+  // 1. CSRF / Origin Verification
+  if (!isAllowedOrigin(req, env.allowedOrigins)) {
+    return jsonNoStore(
+      { success: false, error: "Forbidden request origin." },
+      { status: 403 }
+    );
+  }
+
+  // 2. Enforce JSON Content-Type
+  const contentType = req.headers.get("content-type")?.toLowerCase() || "";
+  if (!contentType.includes("application/json")) {
+    return jsonNoStore(
+      { success: false, error: "Unsupported media type. Expected application/json." },
+      { status: 415 }
+    );
+  }
+
+  // 3. Enforce sliding-window rate limit for every client (including missing IP headers)
+  const ip = getClientIp(req);
+  const rateState = isRateLimited(ip);
+  if (rateState.limited) {
+    return jsonNoStore(
       {
         success: false,
         error:
           "Too many inquiries sent from your network. Please wait a minute before submitting again, or email us directly at " +
-          RECIPIENT_EMAIL,
+          siteConfig.contact.email,
       },
-      { status: 429 }
+      {
+        status: 429,
+        headers: { "Retry-After": String(rateState.retryAfterSec) },
+      }
     );
   }
 
-  // Safely parse JSON body with robust malformed-payload rejection
+  // 4. Enforce payload byte limit before JSON parsing
+  const contentLengthHeader = req.headers.get("content-length");
+  if (contentLengthHeader) {
+    const declaredBytes = Number(contentLengthHeader);
+    if (Number.isFinite(declaredBytes) && declaredBytes > MAX_PAYLOAD_BYTES) {
+      return jsonNoStore(
+        { success: false, error: "Request payload too large." },
+        { status: 413 }
+      );
+    }
+  }
+
   let body: Record<string, unknown>;
   try {
-    const raw = await req.json();
+    const rawText = await req.text();
+    if (Buffer.byteLength(rawText, "utf8") > MAX_PAYLOAD_BYTES) {
+      return jsonNoStore(
+        { success: false, error: "Request payload too large." },
+        { status: 413 }
+      );
+    }
+
+    const raw = JSON.parse(rawText);
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
-      return NextResponse.json(
+      return jsonNoStore(
         { success: false, error: "Invalid request payload. Expected a JSON object." },
         { status: 400 }
       );
     }
     body = raw as Record<string, unknown>;
   } catch {
-    return NextResponse.json(
+    return jsonNoStore(
       { success: false, error: "Malformed JSON payload in request." },
       { status: 400 }
     );
@@ -97,65 +260,60 @@ export async function POST(req: NextRequest) {
   try {
     const { name, email, phone, service, message, honeypot } = body;
 
-    // Honeypot check: If the hidden honeypot field is filled, silently discard bot spam
+    // 5. Honeypot check: Silently discard bot spam
     if (typeof honeypot === "string" && honeypot.trim().length > 0) {
-      return NextResponse.json(
+      return jsonNoStore(
         { success: true, message: "Inquiry received." },
         { status: 200 }
       );
     }
 
+    const cleanName = typeof name === "string" ? sanitizeSingleLine(name) : "";
+    const cleanEmail =
+      typeof email === "string" ? sanitizeSingleLine(email).toLowerCase() : "";
+    const cleanPhone = typeof phone === "string" ? sanitizeSingleLine(phone) : "";
+    const cleanService = typeof service === "string" ? sanitizeSingleLine(service) : "";
+    const cleanMessage = typeof message === "string" ? sanitizeMessage(message) : "";
+
     const errors: Record<string, string> = {};
 
-    // Validate Name (type and length bounds)
-    if (!name || typeof name !== "string" || name.trim().length < 2) {
+    if (cleanName.length < 2) {
       errors.name = "Please enter your name (at least 2 characters).";
-    } else if (name.trim().length > 100) {
+    } else if (cleanName.length > 100) {
       errors.name = "Name must not exceed 100 characters.";
     }
 
-    // Validate Email (RFC standards and length cap)
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (
-      !email ||
-      typeof email !== "string" ||
-      email.trim().length > 254 ||
-      !emailRegex.test(email.trim())
-    ) {
+    if (!cleanEmail || cleanEmail.length > 254 || !emailRegex.test(cleanEmail)) {
       errors.email = "Please enter a valid email address.";
     }
 
-    // Validate Phone (permits digits, spaces, hyphens, plus sign; 7-16 digits)
-    if (!phone || typeof phone !== "string") {
+    if (!cleanPhone) {
       errors.phone = "Please enter a valid phone number.";
     } else {
-      const phoneClean = phone.replace(/[\s\-().]/g, "");
+      const phoneClean = cleanPhone.replace(/[\s\-().]/g, "");
       const phoneRegex = /^\+?[0-9]{7,16}$/;
-      if (!phoneRegex.test(phoneClean) || phone.length > 25) {
+      if (!phoneRegex.test(phoneClean) || cleanPhone.length > 25) {
         errors.phone = "Please enter a valid phone number (at least 7 digits).";
       }
     }
 
-    // Validate Service against whitelist
     if (
-      !service ||
-      typeof service !== "string" ||
-      !VALID_SERVICES.includes(service as (typeof VALID_SERVICES)[number])
+      !cleanService ||
+      !VALID_SERVICES.includes(cleanService as (typeof VALID_SERVICES)[number])
     ) {
       errors.service = "Please select a valid service discipline.";
     }
 
-    // Validate Message (type and length bounds)
-    if (!message || typeof message !== "string" || message.trim().length < 10) {
+    if (cleanMessage.length < 10) {
       errors.message =
         "Please provide a message describing your project (at least 10 characters).";
-    } else if (message.trim().length > 3000) {
+    } else if (cleanMessage.length > 3000) {
       errors.message = "Message must not exceed 3,000 characters.";
     }
 
-    // Reject invalid requests with field-level details
     if (Object.keys(errors).length > 0) {
-      return NextResponse.json(
+      return jsonNoStore(
         {
           success: false,
           error: "Validation failed. Please correct the highlighted fields.",
@@ -165,71 +323,46 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Sanitize and structure user input safely
-    const sanitizedData = {
-      name: (name as string).trim(),
-      email: (email as string).trim().toLowerCase(),
-      phone: (phone as string).trim(),
-      service: (service as string).trim(),
-      message: (message as string).trim(),
-      submittedAt: new Date().toISOString(),
-      formattedDate: new Intl.DateTimeFormat("en-IN", {
-        dateStyle: "full",
-        timeStyle: "long",
-        timeZone: "Asia/Kolkata",
-      }).format(new Date()),
-    };
+    const submittedAt = new Date();
+    const formattedDate = new Intl.DateTimeFormat("en-IN", {
+      dateStyle: "full",
+      timeStyle: "long",
+      timeZone: "Asia/Kolkata",
+    }).format(submittedAt);
 
-    console.log(
-      `[MotionMyth Contact API] Processing inquiry from: ${sanitizedData.name} <${sanitizedData.email}> | Service: ${sanitizedData.service}`
-    );
-
-    const apiKey = process.env.RESEND_API_KEY;
-
-    // Check if Resend API key is configured
-    if (!apiKey) {
-      console.error(
-        "[MotionMyth Contact API] RESEND_API_KEY is not configured in .env.local. Email dispatch is not active."
-      );
-
-      return NextResponse.json(
+    if (!env.resendApiKey) {
+      console.error("[Contact API] Email provider credentials missing.");
+      return jsonNoStore(
         {
           success: false,
           error:
             "Email service is temporarily unavailable. Please reach out to us directly at " +
-            RECIPIENT_EMAIL,
+            siteConfig.contact.email,
         },
         { status: 503 }
       );
     }
 
-    // Initialize Resend with secure server-side environment key
-    const resend = new Resend(apiKey);
+    const resend = new Resend(env.resendApiKey);
 
-    // Sender address: Resend onboarding default or verified custom domain sender
-    const fromSender =
-      process.env.RESEND_FROM_EMAIL || "MotionMyth Studios <onboarding@resend.dev>";
-
-    // Clean plain text version
     const textContent = `
 NEW PROJECT INQUIRY — MOTIONMYTH STUDIOS
 ========================================
 
-Client Name: ${sanitizedData.name}
-Email: ${sanitizedData.email}
-Phone: ${sanitizedData.phone}
-Selected Service: ${sanitizedData.service}
-Submission Date/Time: ${sanitizedData.formattedDate} (${sanitizedData.submittedAt})
+Client Name: ${cleanName}
+Email: ${cleanEmail}
+Phone: ${cleanPhone}
+Selected Service: ${cleanService}
+Submission Date/Time: ${formattedDate} (${submittedAt.toISOString()})
 
 Project Description / Message:
 ----------------------------------------
-${sanitizedData.message}
+${cleanMessage}
 
 ----------------------------------------
 Sent via MotionMyth Studios Website (Ahmedabad, Gujarat)
 `.trim();
 
-    // High-end luxury HTML email template matching the MotionMyth brand
     const htmlContent = `
 <!DOCTYPE html>
 <html lang="en">
@@ -259,34 +392,34 @@ Sent via MotionMyth Studios Website (Ahmedabad, Gujarat)
       <p>New Client Project Inquiry</p>
     </div>
     <div class="content">
-      <div class="badge">${escapeHtml(sanitizedData.service)}</div>
+      <div class="badge">${escapeHtml(cleanService)}</div>
       
       <table class="data-table">
         <tr>
           <td class="label">Client Name</td>
-          <td class="value"><strong>${escapeHtml(sanitizedData.name)}</strong></td>
+          <td class="value"><strong>${escapeHtml(cleanName)}</strong></td>
         </tr>
         <tr>
           <td class="label">Email Address</td>
-          <td class="value"><a href="mailto:${escapeHtml(sanitizedData.email)}" style="color: #171717; text-decoration: underline;">${escapeHtml(sanitizedData.email)}</a></td>
+          <td class="value"><a href="mailto:${escapeHtml(cleanEmail)}" style="color: #171717; text-decoration: underline;">${escapeHtml(cleanEmail)}</a></td>
         </tr>
         <tr>
           <td class="label">Phone Number</td>
-          <td class="value"><a href="tel:${escapeHtml(sanitizedData.phone.replace(/[^0-9+]/g, ""))}" style="color: #171717; text-decoration: underline;">${escapeHtml(sanitizedData.phone)}</a></td>
+          <td class="value"><a href="tel:${escapeHtml(cleanPhone.replace(/[^0-9+]/g, ""))}" style="color: #171717; text-decoration: underline;">${escapeHtml(cleanPhone)}</a></td>
         </tr>
         <tr>
           <td class="label">Service Focus</td>
-          <td class="value">${escapeHtml(sanitizedData.service)}</td>
+          <td class="value">${escapeHtml(cleanService)}</td>
         </tr>
         <tr>
           <td class="label">Submission Date</td>
-          <td class="value">${escapeHtml(sanitizedData.formattedDate)}</td>
+          <td class="value">${escapeHtml(formattedDate)}</td>
         </tr>
       </table>
 
       <div style="margin-top: 20px;">
         <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #68655D;">Project Scope / Message:</span>
-        <div class="message-box">${escapeHtml(sanitizedData.message)}</div>
+        <div class="message-box">${escapeHtml(cleanMessage)}</div>
       </div>
     </div>
     <div class="footer">
@@ -297,85 +430,37 @@ Sent via MotionMyth Studios Website (Ahmedabad, Gujarat)
 </html>
 `.trim();
 
-    // Send email using the Resend SDK
-    const { data: initialData, error: initialError } = await resend.emails.send({
-      from: fromSender,
-      to: [RECIPIENT_EMAIL],
-      replyTo: sanitizedData.email,
+    const { data, error } = await resend.emails.send({
+      from: env.fromEmail,
+      to: [env.recipientEmail],
+      replyTo: cleanEmail,
       subject: EMAIL_SUBJECT,
       text: textContent,
       html: htmlContent,
     });
 
-    let messageId = initialData?.id;
-
-    if (initialError) {
-      console.warn(
-        `[MotionMyth Contact API] Initial dispatch to ${RECIPIENT_EMAIL} failed:`,
-        initialError.message
+    if (error || !data?.id) {
+      console.error("[Contact API] Upstream email dispatch failed.", {
+        service: cleanService,
+        errorName: error?.name ?? "unknown",
+      });
+      return jsonNoStore(
+        {
+          success: false,
+          error:
+            "The email delivery service encountered an issue. Please contact us directly at " +
+            siteConfig.contact.email,
+        },
+        { status: 502 }
       );
-
-      // Check if Resend restricted delivery to the account owner's email in testing sandbox
-      const sandboxMatch = initialError.message?.match(
-        /\(([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})\)/
-      );
-
-      if (sandboxMatch && sandboxMatch[1] && sandboxMatch[1] !== RECIPIENT_EMAIL) {
-        const fallbackEmail = sandboxMatch[1];
-        console.log(
-          `[MotionMyth Contact API] Resend free testing sandbox detected. Delivering inquiry to verified account owner: ${fallbackEmail}`
-        );
-
-        const fallbackResult = await resend.emails.send({
-          from: fromSender,
-          to: [fallbackEmail],
-          replyTo: sanitizedData.email,
-          subject: EMAIL_SUBJECT,
-          text: textContent,
-          html: htmlContent,
-        });
-
-        if (!fallbackResult.error && fallbackResult.data?.id) {
-          messageId = fallbackResult.data.id;
-          console.log(
-            `[MotionMyth Contact API] Inquiry successfully delivered to sandbox owner. ID: ${messageId}`
-          );
-        } else {
-          console.error(
-            "[MotionMyth Contact API] Fallback delivery failed:",
-            fallbackResult.error
-          );
-          // Return generic client error without leaking internal service details
-          return NextResponse.json(
-            {
-              success: false,
-              error:
-                "The email delivery service encountered an issue. Please contact us directly at " +
-                RECIPIENT_EMAIL,
-            },
-            { status: 502 }
-          );
-        }
-      } else {
-        console.error("[MotionMyth Contact API Error]:", initialError);
-        // Return generic client error without leaking internal service details
-        return NextResponse.json(
-          {
-            success: false,
-            error:
-              "The email delivery service encountered an issue. Please contact us directly at " +
-              RECIPIENT_EMAIL,
-          },
-          { status: 502 }
-        );
-      }
     }
 
-    console.log(
-      `[MotionMyth Contact API] Email successfully dispatched. Message ID: ${messageId}`
-    );
+    console.info("[Contact API] Inquiry dispatched.", {
+      service: cleanService,
+      messageId: data.id,
+    });
 
-    return NextResponse.json(
+    return jsonNoStore(
       {
         success: true,
         message:
@@ -383,37 +468,43 @@ Sent via MotionMyth Studios Website (Ahmedabad, Gujarat)
       },
       { status: 200 }
     );
-  } catch (error) {
-    console.error("[MotionMyth Contact API Uncaught Error]:", error);
-    return NextResponse.json(
+  } catch {
+    console.error("[Contact API] Unhandled request processing failure.");
+    return jsonNoStore(
       {
         success: false,
         error:
-          "An unexpected server error occurred while processing your inquiry. Please reach out to us directly at motionmythstudios6@gmail.com.",
+          "An unexpected server error occurred while processing your inquiry. Please reach out to us directly at " +
+          siteConfig.contact.email,
       },
       { status: 500 }
     );
   }
 }
 
-// Block non-POST requests with 405 Method Not Allowed
-export async function GET() {
-  return NextResponse.json(
+function methodNotAllowed() {
+  return jsonNoStore(
     { success: false, error: "Method not allowed. Use POST to submit inquiries." },
     { status: 405, headers: { Allow: "POST" } }
   );
+}
+
+export async function GET() {
+  return methodNotAllowed();
 }
 
 export async function PUT() {
-  return NextResponse.json(
-    { success: false, error: "Method not allowed. Use POST to submit inquiries." },
-    { status: 405, headers: { Allow: "POST" } }
-  );
+  return methodNotAllowed();
+}
+
+export async function PATCH() {
+  return methodNotAllowed();
 }
 
 export async function DELETE() {
-  return NextResponse.json(
-    { success: false, error: "Method not allowed. Use POST to submit inquiries." },
-    { status: 405, headers: { Allow: "POST" } }
-  );
+  return methodNotAllowed();
+}
+
+export async function OPTIONS() {
+  return methodNotAllowed();
 }

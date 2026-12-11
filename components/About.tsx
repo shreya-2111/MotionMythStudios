@@ -116,7 +116,7 @@ export function About() {
               {/* Eyebrow Label */}
               <motion.div variants={itemVariants} className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" />
-                <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#C7A55A]">
+                <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#8F6817]">
                   About The Studio
                 </span>
               </motion.div>
@@ -186,8 +186,8 @@ export function About() {
 
                 {/* Central Tagline Callout */}
                 <div className="space-y-3 py-2">
-                  <span className="text-xs font-mono text-[#C7A55A] uppercase tracking-widest font-semibold flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span className="text-xs font-mono text-[#8F6817] uppercase tracking-widest font-semibold flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
                     Studio Creed
                   </span>
                   <p className="font-serif italic text-2xl sm:text-3xl text-[#171717] tracking-tight leading-snug">

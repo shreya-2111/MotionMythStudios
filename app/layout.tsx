@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { siteConfig } from "@/lib/site";
 import { Navbar } from "@/components/Navbar";
@@ -22,16 +23,23 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
+const isPreviewDeployment = process.env.VERCEL_ENV === "preview";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  applicationName: siteConfig.name,
   title: {
     default: siteConfig.title,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  alternates: {
-    canonical: "/",
-  },
+  ...(isPreviewDeployment
+    ? {}
+    : {
+        alternates: {
+          canonical: "/",
+        },
+      }),
   keywords: [
     "MotionMyth Studios",
     "Creative Visual Studio",
@@ -54,80 +62,111 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
     siteName: siteConfig.name,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "MotionMyth Studios — Where Creativity Never Sleeps",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
-    creator: "@motion_myth",
+    images: ["/opengraph-image"],
   },
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
     ],
     shortcut: "/icon.svg",
-    apple: "/icon.svg",
+    apple: [
+      { url: "/apple-icon", sizes: "180x180", type: "image/png" },
+    ],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  robots: isPreviewDeployment
+    ? {
+        index: false,
+        follow: false,
+      }
+    : {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-video-preview": -1,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+        },
+      },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "@id": `${siteConfig.url}/#organization`,
-    name: siteConfig.name,
-    url: siteConfig.url,
-    logo: `${siteConfig.url}/opengraph-image`,
-    image: `${siteConfig.url}/opengraph-image`,
-    description: siteConfig.description,
-    slogan: siteConfig.tagline,
-    email: siteConfig.contact.email,
-    telephone: siteConfig.contact.phones.map((p) => `+91${p}`),
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: siteConfig.location.city,
-      addressRegion: siteConfig.location.state,
-      addressCountry: siteConfig.location.country,
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: siteConfig.location.geo.latitude,
-      longitude: siteConfig.location.geo.longitude,
-    },
-    sameAs: [siteConfig.contact.instagram],
-    founder: siteConfig.founders.map((f) => ({
-      "@type": "Person",
-      name: f.name,
-      jobTitle: f.role,
-    })),
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Visual Production Services",
-      itemListElement: siteConfig.services.map((s, index) => ({
-        "@type": "Offer",
-        position: index + 1,
-        itemOffered: {
-          "@type": "Service",
-          name: s.title,
-          description: s.description,
+    "@graph": [
+      {
+        "@type": ["Organization", "ProfessionalService"],
+        "@id": `${siteConfig.url}/#organization`,
+        name: siteConfig.name,
+        url: siteConfig.url,
+        logo: {
+          "@type": "ImageObject",
+          url: `${siteConfig.url}/opengraph-image`,
+          width: 1200,
+          height: 630,
         },
-      })),
-    },
+        image: `${siteConfig.url}/opengraph-image`,
+        description: siteConfig.description,
+        slogan: siteConfig.tagline,
+        email: siteConfig.contact.email,
+        telephone: siteConfig.contact.phones.map((p) => `+91${p}`),
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: siteConfig.location.city,
+          addressRegion: siteConfig.location.state,
+          addressCountry: siteConfig.location.country,
+        },
+        sameAs: [siteConfig.contact.instagram],
+        founder: siteConfig.founders.map((f) => ({
+          "@type": "Person",
+          name: f.name,
+          jobTitle: f.role,
+        })),
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Visual Production Services",
+          itemListElement: siteConfig.services.map((s, index) => ({
+            "@type": "Offer",
+            position: index + 1,
+            itemOffered: {
+              "@type": "Service",
+              name: s.title,
+              description: s.description,
+            },
+          })),
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteConfig.url}/#website`,
+        url: siteConfig.url,
+        name: siteConfig.name,
+        description: siteConfig.description,
+        inLanguage: "en",
+        publisher: {
+          "@id": `${siteConfig.url}/#organization`,
+        },
+      },
+    ],
   };
 
   return (
@@ -135,7 +174,10 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          nonce={nonce}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
         />
       </head>
       <body className="min-h-screen bg-[#FAF9F6] text-[#171717] font-sans antialiased selection:bg-[#E8D7A7] selection:text-[#171717]">
@@ -146,7 +188,7 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <SmoothScrollProvider>
+        <SmoothScrollProvider nonce={nonce}>
           <CustomCursor />
           <SplashScreen />
           <Navbar />
