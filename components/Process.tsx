@@ -568,10 +568,10 @@ export function Process() {
               {/* Modal Body - 2-Column Dashboard on lg: (Fits in one view!), scrollable only if screen is very short */}
               <div
                 data-lenis-prevent="true"
-                className="p-5 sm:p-6 md:p-7 overflow-y-auto overscroll-contain flex-1 space-y-6"
+                className="p-5 sm:p-6 md:p-7 overflow-y-auto overscroll-contain flex-1 space-y-5"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-start">
-                  {/* Left Column (5 cols on lg) - Overview, Client Input, Studio Handoff & Timeline */}
+                  {/* Left Column (5 cols on lg) - Overview, Client Input & Studio Handoff */}
                   <div className="lg:col-span-5 space-y-4">
                     {/* Stage Overview Paragraph */}
                     <div className="space-y-1.5">
@@ -596,8 +596,8 @@ export function Process() {
                       </div>
                     </div>
 
-                    {/* What Studio Delivers & Timeline */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 pt-3 border-t border-[#E6E1D7]">
+                    {/* What Studio Delivers */}
+                    <div className="pt-3 border-t border-[#E6E1D7]">
                       <div className="p-3 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 space-y-1">
                         <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
                           <FolderDown className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
@@ -605,16 +605,6 @@ export function Process() {
                         </div>
                         <p className="text-xs text-[#171717] leading-relaxed font-medium">
                           {selectedStep.deliverables}
-                        </p>
-                      </div>
-
-                      <div className="p-3 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 space-y-0.5">
-                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
-                          <Clock className="w-3 h-3 text-[#C7A55A]" aria-hidden="true" />
-                          <span>Typical Turnaround</span>
-                        </div>
-                        <p className="text-[11px] text-[#171717] leading-relaxed font-medium">
-                          {selectedStep.timeline}
                         </p>
                       </div>
                     </div>
@@ -657,6 +647,19 @@ export function Process() {
                         </div>
                       ))}
                     </div>
+                  </div>
+                </div>
+
+                {/* Typical Turnaround Full-Width Row across both columns */}
+                <div className="pt-4 border-t border-[#E6E1D7]">
+                  <div className="px-4 py-3 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4">
+                    <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold shrink-0">
+                      <Clock className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+                      <span>Typical Turnaround</span>
+                    </div>
+                    <p className="text-xs text-[#171717] leading-relaxed font-medium sm:text-right">
+                      {selectedStep.timeline}
+                    </p>
                   </div>
                 </div>
               </div>

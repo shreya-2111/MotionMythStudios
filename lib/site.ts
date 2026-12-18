@@ -33,6 +33,7 @@ export interface SiteConfig {
     email: string;
     phones: string[];
     instagram: string;
+    linkedin: string;
   };
   services: ServiceItem[];
 }
@@ -101,6 +102,7 @@ export const siteConfig: SiteConfig = {
     email: "motionmythstudios6@gmail.com",
     phones: ["9725874339", "9428885411"],
     instagram: "https://www.instagram.com/motion_myth/",
+    linkedin: "https://www.linkedin.com/company/motionmyth-studios/",
   },
   services: [
     {

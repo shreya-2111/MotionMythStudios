@@ -1,5 +1,5 @@
-import React from "react";
-import { SiUnrealengine, SiCinema4D } from "react-icons/si";
+import React, { useId } from "react";
+import { SiUnrealengine, SiTwinmotion } from "react-icons/si";
 
 // 1. Official Adobe After Effects Vector Mark
 function AfterEffectsLogo({ className = "w-10 h-10 sm:w-11 sm:h-11" }: { className?: string }) {
@@ -61,24 +61,6 @@ function PhotoshopLogo({ className = "w-10 h-10 sm:w-11 sm:h-11" }: { className?
   );
 }
 
-// 4. Official Adobe Illustrator Vector Mark
-function IllustratorLogo({ className = "w-10 h-10 sm:w-11 sm:h-11" }: { className?: string }) {
-  return (
-    <svg className={`${className} rounded-xl shadow-sm flex-shrink-0`} viewBox="0 0 250 250" fill="none" aria-hidden="true">
-      <rect width="250" height="250" rx="42.74" fill="#330000" />
-      <path
-        fill="#FF9A00"
-        d="M122.11 66.15h-37.41l-42.97 115.62h33.48l5.58-17.27h42.98l5.58 17.27h34.5l-41.73-115.62ZM102.27 135.65h-12.17l12.17-37.69 12.17 37.69h-12.17Z"
-      />
-      <rect x="168.12" y="90.74" width="30.98" height="91.03" fill="#FF9A00" />
-      <path
-        fill="#FF9A00"
-        d="M200.12 74.28c.09 8.49-6.78 14.49-16.5 14.41-9.73.08-16.59-5.92-16.5-14.41-.09-8.49 6.78-14.49,16.5-14.41 9.73-.08 16.59 5.92 16.5 14.41Z"
-      />
-    </svg>
-  );
-}
-
 // 5. Official Figma Full-Color Vector Mark
 function FigmaLogo({ className = "h-10 sm:h-11 w-auto" }: { className?: string }) {
   return (
@@ -92,27 +74,7 @@ function FigmaLogo({ className = "h-10 sm:h-11 w-auto" }: { className?: string }
   );
 }
 
-// 6. Official Adobe Animate / Animator Vector Mark
-function AnimateLogo({ className = "w-10 h-10 sm:w-11 sm:h-11" }: { className?: string }) {
-  return (
-    <svg className={`${className} rounded-xl shadow-sm flex-shrink-0`} viewBox="0 0 240 234" fill="none" aria-hidden="true">
-      <path
-        fill="#2C0000"
-        d="M42.5 0h155C221 0 240 19 240 42.5v149c0 23.5-19 42.5-42.5 42.5h-155C19 234 0 215 0 191.5v-149C0 19 19 0 42.5 0z"
-      />
-      <path
-        fill="#FF5C00"
-        d="m96.4 140h-37.2l-7.6 23.6c-.2.9-1 1.5-1.9 1.4h-18.8c-1.1 0-1.4-.6-1.1-1.8l32.2-92.3c.3-1 .6-1.9 1-3.1.4-2.1.6-4.3.6-6.5-.1-.5.3-1 .8-1.1h25.9c.7 0 1.2.3 1.3.8l36.5 102c.3 1.1 0 1.6-1 1.6h-20.9c-.7.1-1.4-.4-1.6-1.1l-8.2-24zm-31.4-19.9h25.4c-.6-2.1-1.4-4.6-2.3-7.2-.9-2.7-1.8-5.6-2.7-8.6-1-3.1-1.9-6.1-2.9-9.2s-1.9-6-2.7-8.9c-.8-2.8-1.5-5.4-2.2-7.8h-.2c-.9 4.3-2 8.6-3.4 12.9-1.5 4.8-3 9.8-4.6 14.8-1.3 5.1-2.9 9.8-4.4 14z"
-      />
-      <path
-        fill="#FF5C00"
-        d="M142 85h18v11.5c4-7.5 12-12.5 22-12.5 16 0 26 10 26 26v54h-19v-48c0-8.5-5.5-14-14-14-8.5 0-14 5.5-14 14v48h-19V85z"
-      />
-    </svg>
-  );
-}
-
-// 7. Official Blender 3D Vector Mark
+// 6. Official Blender 3D Vector Mark
 function BlenderLogo({ className = "w-12 h-10 sm:w-13 sm:h-11" }: { className?: string }) {
   return (
     <svg className={`${className} flex-shrink-0 drop-shadow-sm`} viewBox="0 0 256 208" fill="none" aria-hidden="true">
@@ -125,6 +87,30 @@ function BlenderLogo({ className = "w-12 h-10 sm:w-13 sm:h-11" }: { className?: 
   );
 }
 
+// 7. Canva Brand Mark
+function CanvaLogo({ className = "w-10 h-10 sm:w-11 sm:h-11" }: { className?: string }) {
+  const gradId = useId();
+  return (
+    <svg className={`${className} flex-shrink-0 drop-shadow-sm`} viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id={gradId} x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#00C4CC" />
+          <stop offset="52%" stopColor="#3B82F6" />
+          <stop offset="100%" stopColor="#7D2AE8" />
+        </linearGradient>
+      </defs>
+      <circle cx="24" cy="24" r="23" fill={`url(#${gradId})`} />
+      <path
+        d="M31.5 16.8C29.5 13.5 25.6 12.2 21.8 13.4C16.3 15.1 13.5 20.8 13.8 26.2C14.1 31.8 18.2 35.8 23.6 35.8C27.8 35.8 30.8 33.6 32.8 30.6"
+        stroke="#FFFFFF"
+        strokeWidth="4.4"
+        strokeLinecap="round"
+        fill="none"
+      />
+    </svg>
+  );
+}
+
 interface PlatformTool {
   id: string;
   name: string;
@@ -132,6 +118,21 @@ interface PlatformTool {
 }
 
 const PLATFORM_TOOLS: PlatformTool[] = [
+  {
+    id: "blender",
+    name: "Blender 3D",
+    renderLogo: () => <BlenderLogo />,
+  },
+  {
+    id: "unreal-engine",
+    name: "Unreal Engine",
+    renderLogo: () => <SiUnrealengine aria-hidden="true" className="w-10 h-10 sm:w-11 sm:h-11 text-[#171717] drop-shadow-sm" />,
+  },
+  {
+    id: "twinmotion",
+    name: "Twinmotion",
+    renderLogo: () => <SiTwinmotion aria-hidden="true" className="w-10 h-10 sm:w-11 sm:h-11 text-[#0088CC] drop-shadow-sm" />,
+  },
   {
     id: "after-effects",
     name: "Adobe After Effects",
@@ -148,38 +149,18 @@ const PLATFORM_TOOLS: PlatformTool[] = [
     renderLogo: () => <PhotoshopLogo />,
   },
   {
-    id: "illustrator",
-    name: "Adobe Illustrator",
-    renderLogo: () => <IllustratorLogo />,
+    id: "canva",
+    name: "Canva",
+    renderLogo: () => <CanvaLogo />,
   },
   {
     id: "figma",
     name: "Figma",
     renderLogo: () => <FigmaLogo />,
   },
-  {
-    id: "animator",
-    name: "Adobe Animator",
-    renderLogo: () => <AnimateLogo />,
-  },
-  {
-    id: "blender",
-    name: "Blender 3D",
-    renderLogo: () => <BlenderLogo />,
-  },
-  {
-    id: "unreal-engine",
-    name: "Unreal Engine",
-    renderLogo: () => <SiUnrealengine aria-hidden="true" className="w-10 h-10 sm:w-11 sm:h-11 text-[#171717] drop-shadow-sm" />,
-  },
-  {
-    id: "cinema-4d",
-    name: "Cinema 4D",
-    renderLogo: () => <SiCinema4D aria-hidden="true" className="w-10 h-10 sm:w-11 sm:h-11 text-[#0066FF] drop-shadow-sm" />,
-  },
 ];
 
-// Four duplicated sequences grouped into two identical halves (18 items per half)
+// Four duplicated sequences grouped into two identical halves (16 items per half)
 // guarantees seamless -50% translate3d looping with zero blank gaps on any screen width.
 const MARQUEE_COPIES = [0, 1, 2, 3] as const;
 

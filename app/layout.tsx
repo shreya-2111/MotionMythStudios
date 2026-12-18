@@ -135,7 +135,7 @@ export default async function RootLayout({
           addressRegion: siteConfig.location.state,
           addressCountry: siteConfig.location.country,
         },
-        sameAs: [siteConfig.contact.instagram],
+        sameAs: [siteConfig.contact.instagram, siteConfig.contact.linkedin],
         founder: siteConfig.founders.map((f) => ({
           "@type": "Person",
           name: f.name,

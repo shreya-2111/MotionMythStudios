@@ -36,6 +36,7 @@ interface ServiceData {
   icon: React.ComponentType<{ className?: string }>;
   tags: string[];
   capabilities: string[];
+  tools: string[];
   timeline: string;
 }
 
@@ -89,6 +90,7 @@ const servicesData: ServiceData[] = [
       "Lighting, Materials & Detailing",
       "3D Animations & Camera Walkthroughs",
     ],
+    tools: ["Blender", "Unreal Engine", "Twinmotion"],
     timeline: "Typically 1–3 weeks, depending on project size and requirements.",
   },
   {
@@ -140,6 +142,7 @@ const servicesData: ServiceData[] = [
       "2D & 3D Motion Animation",
       "Intro, Outro & Title Animations",
     ],
+    tools: ["Adobe After Effects", "Adobe Premiere Pro"],
     timeline: "Typically 1–2 weeks, depending on project size and requirements.",
   },
   {
@@ -191,6 +194,7 @@ const servicesData: ServiceData[] = [
       "Smooth Transitions & Visual Effects",
       "Sound Design & Colour Correction",
     ],
+    tools: ["Adobe After Effects", "Adobe Premiere Pro"],
     timeline: "Typically 3–7 business days, depending on video length and project requirements.",
   },
   {
@@ -243,6 +247,7 @@ const servicesData: ServiceData[] = [
       "Smoke, Fire & Special Effects",
       "Digital Effects & Scene Enhancement",
     ],
+    tools: ["Adobe After Effects", "Adobe Premiere Pro"],
     timeline: "Typically 1–4 weeks, depending on project size and complexity.",
   },
   {
@@ -294,6 +299,7 @@ const servicesData: ServiceData[] = [
       "Animated Text & Engaging Visuals",
       "Social Media Covers & Thumbnails",
     ],
+    tools: ["Adobe Photoshop", "Adobe After Effects", "Adobe Premiere Pro"],
     timeline: "Typically 2–4 business days, depending on content type and project requirements.",
   },
   {
@@ -345,6 +351,7 @@ const servicesData: ServiceData[] = [
       "Business Cards & Marketing Materials",
       "Custom Illustrations & Digital Graphics",
     ],
+    tools: ["Adobe Photoshop", "Canva", "Figma"],
     timeline: "Typically 3–7 business days, depending on project size and requirements.",
   },
 ];
@@ -679,10 +686,10 @@ export function Services() {
               {/* Modal Body - 2-Column Dashboard on lg: (Fits in one view!), scrollable only if screen is very short */}
               <div
                 data-lenis-prevent="true"
-                className="p-5 sm:p-6 md:p-7 overflow-y-auto overscroll-contain flex-1 space-y-6"
+                className="p-5 sm:p-6 md:p-7 overflow-y-auto overscroll-contain flex-1 space-y-5"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-start">
-                  {/* Left Column (5 cols on lg) - Overview, Scope, Deliverables & Turnaround */}
+                  {/* Left Column (5 cols on lg) - Overview, Scope & Tools */}
                   <div className="lg:col-span-5 space-y-4">
                     {/* In-depth Overview Paragraph */}
                     <div className="space-y-1.5">
@@ -712,16 +719,21 @@ export function Services() {
                       </div>
                     </div>
 
-                    {/* Typical Turnaround Detail */}
-                    <div className="pt-3 border-t border-[#E6E1D7]">
-                      <div className="p-3 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 space-y-0.5">
-                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
-                          <Clock className="w-3 h-3 text-[#C7A55A]" aria-hidden="true" />
-                          <span>Typical Turnaround</span>
-                        </div>
-                        <p className="text-[11px] text-[#171717] leading-relaxed font-medium">
-                          {selectedService.timeline}
-                        </p>
+                    {/* Tools & Software Used */}
+                    <div className="pt-3 border-t border-[#E6E1D7] space-y-2">
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68655D] flex items-center gap-1.5">
+                        <Layers className="w-3 h-3 text-[#C7A55A]" aria-hidden="true" />
+                        <span>Tools & Software</span>
+                      </span>
+                      <div className="flex flex-wrap gap-1.5">
+                        {selectedService.tools.map((tool) => (
+                          <span
+                            key={tool}
+                            className="px-2.5 py-1 rounded-md bg-[#FAF9F6] text-[11px] font-mono font-medium text-[#171717] border border-[#E6E1D7]"
+                          >
+                            {tool}
+                          </span>
+                        ))}
                       </div>
                     </div>
                   </div>
@@ -763,6 +775,19 @@ export function Services() {
                         </div>
                       ))}
                     </div>
+                  </div>
+                </div>
+
+                {/* Typical Turnaround Full-Width Row across both columns */}
+                <div className="pt-4 border-t border-[#E6E1D7]">
+                  <div className="px-4 py-3 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4">
+                    <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold shrink-0">
+                      <Clock className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+                      <span>Typical Turnaround</span>
+                    </div>
+                    <p className="text-xs text-[#171717] leading-relaxed font-medium sm:text-right">
+                      {selectedService.timeline}
+                    </p>
                   </div>
                 </div>
               </div>

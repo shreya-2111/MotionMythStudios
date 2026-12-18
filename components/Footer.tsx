@@ -251,29 +251,29 @@ export function Footer() {
                 <ArrowUpRight className="w-4 h-4 text-[#68655D] group-hover:text-[#C7A55A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" aria-hidden="true" />
               </a>
 
-              {/* LinkedIn Placeholder */}
-              <div
-                className="relative group/linkedin flex items-center justify-between p-3.5 min-h-[48px] rounded-xl border border-[#E6E1D7] bg-[#FAF9F6]/60 cursor-not-allowed select-none transition-all duration-200"
-                title="Official Company LinkedIn coming soon"
-                aria-label="LinkedIn profile coming soon"
+              {/* LinkedIn */}
+              <a
+                href={siteConfig.contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between p-3.5 min-h-[48px] rounded-xl border border-[#E6E1D7] bg-[#FAF9F6] hover:bg-white hover:border-[#C7A55A] transition-all duration-300 shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] focus-visible:ring-offset-2"
+                aria-label="LinkedIn MotionMyth Studios — Follow MotionMyth Studios (opens in new tab)"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#EAE6DD] flex items-center justify-center text-[#68655D]">
+                  <div className="w-8 h-8 rounded-lg bg-[#F3F0E8] flex items-center justify-center text-[#171717] group-hover:text-[#C7A55A] group-hover:bg-[#C7A55A]/10 transition-colors">
                     <LinkedInIcon className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-sm font-medium text-[#68655D] block leading-none">
+                    <span className="text-sm font-semibold text-[#171717] block leading-none">
                       LinkedIn
                     </span>
                     <span className="text-[11px] text-[#68655D] block mt-1">
-                      Company Profile Soon
+                      MotionMyth Studios
                     </span>
                   </div>
                 </div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#68655D] bg-[#EAE6DD] px-2 py-0.5 rounded font-semibold">
-                  Soon
-                </span>
-              </div>
+                <ArrowUpRight className="w-4 h-4 text-[#68655D] group-hover:text-[#C7A55A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>
