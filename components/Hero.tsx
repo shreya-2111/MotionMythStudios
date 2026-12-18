@@ -106,7 +106,8 @@ export function Hero() {
           {/* Studio Description & Manifesto Statement */}
           <motion.div variants={itemVariants} className="max-w-2xl">
             <p className="text-base sm:text-lg md:text-xl text-[#68655D] font-normal leading-relaxed">
-              We shape stories that linger in the mind. MotionMyth Studios brings imagination into tangible motion through high-fidelity 3D visualization, cinematic motion graphics, and deliberate visual design.
+              MotionMyth Studios is a creative studio driven by imagination, innovation, and visual excellence. 
+              We transform ideas into meaningful experiences through thoughtful creativity.
             </p>
           </motion.div>
 

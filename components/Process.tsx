@@ -47,36 +47,36 @@ const steps: ProcessStep[] = [
     headline: "01 — DISCOVER",
     description: "Understand the idea, audience and objective.",
     overview:
-      "Before laying down a single polygon or keyframe, we deconstruct your visual ambition, business goals, and audience psychology. Through targeted discovery and technical reviews, we eliminate ambiguity and establish a crystal-clear creative direction.",
+      "Every great project starts with a clear idea. We take time to understand your vision, goals, target audience, and project needs. This helps us plan the right direction before starting the creative work.",
     milestones: [
       {
-        step: "Milestone 01",
-        title: "Brief & Objective Deconstruction",
+        step: "Step 01",
+        title: "Understanding Your Goals",
         description:
-          "Defining key performance indicators, audience demographics, and core brand messaging.",
+          "We discuss your ideas, project goals, and what you want to achieve.",
       },
       {
-        step: "Milestone 02",
-        title: "Visual Benchmarking & Moodboard",
+        step: "Step 02",
+        title: "Research & Inspiration",
         description:
-          "Curating aesthetic references, lighting styles, color palettes, and textural benchmarks.",
+          "We explore references, creative ideas, and styles that match your vision.",
       },
       {
-        step: "Milestone 03",
-        title: "Technical Ingestion & CAD Audit",
+        step: "Step 03",
+        title: "Planning & Direction",
         description:
-          "Analyzing blueprints, 3D files, brand vector assets, and spatial constraints.",
+          "We decide the visual style, project scope, and overall creative direction.",
       },
       {
-        step: "Milestone 04",
-        title: "Scope & Milestone Alignment",
+        step: "Step 04",
+        title: "Project Planning",
         description:
-          "Establishing render checkpoints, revision loops, and the master production calendar.",
+          "We set the timeline, important steps, and project expectations.",
       },
     ],
-    clientInput: "Project brief, brand guidelines, CAD models or asset references, and target deadline.",
-    deliverables: "Comprehensive Creative Brief • Visual Research Deck • Production Calendar",
-    timeline: "Typically 2–4 business days",
+    clientInput: "Your project idea, references, brand details, requirements, and expected timeline.",
+    deliverables: "Project Brief • Creative Direction • Project Plan",
+    timeline: "Typically 2–4 business days.",
     icon: Compass,
   },
   {
@@ -86,36 +86,36 @@ const steps: ProcessStep[] = [
     headline: "02 — CREATE",
     description: "Develop the visual direction and concept.",
     overview:
-      "Translating strategic objectives into high-fidelity visual concepts. We author styleframes, cinematic color palettes, typography systems, and camera choreography. By testing visual hypotheses early through animatics, we lock in creative vision before multi-pass rendering.",
+      "Once the direction is clear, we start turning your ideas into visual concepts. We explore different styles, layouts, colours, and creative approaches to build a strong foundation for your project.",
     milestones: [
       {
-        step: "Milestone 01",
-        title: "Styleframes & Visual Benchmarks",
+        step: "Step 01",
+        title: "Initial Concepts",
         description:
-          "Crafting full-resolution still frames defining exact lighting, texture, and visual fidelity.",
+          "We create the first set of ideas and visual concepts for your project.",
       },
       {
-        step: "Milestone 02",
-        title: "Storyboard & Narrative Arc",
+        step: "Step 02",
+        title: "Design & Storyboard",
         description:
-          "Sequencing scene transitions, emotional beats, kinetic typography, and narrative pacing.",
+          "We plan the layouts, scenes, colours, and overall visual style.",
       },
       {
-        step: "Milestone 03",
-        title: "3D Camera Choreography",
+        step: "Step 03",
+        title: "Creative Development",
         description:
-          "Mapping focal lengths, lens distortion, camera flythroughs, and dynamic perspective.",
+          "We develop the selected concept into a more detailed design or preview.",
       },
       {
-        step: "Milestone 04",
-        title: "Low-Res 3D Animatic",
+        step: "Step 04",
+        title: "Client Review & Approval",
         description:
-          "Testing timing rhythm, music synchronization, and motion dynamics with preview renders.",
+          "We share the progress, collect your feedback, and finalise the creative direction.",
       },
     ],
-    clientInput: "Feedback on styleframe options and sign-off on storyboard / animatic pacing.",
-    deliverables: "Approved Styleframe Pack • Storyboard Sequence • Timed 3D Preview Animatic",
-    timeline: "Typically 3–7 business days",
+    clientInput: "Your feedback on initial designs, creative concepts, and project direction.",
+    deliverables: "Creative Concepts • Design Preview • Approved Project Direction",
+    timeline: "Typically 3–7 business days.",
     icon: Lightbulb,
   },
   {
@@ -125,36 +125,36 @@ const steps: ProcessStep[] = [
     headline: "03 — CRAFT",
     description: "Design, animate, edit and refine.",
     overview:
-      "The core engine of MotionMyth Studios. Our lead visual artists and technical directors execute the approved creative blueprint with uncompromising rigor. Every quad bevel, physical material shader, simulated dynamic, and sound marker is sculpted to international standards.",
+      "This is where ideas take shape. Our creative team works on the main production, focusing on quality, detail, and consistency. We keep you updated throughout the process so your project stays on the right track.",
     milestones: [
       {
-        step: "Milestone 01",
-        title: "Precision 3D Modeling & Assembly",
+        step: "Step 01",
+        title: "Main Production",
         description:
-          "Authoring quad-based structural geometry, product details, and environmental environments.",
+          "We start building and developing the approved concept.",
       },
       {
-        step: "Milestone 02",
-        title: "PBR Shading & Environmental Lighting",
+        step: "Step 02",
+        title: "Design & Development",
         description:
-          "Authoring photorealistic micro-surface materials, procedural roughness, and ray-traced lighting.",
+          "We work on the details, visuals, animation, and other creative elements.",
       },
       {
-        step: "Milestone 03",
-        title: "Kinetic Animation & VFX Simulation",
+        step: "Step 03",
+        title: "Quality Check",
         description:
-          "Executing smooth easing curves, fluid dynamics, particles, and invisible visual effects.",
+          "We review the work and make sure everything looks and works as expected.",
       },
       {
-        step: "Milestone 04",
-        title: "Bespoke Sound Design & Audio Mix",
+        step: "Step 04",
+        title: "Progress Review",
         description:
-          "Layering Foley, risers, impacts, and syncing kinetic cuts to musical arrangements.",
+          "We share updates, collect feedback, and make the required improvements.",
       },
     ],
-    clientInput: "Review of mid-point progress render checkpoints and minor creative notes.",
-    deliverables: "High-Fidelity Work-in-Progress Checkpoints • Intermediate Composite Passes",
-    timeline: "Typically 1–3 weeks depending on asset count and scene scale",
+    clientInput: "Feedback on work-in-progress previews and any final creative changes.",
+    deliverables: "Work-in-Progress Preview • Production Updates • Final Creative Draft",
+    timeline: "Typically 1–3 weeks, depending on project size and requirements.",
     icon: Palette,
   },
   {
@@ -164,36 +164,36 @@ const steps: ProcessStep[] = [
     headline: "04 — DELIVER",
     description: "Turn the final vision into something memorable.",
     overview:
-      "The transformative final phase where exceptional craft becomes an enduring brand asset. We execute high-sample GPU multi-pass ray-tracing, DaVinci Resolve color grading, multi-platform aspect ratio slicing, and complete archival master file handoff.",
+      "The final step is all about bringing everything together. We complete the final edits, review the project, and prepare the files for delivery. Our goal is to make sure you receive quality work that is ready to use.",
     milestones: [
       {
-        step: "Milestone 01",
-        title: "Master 4K Multi-Pass GPU Rendering",
+        step: "Step 01",
+        title: "Final Review",
         description:
-          "Rendering full-resolution multi-pass EXR layers (diffuse, reflections, AO, depth, normals).",
+          "We carefully check the complete project before delivery.",
       },
       {
-        step: "Milestone 02",
-        title: "DaVinci Color Grading & Optical Polish",
+        step: "Step 02",
+        title: "Final Improvements",
         description:
-          "Shot-by-shot color balancing, film grain matching, and subtle lens flare grading.",
+          "We make the agreed changes and complete the finishing touches.",
       },
       {
-        step: "Milestone 03",
-        title: "Multi-Platform Aspect Ratio Slicing",
+        step: "Step 03",
+        title: "File Preparation",
         description:
-          "Optimizing bespoke cuts for 16:9 widescreen, 9:16 vertical reels, 1:1 square, and web.",
+          "We prepare the final files in the required formats and sizes.",
       },
       {
-        step: "Milestone 04",
-        title: "Archival Asset Packaging & Handoff",
+        step: "Step 04",
+        title: "Project Delivery",
         description:
-          "Lossless packaging of master files, transparent sequences, and project archive transfer.",
+          "We share all approved files and complete the project handover.",
       },
     ],
-    clientInput: "Final sign-off on master deliverable cut.",
-    deliverables: "4K Master Video & Renders • ProRes Masters • Social Cuts • Clean Archival Pack",
-    timeline: "Typically 2–4 business days post-final approval",
+    clientInput: "Final feedback and approval before project delivery.",
+    deliverables: "Final Project Files • High-Quality Exports • Complete Delivery Package",
+    timeline: "Typically 2–4 business days after final approval.",
     icon: Sparkles,
   },
 ];
@@ -541,7 +541,7 @@ export function Process() {
                       </span>
                       <span className="w-1 h-1 rounded-full bg-[#C7A55A]" />
                       <span className="text-[10px] font-mono uppercase tracking-[0.18em] font-semibold text-[#8F6817]">
-                        {selectedStep.code} • Creative Methodology
+                        {`PHASE ${selectedStep.number} • Creative Process`}
                       </span>
                     </div>
                     <h3
@@ -576,7 +576,7 @@ export function Process() {
                     {/* Stage Overview Paragraph */}
                     <div className="space-y-1.5">
                       <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68655D] block">
-                        Phase Objective & Scope
+                        Phase Overview
                       </span>
                       <p className="text-xs sm:text-[13px] text-[#68655D] leading-relaxed">
                         {selectedStep.overview}
@@ -625,7 +625,7 @@ export function Process() {
                     <div className="flex items-center justify-between pb-1.5 border-b border-[#E6E1D7]">
                       <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68655D] flex items-center gap-1.5">
                         <GitCommit className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
-                        <span>Execution Milestones & Workflow</span>
+                        <span>4-Step Project Workflow</span>
                       </span>
                       <span className="text-[9px] font-mono font-bold text-[#7B5812] bg-[#C7A55A]/15 px-2 py-0.5 rounded-full uppercase tracking-wider">
                         4 Checkpoints

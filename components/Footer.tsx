@@ -281,14 +281,11 @@ export function Footer() {
         {/* LAYER 2 — Bottom Copyright & Legal Strip */}
         <div className="pt-8 border-t border-[#E6E1D7] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#68655D]">
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" aria-hidden="true" />
             <p>© 2026 MotionMyth Studios. All rights reserved.</p>
           </div>
 
           <div className="flex items-center gap-6 text-[11px] font-mono uppercase tracking-wider">
-            <span>Where Creativity Never Sleeps</span>
-            <span>•</span>
-            <span>Ahmedabad, India</span>
+            <span> Design & develop by SHREYA RAVAL. </span>
           </div>
         </div>
       </div>

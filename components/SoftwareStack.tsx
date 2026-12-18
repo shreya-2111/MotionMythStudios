@@ -193,7 +193,7 @@ export function SoftwareStack() {
         <div className="flex items-center justify-center gap-2 text-center">
           <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" aria-hidden="true" />
           <p className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.2em] text-[#68655D]">
-            Creative Platforms &bull; Motion &bull; 3D Production Pipeline
+            Creative Platforms
           </p>
           <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" aria-hidden="true" />
         </div>

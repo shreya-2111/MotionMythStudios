@@ -29,6 +29,7 @@ interface ServiceData {
   number: string;
   id: string;
   title: string;
+  inquiryValue?: string;
   description: string;
   overview: string;
   roadmap: RoadmapStep[];
@@ -46,49 +47,49 @@ const servicesData: ServiceData[] = [
     description:
       "Transform concepts into immersive 3D experiences through detailed modelling, environments, lighting and rendering.",
     overview:
-      "We transform architectural concepts, complex engineering designs, and luxury consumer products into photorealistic and stylized 3D imagery. Utilizing physically based rendering engines, custom shaders, and cinematic lighting setups, we construct tangible visual worlds that communicate value before physical production begins.",
+      "We turn ideas, designs, and concepts into realistic 3D visuals. From buildings and interiors to products and creative concepts, we create detailed visuals that help people see and understand ideas before they become real.",
     roadmap: [
       {
-        step: "Phase 01",
-        title: "Brief & Blueprint Ingestion",
+        step: "Step 01",
+        title: "Understanding the Project",
         description:
-          "Analyzing CAD geometry, architectural blueprints, moodboards, and camera angles.",
+          "We discuss your ideas, requirements, references, and project goals.",
       },
       {
-        step: "Phase 02",
-        title: "Precision 3D Modeling",
+        step: "Step 02",
+        title: "3D Modelling",
         description:
-          "Authoring quad-based structural geometry with exact physical scale and scene composition.",
+          "We create the basic 3D structure based on your designs and references.",
       },
       {
-        step: "Phase 03",
-        title: "PBR Texturing & Shading",
+        step: "Step 03",
+        title: "Materials & Textures",
         description:
-          "Authoring physically based materials, procedural roughness, and realistic micro-surface detail.",
+          "We add colours, materials, textures, and realistic details.",
       },
       {
-        step: "Phase 04",
-        title: "Cinematic Lighting Setup",
+        step: "Step 04",
+        title: "Lighting & Camera Setup",
         description:
-          "Simulating daylight atmospheres, studio lighting rigs, reflections, and optical depth-of-field.",
+          "We set up lighting, camera angles, and the overall scene.",
       },
       {
-        step: "Phase 05",
-        title: "Master 4K Multi-Pass Rendering",
+        step: "Step 05",
+        title: "Final Rendering & Delivery",
         description:
-          "High-sample GPU ray-tracing, multi-pass EXR output, subtle optical grading, and master deliverable export.",
+          "We create the final high-quality visuals and deliver the completed work.",
       },
     ],
     icon: Box,
     tags: ["Spatial Environments", "Product CGI", "Architectural Depth", "Photoreal Lighting"],
     capabilities: [
-      "Photorealistic Product Rendering & Exploded Assemblies",
-      "Architectural & Interior Spatial Visualisation",
-      "PBR Texturing, Custom Shading & Environmental Lighting",
-      "Hard-Surface Precision & Organic 3D Modeling",
-      "Cinematic 3D Camera Flythroughs & Turntable Sequences",
+      "Realistic 3D Product Visuals",
+      "Architectural & Interior Visualisation",
+      "3D Modelling & Texturing",
+      "Lighting, Materials & Detailing",
+      "3D Animations & Camera Walkthroughs",
     ],
-    timeline: "Typically 1–3 weeks depending on asset detail and scene scale.",
+    timeline: "Typically 1–3 weeks, depending on project size and requirements.",
   },
   {
     number: "02",
@@ -97,49 +98,49 @@ const servicesData: ServiceData[] = [
     description:
       "Bring ideas to life through engaging animation, typography, transitions and dynamic visual storytelling.",
     overview:
-      "We give life to brands, data systems, and narratives through kinetic typography, fluid vector animation, and expressive design. From high-impact brand launch idents to broadcast graphic packages and interactive interface motion, we choreograph visual rhythm that captivates and informs.",
+      "We bring ideas to life through movement, creativity, and visual storytelling. From animated brand visuals to engaging promotional videos, we create motion that captures attention, communicates ideas, and makes every story more memorable.",
     roadmap: [
       {
-        step: "Phase 01",
-        title: "Creative Direction & Script",
+        step: "Step 01",
+        title: "Concept & Planning",
         description:
-          "Establishing script pacing, visual metaphors, kinetic tone, and brand identity alignment.",
+          "Understanding your ideas, goals, references, and creative direction.",
       },
       {
-        step: "Phase 02",
-        title: "Styleframes & Design Boards",
+        step: "Step 02",
+        title: "Storyboard & Design",
         description:
-          "Designing high-fidelity styleframes defining typography systems, color palettes, and graphic assets.",
+          "Planning scenes, visual elements, colours, and animation styles.",
       },
       {
-        step: "Phase 03",
-        title: "Kinetic Animation & Motion",
+        step: "Step 03",
+        title: "Animation & Motion",
         description:
-          "Animating vector elements and typography using custom velocity curves and seamless transitions.",
+          "Bringing designs to life with smooth animations and creative transitions.",
       },
       {
-        step: "Phase 04",
-        title: "Audio Foley & Sound Design",
+        step: "Step 04",
+        title: "Sound & Final Touches",
         description:
-          "Layering custom audio Foley, risers, sub-bass impacts, and syncing cuts precisely to the score.",
+          "Adding music, sound effects, and final visual improvements.",
       },
       {
-        step: "Phase 05",
-        title: "Multi-Format Master Export",
+        step: "Step 05",
+        title: "Final Edit & Delivery",
         description:
-          "Exporting ProRes broadcast masters, vertical 9:16 cuts, and lightweight Lottie/JSON web animations.",
+          "Reviewing the animation and delivering the final video in the required format.",
       },
     ],
     icon: Sparkles,
     tags: ["Kinetic Typography", "Visual Idents", "2D/3D Animation", "Title Sequences"],
     capabilities: [
-      "Kinetic Typography & Dynamic Lyric Systems",
-      "Brand Idents, Animated Logos & Visual Identity Systems",
-      "Product Feature Overlays & Explainer Visuals",
-      "Hybrid 2D/3D Vector & Cel Animation",
-      "Broadcast Motion Packages & Title Sequences",
+      "Animated Typography & Text Effects",
+      "Logo Animation & Brand Visuals",
+      "Promotional & Explainer Videos",
+      "2D & 3D Motion Animation",
+      "Intro, Outro & Title Animations",
     ],
-    timeline: "Typically 1–2 weeks for focused motion packages.",
+    timeline: "Typically 1–2 weeks, depending on project size and requirements.",
   },
   {
     number: "03",
@@ -148,100 +149,101 @@ const servicesData: ServiceData[] = [
     description:
       "Turn raw footage into polished stories through professional editing, pacing, transitions, sound and visual treatment.",
     overview:
-      "We sculpt raw cinematic footage into cohesive, emotionally resonant stories. Leveraging narrative pacing, multi-layered sound design, dynamic transitions, and DaVinci Resolve color grading, our edits elevate commercial films, documentaries, brand manifestos, and high-production social visuals.",
+      "We turn raw footage into engaging videos that tell a story. From brand films and promotional videos to social media content, we focus on smooth editing, creative transitions, clear visuals, and the right music to make every video stand out.",
     roadmap: [
       {
-        step: "Phase 01",
-        title: "Ingestion & Multi-Cam Sync",
+        step: "Step 01",
+        title: "Footage Review",
         description:
-          "Organizing raw camera footage, multi-track audio synchronization, and selecting golden visual moments.",
+          "We review your footage, understand your goals, and select the best clips.",
       },
       {
-        step: "Phase 02",
-        title: "Story Assembly & Rough Cut",
+        step: "Step 02",
+        title: "Story & Rough Cut",
         description:
-          "Laying down foundational narrative timeline, testing pacing rhythm, emotional beats, and dialogue clarity.",
+          "We arrange the clips in the right order to create a clear and engaging story.",
       },
       {
-        step: "Phase 03",
-        title: "Dynamic Pacing & Transitions",
+        step: "Step 03",
+        title: "Editing & Transitions",
         description:
-          "Refining invisible match cuts, subtle speed ramps, J/L audio cuts, and kinetic visual punctuation.",
+          "We add smooth cuts, creative transitions, text, and visual effects.",
       },
       {
-        step: "Phase 04",
-        title: "Sound Mastering & Ambience",
+        step: "Step 04",
+        title: "Sound & Colour",
         description:
-          "Balancing dialogue, applying background score ducking, and layering rich atmospheric sound design.",
+          "We improve video colours, adjust audio, and add suitable music and sound effects.",
       },
       {
-        step: "Phase 05",
-        title: "DaVinci Color & 4K Export",
+        step: "Step 05",
+        title: "Final Edit & Delivery",
         description:
-          "Shot-to-shot color balance, skin tone isolation, creative LUT authoring, and master ProRes export.",
+          "We review the final video, make the required changes, and deliver it in your preferred format.",
       },
     ],
     icon: Video,
     tags: ["Commercial Pacing", "Sound Design", "Color Grading", "Narrative Rhythm"],
     capabilities: [
-      "Narrative Structuring, Dramatic Arc & Rhythm Design",
-      "Advanced Sound Mixing, Foley, SFX & Audio Mastering",
-      "Cinematic Color Correction & Grading (DaVinci Resolve)",
-      "Seamless Match Cuts, Speed Ramping & Invisible Transitions",
-      "Multi-Camera Syncing & Dialogue Polish",
+      "Professional Video Editing & Storytelling",
+      "Reels, Shorts & Social Media Videos",
+      "Promotional & Brand Videos",
+      "Smooth Transitions & Visual Effects",
+      "Sound Design & Colour Correction",
     ],
-    timeline: "Typically 3–7 business days per film cut.",
+    timeline: "Typically 3–7 business days, depending on video length and project requirements.",
   },
   {
     number: "04",
     id: "vfx",
-    title: "VFX",
+    title: "Visual Effects (VFX)",
+    inquiryValue: "VFX",
     description:
       "Create visual experiences beyond reality through compositing, effects and cinematic visual enhancements.",
     overview:
-      "We dissolve the boundary between live-action footage and imagination. Our visual effects pipeline encompasses precision 3D camera tracking, node-based compositing, screen replacements, green-screen cleanups, and procedural simulations (fire, smoke, debris, magic, atmosphere) that integrate seamlessly into real-world plates.",
+      "We add creative effects to videos and bring imagination into reality. From removing unwanted objects to adding digital elements, smoke, fire, and other visual effects, we make every scene look more realistic, engaging, and visually impressive.",
     roadmap: [
       {
-        step: "Phase 01",
-        title: "Plate Prep & Camera Tracking",
+        step: "Step 01",
+        title: "Footage Review",
         description:
-          "Lens distortion grid analysis, optical camera solving, and establishing ground plane 3D coordinates.",
+          "We review your footage and understand the effects needed for each scene.",
       },
       {
-        step: "Phase 02",
-        title: "Rotoscoping, Keying & Cleanup",
+        step: "Step 02",
+        title: "Scene Preparation",
         description:
-          "Precision edge extraction on green screens, tracking marker paint-out, and plate reconstruction.",
+          "We prepare the footage, remove unwanted elements, and set up the scenes.",
       },
       {
-        step: "Phase 03",
-        title: "CGI Asset & Spatial Integration",
+        step: "Step 03",
+        title: "Visual Effects Creation",
         description:
-          "Positioning 3D geometry into filmed footage with matching shadows, ambient bounce, and lens perspective.",
+          "We add digital elements, backgrounds, and creative effects to the footage.",
       },
       {
-        step: "Phase 04",
-        title: "Dynamic Particles & Simulations",
+        step: "Step 04",
+        title: "Effects & Scene Matching",
         description:
-          "Simulating smoke, fire, fluid dynamics, sparks, and atmospheric depth reacting to scene physics.",
+          "We adjust lighting, colours, shadows, and details to make everything look natural.",
       },
       {
-        step: "Phase 05",
-        title: "Node Compositing & Grain Match",
+        step: "Step 05",
+        title: "Final Composition & Delivery",
         description:
-          "Depth-of-field blending, edge color bleeding, chromatic aberration, optical grain sync, and master composite.",
+          "We combine all elements, review the final result, and deliver the completed video.",
       },
     ],
     icon: Flame,
     tags: ["Visual Compositing", "CGI Integration", "Digital Cleanup", "Cinematic Effects"],
     capabilities: [
-      "3D Camera Matchmoving & Object Tracking",
-      "Multi-Layer Node-based Compositing & Green Screen Keying",
-      "Procedural Simulations (Atmospherics, Fluid, Particles, Smoke)",
-      "Rig Removal, Screen Replacement & Digital Plate Cleanup",
-      "Photorealistic CGI Element Integration into Live Plates",
+      "Green Screen Editing & Background Removal",
+      "Object Removal & Scene Cleanup",
+      "3D Elements & Visual Integration",
+      "Smoke, Fire & Special Effects",
+      "Digital Effects & Scene Enhancement",
     ],
-    timeline: "Typically 1–4 weeks based on shot count and simulation complexity.",
+    timeline: "Typically 1–4 weeks, depending on project size and complexity.",
   },
   {
     number: "05",
@@ -250,49 +252,49 @@ const servicesData: ServiceData[] = [
     description:
       "Create engaging visual content designed for modern social platforms and digital audiences.",
     overview:
-      "Engineered specifically for the fast-evolving modern digital landscape. We produce high-velocity vertical reels, TikTok campaigns, YouTube Shorts, and carousel visual systems engineered to hook viewer attention within the first two seconds, maintain retention, and drive algorithmic momentum without compromising brand prestige.",
+      "We create content that helps brands connect with people and stand out online. From Instagram reels and YouTube videos to creative posts and promotional content, we focus on fresh ideas, engaging visuals, and clear storytelling that keeps audiences interested.",
     roadmap: [
       {
-        step: "Phase 01",
-        title: "Hook Strategy & Trend Research",
+        step: "Step 01",
+        title: "Idea & Planning",
         description:
-          "Formulating the 2-second visual hook, trend research, viral audio selection, and retention plan.",
+          "We understand your brand, audience, and goals before planning the content.",
       },
       {
-        step: "Phase 02",
-        title: "High-Retention Vertical Cut",
+        step: "Step 02",
+        title: "Content Creation",
         description:
-          "Rapid-paced editing, jump cuts, dynamic zoom punch-ins, pattern interrupts, and dead-air trimming.",
+          "We prepare the concept, visuals, script, and creative direction.",
       },
       {
-        step: "Phase 03",
-        title: "Kinetic Captions & Callouts",
+        step: "Step 03",
+        title: "Editing & Design",
         description:
-          "Designing animated word-by-word subtitles, kinetic text highlights, and motion callouts.",
+          "We edit videos, create graphics, and add engaging visual elements.",
       },
       {
-        step: "Phase 04",
-        title: "Audio Sync & Sound Accents",
+        step: "Step 04",
+        title: "Sound & Final Touches",
         description:
-          "Layering trending sound bites, audio meme accents, whooshes, and high-impact sound design markers.",
+          "We add suitable music, text, effects, and final design improvements.",
       },
       {
-        step: "Phase 05",
-        title: "Batch Packaging & Cover Design",
+        step: "Step 05",
+        title: "Final Review & Delivery",
         description:
-          "Crafting high-CTR cover frames, lossless 1080x1920 MP4 files, and ready-to-post deliverables.",
+          "We review the content and deliver ready-to-post files in the required formats.",
       },
     ],
     icon: Share2,
     tags: ["Short-form Reels", "Platform Optimization", "Viral Hooks", "Audience Retention"],
     capabilities: [
-      "High-Retention Vertical Video Production (9:16)",
-      "Dynamic Kinetic Subtitles & Visual Hook Engineering",
-      "Trend-Responsive Motion Design & Audio Syncing",
-      "Batch Visual Production & Cross-Platform Multi-Format Slicing",
-      "Optimized High-CTR Cover & Thumbnail Creatives",
+      "Instagram Reels & YouTube Shorts",
+      "Creative Posts & Social Media Designs",
+      "Brand Promotions & Campaign Videos",
+      "Animated Text & Engaging Visuals",
+      "Social Media Covers & Thumbnails",
     ],
-    timeline: "Fast turnaround, typically 48–72 hours for social sprints.",
+    timeline: "Typically 2–4 business days, depending on content type and project requirements.",
   },
   {
     number: "06",
@@ -301,49 +303,49 @@ const servicesData: ServiceData[] = [
     description:
       "Create thoughtful visual communication through digital graphics, promotional creatives and brand-focused design.",
     overview:
-      "We formulate deliberate visual communication systems that build enduring brand authority. From primary campaign key visuals and promotional posters to digital advertising collateral and editorial brand systems, every design is grounded in disciplined typography, intentional whitespace, and balanced color theory.",
+      "We create designs that make brands look unique and memorable. From logos and brand materials to social media graphics and promotional designs, we focus on clean layouts, creative ideas, and the right use of colours to make every design stand out.",
     roadmap: [
       {
-        step: "Phase 01",
-        title: "Brief & Identity Research",
+        step: "Step 01",
+        title: "Understanding & Research",
         description:
-          "Deconstructing brand identity guidelines, competitor visual landscape, and moodboard curation.",
+          "We understand your brand, ideas, audience, and design requirements.",
       },
       {
-        step: "Phase 02",
-        title: "Key Visual (KV) Conception",
+        step: "Step 02",
+        title: "Concept & Planning",
         description:
-          "Drafting typographic hierarchy, grid systems, layout compositions, and color palette balance.",
+          "We explore creative ideas, colours, fonts, and layout options.",
       },
       {
-        step: "Phase 03",
-        title: "Vector Precision Execution",
+        step: "Step 03",
+        title: "Design & Creation",
         description:
-          "Building pixel-perfect vectors, high-resolution photo treatments, and intentional whitespace.",
+          "We turn the selected idea into clean and attractive designs.",
       },
       {
-        step: "Phase 04",
-        title: "Multi-Channel Rollout",
+        step: "Step 04",
+        title: "Review & Improvements",
         description:
-          "Adapting the master key visual across digital advertising banners, posters, and social suites.",
+          "We review the designs and make changes based on your feedback.",
       },
       {
-        step: "Phase 05",
-        title: "Pre-Flight & Master Delivery",
+        step: "Step 05",
+        title: "Final Design & Delivery",
         description:
-          "Pre-press CMYK verification with bleed marks, vector master exports, and WebP/PNG suites.",
+          "We prepare the final files and deliver them in the required formats.",
       },
     ],
     icon: Palette,
     tags: ["Key Visuals", "Brand Systems", "Promotional Graphics", "Digital Assets"],
     capabilities: [
-      "Campaign Key Visual (KV) Conception & Art Direction",
-      "Promotional Posters, Billboards & Exhibition Art",
-      "Comprehensive Brand Systems, Typographic Guides & Guidelines",
-      "Digital Marketing Creatives, Web Banners & Editorial Layouts",
-      "Custom Vector Iconography & Illustrated Brand Assets",
+      "Logo Design & Brand Identity",
+      "Posters, Flyers & Brochure Design",
+      "Social Media Posts & Ad Creatives",
+      "Business Cards & Marketing Materials",
+      "Custom Illustrations & Digital Graphics",
     ],
-    timeline: "Typically 3–7 business days per design suite.",
+    timeline: "Typically 3–7 business days, depending on project size and requirements.",
   },
 ];
 
@@ -650,7 +652,7 @@ export function Services() {
                       </span>
                       <span className="w-1 h-1 rounded-full bg-[#C7A55A]" />
                       <span className="text-[10px] font-mono uppercase tracking-[0.18em] font-semibold text-[#8F6817]">
-                        Visual Discipline
+                        Creative Expertise
                       </span>
                     </div>
                     <h3
@@ -729,7 +731,7 @@ export function Services() {
                     <div className="flex items-center justify-between pb-1.5 border-b border-[#E6E1D7]">
                       <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68655D] flex items-center gap-1.5">
                         <GitCommit className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
-                        <span>5-Stage Development Roadmap</span>
+                        <span>5-Step Creative Process</span>
                       </span>
                       <span className="text-[9px] font-mono font-bold text-[#7B5812] bg-[#C7A55A]/15 px-2 py-0.5 rounded-full uppercase tracking-wider">
                         Production Pipeline
@@ -768,16 +770,18 @@ export function Services() {
               {/* Modal Bottom Sticky Actions */}
               <div className="px-5 py-3.5 sm:px-7 sm:py-4 bg-[#F7F5EF] border-t border-[#E6E1D7] flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
                 <div className="text-[11px] sm:text-xs text-[#68655D]">
-                  Direct director consultation • Response within 24 hours
+                  Direct consultation • Response within 24 hours
                 </div>
 
                 <button
                   type="button"
-                  onClick={() => handleInquiryFromModal(selectedService.title)}
-                  aria-label={`Inquire about ${selectedService.title}`}
+                  onClick={() =>
+                    handleInquiryFromModal(selectedService.inquiryValue ?? selectedService.title)
+                  }
+                  aria-label={`Inquire About This Service (${selectedService.title})`}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 rounded-full bg-[#171717] text-[#FAF9F6] text-xs font-bold uppercase tracking-wider shadow-sm hover:bg-[#262626] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] focus-visible:ring-offset-2 shrink-0 cursor-pointer"
                 >
-                  <span>Inquire This Discipline</span>
+                  <span>Inquire About This Service</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
                 </button>
               </div>

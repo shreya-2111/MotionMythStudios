@@ -140,9 +140,6 @@ export function Statement() {
           transition={{ delay: 0.35, duration: 0.5 }}
           className="pt-6 flex items-center justify-center gap-3 text-xs font-mono text-[#68655D]"
         >
-          <span>AHMEDABAD, GUJARAT</span>
-          <span>•</span>
-          <span>EST. 2026</span>
         </motion.div>
       </div>
     </section>
