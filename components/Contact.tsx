@@ -561,6 +561,7 @@ export function Contact() {
                         id="contact_name"
                         type="text"
                         name="name"
+                        autoComplete="name"
                         value={formData.name}
                         onChange={handleChange}
                         onBlur={handleBlur}
@@ -592,6 +593,7 @@ export function Contact() {
                         id="contact_email"
                         type="email"
                         name="email"
+                        autoComplete="email"
                         value={formData.email}
                         onChange={handleChange}
                         onBlur={handleBlur}
@@ -625,6 +627,7 @@ export function Contact() {
                         id="contact_phone"
                         type="tel"
                         name="phone"
+                        autoComplete="tel"
                         value={formData.phone}
                         onChange={handleChange}
                         onBlur={handleBlur}

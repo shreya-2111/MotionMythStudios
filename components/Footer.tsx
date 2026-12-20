@@ -120,15 +120,15 @@ export function Footer() {
               </h2>
             </div>
 
-            <ul className="space-y-2.5" role="list">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-1" role="list">
               {navLinks.map((link) => (
-                <li key={link.label}>
+                <li key={link.label} className="min-w-0">
                   <a
                     href={link.href}
                     onClick={(e) => handleAnchorClick(e, link.href)}
-                    className="group inline-flex items-center gap-2 text-sm text-[#171717] hover:text-[#C7A55A] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] rounded px-0.5"
+                    className="group inline-flex items-center gap-2 text-[13px] sm:text-sm text-[#171717] hover:text-[#C7A55A] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] rounded px-0.5 leading-snug"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#E6E1D7] group-hover:bg-[#C7A55A] transition-colors" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#E6E1D7] group-hover:bg-[#C7A55A] transition-colors shrink-0" />
                     <span>{link.label}</span>
                   </a>
                 </li>
@@ -145,15 +145,15 @@ export function Footer() {
               </h2>
             </div>
 
-            <ul className="space-y-2.5" role="list">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-1" role="list">
               {servicesList.map((svc) => (
-                <li key={svc.name}>
+                <li key={svc.name} className="min-w-0">
                   <a
                     href={svc.href}
                     onClick={(e) => handleAnchorClick(e, svc.href)}
-                    className="group inline-flex items-center gap-2 text-sm text-[#171717] hover:text-[#C7A55A] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] rounded px-0.5"
+                    className="group inline-flex items-start gap-2 text-[13px] sm:text-sm text-[#171717] hover:text-[#C7A55A] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] rounded px-0.5 leading-snug"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#E6E1D7] group-hover:bg-[#C7A55A] transition-colors" />
+                    <span className="w-1.5 h-1.5 mt-1.5 rounded-full bg-[#E6E1D7] group-hover:bg-[#C7A55A] transition-colors shrink-0" />
                     <span>{svc.name}</span>
                   </a>
                 </li>
