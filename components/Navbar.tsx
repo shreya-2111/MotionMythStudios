@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, LayoutGroup, useReducedMotion } from "framer-motion";
 import { Logo } from "@/lib/logo";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -27,6 +27,7 @@ const navItems = [
 ];
 
 export function Navbar() {
+  const shouldReduceMotion = useReducedMotion();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
@@ -36,14 +37,25 @@ export function Navbar() {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const scrolledRef = useRef(false);
 
-  // Synchronize scroll state with Lenis animation frames only when threshold crosses
-  useLenis((lenis) => {
-    const scrolled = lenis.scroll > 20;
+  // Synchronize scroll state with Lenis animation frames (plus native fallback on mount/instant scroll)
+  const syncScrollState = useCallback((scrollY: number) => {
+    const scrolled = scrollY > 20;
     if (scrolledRef.current !== scrolled) {
       scrolledRef.current = scrolled;
       setIsScrolled(scrolled);
     }
+  }, []);
+
+  useLenis((lenis) => {
+    syncScrollState(lenis.scroll);
   });
+
+  useEffect(() => {
+    const onScroll = () => syncScrollState(window.scrollY);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [syncScrollState]);
 
   // Track active section via Intersection Observer
   useEffect(() => {
@@ -154,13 +166,18 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "fixed top-0 left-0 right-0 z-40 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] py-4 sm:py-4.5",
-          isScrolled
-            ? "bg-[#FAF9F6]/92 backdrop-blur-md border-b border-[#E6E1D7] shadow-[0_4px_24px_-4px_rgba(23,23,23,0.04)]"
-            : "bg-[#FAF9F6]/60 backdrop-blur-sm border-b border-transparent shadow-none"
+          "fixed top-0 left-0 right-0 z-40 transition-[padding] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          isScrolled ? "pt-3 sm:pt-4 px-3 sm:px-6 pointer-events-none" : "pt-0 px-0"
         )}
       >
-        <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 flex items-center justify-between">
+        <div
+          className={cn(
+            "pointer-events-auto w-full mx-auto flex items-center justify-between border transition-[max-width,padding,background-color,border-color,border-radius,box-shadow,backdrop-filter] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+            isScrolled
+              ? "max-w-5xl rounded-full bg-[#FAF9F6]/92 backdrop-blur-md border-[#E6E1D7] shadow-[0_10px_30px_-8px_rgba(23,23,23,0.10)] px-3.5 sm:px-5 py-2 sm:py-2.5"
+              : "max-w-[1400px] rounded-none bg-[#FAF9F6]/60 backdrop-blur-sm border-transparent shadow-none px-4 sm:px-6 md:px-8 lg:px-12 py-4 sm:py-4.5"
+          )}
+        >
           {/* Brand Logo */}
           <a
             href="#home"
@@ -171,30 +188,49 @@ export function Navbar() {
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav
-            className="hidden lg:flex items-center gap-1.5 p-1 rounded-full bg-[#FFFFFF]/80 border border-[#E6E1D7] shadow-[0_1px_3px_rgba(23,23,23,0.02)]"
-            aria-label="Main Navigation"
-          >
-            {navItems.map((item) => {
-              const isActive = activeSection === item.href.replace("#", "");
-              return (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  onClick={(e) => handleNavClick(e, item.href)}
-                  className={cn(
-                    "relative px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]",
-                    isActive
-                      ? "text-[#171717] bg-[#F3F0E8]"
-                      : "text-[#68655D] hover:text-[#171717] hover:bg-[#FAF9F6]"
-                  )}
-                  aria-current={isActive ? "true" : undefined}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
-          </nav>
+          <LayoutGroup id="navbar-desktop-nav">
+            <nav
+              className={cn(
+                "hidden lg:flex items-center gap-1.5 rounded-full transition-[background-color,border-color,box-shadow,padding] duration-300",
+                isScrolled
+                  ? "p-0 bg-transparent border border-transparent shadow-none"
+                  : "p-1 bg-[#FFFFFF]/80 border border-[#E6E1D7] shadow-[0_1px_3px_rgba(23,23,23,0.02)]"
+              )}
+              aria-label="Main Navigation"
+            >
+              {navItems.map((item) => {
+                const isActive = activeSection === item.href.replace("#", "");
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    onClick={(e) => handleNavClick(e, item.href)}
+                    className={cn(
+                      "relative px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]",
+                      isActive
+                        ? "text-[#171717]"
+                        : "text-[#68655D] hover:text-[#171717] hover:bg-[#FAF9F6]"
+                    )}
+                    aria-current={isActive ? "true" : undefined}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="navbar-active-pill"
+                        transition={
+                          shouldReduceMotion
+                            ? { duration: 0 }
+                            : { type: "spring", stiffness: 380, damping: 32, mass: 0.85 }
+                        }
+                        className="absolute inset-0 rounded-full bg-[#F3F0E8] shadow-[inset_0_0_0_1px_rgba(199,165,90,0.22)]"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative z-10">{item.label}</span>
+                  </a>
+                );
+              })}
+            </nav>
+          </LayoutGroup>
 
           {/* Right Header Action Controls */}
           <div className="flex items-center gap-3">
