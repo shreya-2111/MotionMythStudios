@@ -288,7 +288,17 @@ export function Contact() {
     >
       <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 space-y-16 sm:space-y-24">
         {/* Top Hero Banner */}
-        <div className="relative p-8 sm:p-12 md:p-16 lg:p-20 rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#FAF9F6] to-[#F3F0E8] border border-[#E6E1D7] shadow-elevated overflow-hidden">
+        <motion.div
+          initial={{
+            opacity: 0,
+            y: shouldReduceMotion ? 0 : 32,
+            scale: shouldReduceMotion ? 1 : 0.98,
+          }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: false, amount: 0.1 }}
+          transition={{ duration: shouldReduceMotion ? 0.2 : 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="relative p-8 sm:p-12 md:p-16 lg:p-20 rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#FAF9F6] to-[#F3F0E8] border border-[#E6E1D7] shadow-elevated overflow-hidden"
+        >
           <div
             className="pointer-events-none absolute -right-20 -top-20 w-80 h-80 bg-[#C7A55A]/8 rounded-full blur-3xl"
             aria-hidden="true"
@@ -352,12 +362,22 @@ export function Contact() {
               </div>
             </div>
           </motion.div>
-        </div>
+        </motion.div>
 
         {/* Lower Two-Column Section: Studio Channels & Interactive Form (Balanced 50/50 Layout) */}
         <div id="contact-form" className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
           {/* Left Column: Direct Studio Channels & Pledge in Matching Luxury Card */}
-          <div className="p-8 sm:p-10 md:p-12 rounded-3xl bg-[#FFFFFF] border border-[#E6E1D7] shadow-card flex flex-col justify-between h-full space-y-6">
+          <motion.div
+            initial={{
+              opacity: 0,
+              y: shouldReduceMotion ? 0 : 32,
+              scale: shouldReduceMotion ? 1 : 0.98,
+            }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.08 }}
+            transition={{ duration: shouldReduceMotion ? 0.2 : 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="p-8 sm:p-10 md:p-12 rounded-3xl bg-[#FFFFFF] border border-[#E6E1D7] shadow-card flex flex-col justify-between h-full space-y-6"
+          >
             <div className="border-b border-[#E6E1D7] pb-4">
               <span className="text-[10px] font-mono uppercase tracking-[0.2em] font-semibold text-[#8F6817] flex items-center gap-1.5">
                 <Globe2 className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
@@ -476,10 +496,24 @@ export function Contact() {
                 We review every project proposal with our technical leads and respond with initial creative thoughts and budget alignment within 24 business hours.
               </p>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Column: Interactive Inquiry Form (Matching 50% width and height) */}
-          <div className="h-full">
+          <motion.div
+            initial={{
+              opacity: 0,
+              y: shouldReduceMotion ? 0 : 32,
+              scale: shouldReduceMotion ? 1 : 0.98,
+            }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.08 }}
+            transition={{
+              duration: shouldReduceMotion ? 0.2 : 0.65,
+              delay: shouldReduceMotion ? 0 : 0.08,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="h-full"
+          >
             <div className="p-8 sm:p-10 md:p-12 rounded-3xl bg-[#FFFFFF] border border-[#E6E1D7] shadow-card h-full flex flex-col justify-between">
               {isSuccess ? (
                 <div
@@ -825,7 +859,7 @@ export function Contact() {
                 </form>
               )}
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

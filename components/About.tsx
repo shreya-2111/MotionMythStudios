@@ -222,16 +222,25 @@ export function About() {
           </div>
 
           {/* Bottom Row: Core Values / 4 Pillar Cards in One Row */}
-          <motion.div
-            variants={itemVariants}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pt-2"
-          >
-            {pillars.map((pillar) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pt-2">
+            {pillars.map((pillar, index) => {
               const IconComponent = pillar.icon;
               return (
-                <div
+                <motion.div
                   key={pillar.title}
-                  className="p-5 sm:p-6 rounded-2xl bg-[#FFFFFF] border border-[#E6E1D7] shadow-xs space-y-2.5 transition-all duration-200 hover:border-[#C7A55A]/60 flex flex-col justify-start"
+                  initial={{
+                    opacity: 0,
+                    y: shouldReduceMotion ? 0 : 28,
+                    scale: shouldReduceMotion ? 1 : 0.97,
+                  }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: false, amount: 0.1 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0.2 : 0.6,
+                    delay: shouldReduceMotion ? 0 : (index % 4) * 0.07,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="p-5 sm:p-6 rounded-2xl bg-[#FFFFFF] border border-[#E6E1D7] shadow-xs space-y-2.5 transition-[border-color,box-shadow] duration-200 hover:border-[#C7A55A]/60 hover:shadow-card flex flex-col justify-start"
                 >
                   <div className="w-9 h-9 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7] flex items-center justify-center text-[#C7A55A]">
                     <IconComponent className="w-4 h-4" aria-hidden="true" />
@@ -242,10 +251,10 @@ export function About() {
                   <p className="text-xs sm:text-sm text-[#68655D] leading-normal">
                     {pillar.description}
                   </p>
-                </div>
+                </motion.div>
               );
             })}
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>

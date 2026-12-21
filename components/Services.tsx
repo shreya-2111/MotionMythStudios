@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence, useReducedMotion, type Variants } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useSmoothScroll } from "@/lib/scroll";
 import {
   Box,
@@ -356,12 +356,191 @@ const servicesData: ServiceData[] = [
   },
 ];
 
+function ServiceVisualMotif({
+  serviceId,
+  Icon,
+  reducedMotion,
+}: {
+  serviceId: string;
+  Icon: React.ComponentType<{ className?: string }>;
+  reducedMotion: boolean;
+}) {
+  switch (serviceId) {
+    case "3d-visualisation":
+      return (
+        <div className="relative flex items-center justify-center w-24 h-20">
+          <motion.div
+            animate={reducedMotion ? undefined : { rotate: 360 }}
+            transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+            className="absolute w-16 h-16 rounded-full border border-dashed border-[#C7A55A]/55"
+          />
+          <motion.div
+            animate={reducedMotion ? undefined : { rotate: -360 }}
+            transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+            className="absolute w-12 h-12 rounded-xl border border-[#C7A55A]/35 rotate-45"
+          />
+          <div className="relative z-10 w-9 h-9 rounded-xl bg-[#FFFFFF] border border-[#E6E1D7] group-hover:border-[#C7A55A] shadow-xs flex items-center justify-center text-[#171717] group-hover:text-[#8F6817] transition-colors duration-300">
+            <Icon className="w-4 h-4" aria-hidden="true" />
+          </div>
+        </div>
+      );
+
+    case "motion-graphics": {
+      const bars = [
+        { height: 18, delay: 0 },
+        { height: 30, delay: 0.12 },
+        { height: 22, delay: 0.24 },
+        { height: 34, delay: 0.36 },
+        { height: 16, delay: 0.48 },
+      ];
+      return (
+        <div className="relative flex items-center gap-3 px-4 py-2 rounded-xl bg-[#FFFFFF]/90 border border-[#E6E1D7] group-hover:border-[#C7A55A]/60 shadow-2xs transition-colors">
+          <div className="flex items-end gap-1.5 h-9">
+            {bars.map((bar, idx) => (
+              <motion.span
+                key={idx}
+                animate={
+                  reducedMotion
+                    ? undefined
+                    : { scaleY: [0.45, 1, 0.55, 0.9, 0.45] }
+                }
+                transition={{
+                  duration: 2.2,
+                  repeat: Infinity,
+                  delay: bar.delay,
+                  ease: "easeInOut",
+                }}
+                style={{ height: `${bar.height}px`, transformOrigin: "bottom" }}
+                className="w-1.5 rounded-full bg-gradient-to-t from-[#C7A55A] to-[#E8D7A7] will-change-transform"
+              />
+            ))}
+          </div>
+          <motion.div
+            animate={reducedMotion ? undefined : { rotate: [0, 90, 0] }}
+            transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+            className="w-2.5 h-2.5 bg-[#171717] rotate-45 rounded-[2px] border border-[#C7A55A]"
+          />
+        </div>
+      );
+    }
+
+    case "video-editing":
+      return (
+        <div className="relative w-40 h-14 rounded-xl bg-[#FFFFFF]/95 border border-[#E6E1D7] group-hover:border-[#C7A55A]/60 p-2 flex flex-col justify-between overflow-hidden shadow-2xs transition-colors">
+          <div className="flex items-center gap-1">
+            <span className="h-2.5 w-10 rounded-sm bg-[#171717]/12" />
+            <span className="h-2.5 w-16 rounded-sm bg-[#C7A55A]/45" />
+            <span className="h-2.5 flex-1 rounded-sm bg-[#171717]/10" />
+          </div>
+          <div className="flex items-center gap-1">
+            <span className="h-2.5 w-14 rounded-sm bg-[#C7A55A]/25" />
+            <span className="h-2.5 flex-1 rounded-sm bg-[#171717]/15" />
+          </div>
+          <motion.div
+            animate={reducedMotion ? undefined : { x: [8, 136, 8] }}
+            transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute top-1 bottom-1 left-0 w-[2px] bg-[#C7A55A] rounded-full will-change-transform"
+          >
+            <span className="absolute -top-0.5 -left-[3px] w-2 h-2 rounded-full bg-[#171717] border border-[#C7A55A]" />
+          </motion.div>
+        </div>
+      );
+
+    case "vfx":
+      return (
+        <div className="relative flex items-center justify-center gap-2.5">
+          <div className="w-7 h-7 rounded-lg bg-[#FFFFFF] border border-[#E6E1D7] flex items-center justify-center text-[8px] font-mono font-bold text-[#68655D]">
+            RAW
+          </div>
+          <span className="w-4 h-[1px] bg-[#C7A55A]/60" />
+          <div className="relative flex items-center justify-center">
+            <motion.span
+              animate={
+                reducedMotion
+                  ? undefined
+                  : { scale: [1, 1.5, 1], opacity: [0.55, 0, 0.55] }
+              }
+              transition={{ duration: 2.4, repeat: Infinity, ease: "easeOut" }}
+              className="absolute w-9 h-9 rounded-full border border-[#C7A55A]"
+            />
+            <div className="relative z-10 w-9 h-9 rounded-xl bg-[#171717] border border-[#C7A55A] flex items-center justify-center text-[#C7A55A] shadow-xs">
+              <Icon className="w-4 h-4" aria-hidden="true" />
+            </div>
+          </div>
+          <span className="w-4 h-[1px] bg-[#C7A55A]/60" />
+          <div className="w-7 h-7 rounded-lg bg-[#FFFFFF] border border-[#E6E1D7] flex items-center justify-center text-[8px] font-mono font-bold text-[#8F6817]">
+            VFX
+          </div>
+        </div>
+      );
+
+    case "social-media-content":
+      return (
+        <div className="relative flex items-center justify-center">
+          <motion.div
+            animate={
+              reducedMotion
+                ? undefined
+                : { scale: [1, 1.18, 1], opacity: [0.45, 0.1, 0.45] }
+            }
+            transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute w-14 h-16 rounded-xl border border-[#C7A55A]/50"
+          />
+          <div className="relative w-11 h-16 rounded-xl bg-[#FFFFFF] border border-[#E6E1D7] group-hover:border-[#C7A55A] shadow-xs p-1.5 flex flex-col justify-between transition-colors">
+            <div className="flex items-center justify-between">
+              <span className="w-2 h-0.5 rounded-full bg-[#E6E1D7]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" />
+            </div>
+            <div className="mx-auto text-[#171717] group-hover:text-[#8F6817] transition-colors">
+              <Icon className="w-4 h-4" aria-hidden="true" />
+            </div>
+            <div className="w-full h-1 rounded-full bg-[#F3F0E8] overflow-hidden">
+              <motion.div
+                animate={reducedMotion ? undefined : { scaleX: [0.2, 1, 0.2] }}
+                transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+                style={{ transformOrigin: "left" }}
+                className="h-full w-full bg-[#C7A55A] rounded-full"
+              />
+            </div>
+          </div>
+        </div>
+      );
+
+    case "graphic-design":
+    default:
+      return (
+        <div className="relative flex items-center justify-center">
+          <motion.div
+            animate={reducedMotion ? undefined : { rotate: [0, 3, 0, -3, 0] }}
+            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+            className="relative w-20 h-14 rounded-lg border border-dashed border-[#C7A55A]/70 bg-[#FFFFFF]/80 flex items-center justify-center"
+          >
+            <span className="absolute -top-1 -left-1 w-2 h-2 bg-[#FFFFFF] border border-[#C7A55A] rounded-[2px]" />
+            <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#FFFFFF] border border-[#C7A55A] rounded-[2px]" />
+            <span className="absolute -bottom-1 -left-1 w-2 h-2 bg-[#FFFFFF] border border-[#C7A55A] rounded-[2px]" />
+            <span className="absolute -bottom-1 -right-1 w-2 h-2 bg-[#FFFFFF] border border-[#C7A55A] rounded-[2px]" />
+            <div className="w-8 h-8 rounded-lg bg-[#FAF9F6] border border-[#E6E1D7] flex items-center justify-center text-[#171717] group-hover:text-[#8F6817] transition-colors">
+              <Icon className="w-4 h-4" aria-hidden="true" />
+            </div>
+          </motion.div>
+        </div>
+      );
+  }
+}
+
 export function Services() {
   const shouldReduceMotion = useReducedMotion();
   const { scrollTo, lenis } = useSmoothScroll();
   const [selectedService, setSelectedService] = useState<ServiceData | null>(null);
   const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  const handleCardPointerMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (shouldReduceMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  };
 
   // Manage body scroll, Lenis pause, and focus when modal is open
   useEffect(() => {
@@ -439,38 +618,27 @@ export function Services() {
     }
   };
 
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: shouldReduceMotion ? 0 : 0.09,
-        delayChildren: shouldReduceMotion ? 0 : 0.05,
-      },
-    },
-  };
-
-  const cardVariants: Variants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: shouldReduceMotion ? 0.2 : 0.55,
-        ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
-      },
-    },
-  };
-
   return (
     <section
       id="services"
       aria-label="MotionMyth Studios Visual Disciplines"
       className="relative py-16 sm:py-24 md:py-32 bg-[#FAF9F6] text-[#171717] overflow-hidden"
     >
-      <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 space-y-12 sm:space-y-16">
+      {/* Subtle Ambient Gold Background Accent */}
+      <div
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-full max-w-[540px] h-[220px] rounded-full bg-[#C7A55A]/6 blur-3xl"
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 space-y-12 sm:space-y-16">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#E6E1D7]">
+        <motion.div
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: shouldReduceMotion ? 0.2 : 0.55, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#E6E1D7]"
+        >
           <div className="space-y-3 max-w-2xl">
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" />
@@ -487,24 +655,37 @@ export function Services() {
           <p className="text-xs sm:text-sm text-[#68655D] max-w-md leading-relaxed">
             From single high-impact hero renders to full-spectrum cinematic motion campaigns. Click any service card below to explore its development roadmap, workflow pipeline, and capabilities.
           </p>
-        </div>
+        </motion.div>
 
         {/* Services Grid (3 cols on lg, 2 on md, 1 on mobile) */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
-        >
-          {servicesData.map((service) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {servicesData.map((service, index) => {
             const Icon = service.icon;
             return (
               <motion.article
                 key={service.id}
-                variants={cardVariants}
-                whileHover={shouldReduceMotion ? undefined : { y: -5 }}
-                transition={{ duration: 0.25, ease: "easeOut" }}
+                initial={{
+                  opacity: 0,
+                  y: shouldReduceMotion ? 0 : 34,
+                  scale: shouldReduceMotion ? 1 : 0.97,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                  scale: 1,
+                }}
+                viewport={{ once: false, amount: 0.08 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0.2 : 0.65,
+                  delay: shouldReduceMotion ? 0 : (index % 3) * 0.07,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={
+                  shouldReduceMotion
+                    ? undefined
+                    : { y: -6, transition: { duration: 0.22, delay: 0, ease: "easeOut" } }
+                }
+                onMouseMove={handleCardPointerMove}
                 onClick={() => setSelectedService(service)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
@@ -516,65 +697,112 @@ export function Services() {
                 role="button"
                 aria-haspopup="dialog"
                 aria-labelledby={`service-title-${service.id}`}
-                className="group relative p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#E6E1D7] hover:border-[#C7A55A]/90 shadow-xs hover:shadow-card transition-[border-color,box-shadow] duration-300 flex flex-col justify-between cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]"
+                className="group relative rounded-2xl bg-[#FFFFFF] border border-[#E6E1D7] hover:border-[#C7A55A]/90 shadow-xs hover:shadow-elevated transition-[border-color,box-shadow] duration-300 flex flex-col justify-between overflow-hidden cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]"
               >
-                {/* Top Card Navigation Row */}
-                <div className="space-y-6">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold text-[#68655D] group-hover:text-[#8F6817] transition-colors">
-                      {service.number}
+                {/* Animated Top Gold Hairline Sweep */}
+                <div
+                  className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#C7A55A]/30 via-[#C7A55A] to-[#C7A55A]/30 origin-left scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] z-20"
+                  aria-hidden="true"
+                />
+
+                {/* Cursor-Tracking Warm Gold Spotlight */}
+                <div
+                  className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"
+                  style={{
+                    background:
+                      "radial-gradient(360px circle at var(--mx, 50%) var(--my, 18%), rgba(199, 165, 90, 0.11), transparent 65%)",
+                  }}
+                  aria-hidden="true"
+                />
+
+                {/* Top Animated Discipline Stage */}
+                <div className="relative h-32 bg-[#FAF9F6] border-b border-[#E6E1D7] px-5 py-3.5 flex flex-col justify-between overflow-hidden">
+                  <div
+                    className="pointer-events-none absolute inset-0 opacity-45 bg-[radial-gradient(#D8D1C3_1px,transparent_1px)] [background-size:14px_14px]"
+                    aria-hidden="true"
+                  />
+
+                  <div className="relative z-10 flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#68655D] group-hover:text-[#8F6817] transition-colors">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" aria-hidden="true" />
+                      <span>{service.number}</span>
                     </span>
 
-                    <div className="w-10 h-10 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7] flex items-center justify-center text-[#171717] group-hover:text-[#C7A55A] group-hover:bg-[#C7A55A]/10 transition-colors">
-                      <Icon className="w-5 h-5" aria-hidden="true" />
-                    </div>
+                    <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF]/90 border border-[#E6E1D7] text-[10px] font-mono font-semibold text-[#68655D] group-hover:border-[#C7A55A]/60 group-hover:text-[#171717] transition-colors">
+                      {service.tools.length} Tools
+                    </span>
                   </div>
 
-                  {/* Title & Description */}
-                  <div className="space-y-3">
+                  <div className="relative z-10 flex items-center justify-center my-auto" aria-hidden="true">
+                    <ServiceVisualMotif
+                      serviceId={service.id}
+                      Icon={Icon}
+                      reducedMotion={Boolean(shouldReduceMotion)}
+                    />
+                  </div>
+                </div>
+
+                {/* Card Copy & Interactive Footer */}
+                <div className="relative z-10 p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                  <div className="space-y-2.5">
                     <h3
                       id={`service-title-${service.id}`}
-                      className="text-lg sm:text-xl font-bold text-[#171717] group-hover:text-black tracking-tight flex items-center justify-between"
+                      className="text-lg sm:text-xl font-bold text-[#171717] group-hover:text-black tracking-tight flex items-center justify-between gap-2"
                     >
                       <span>{service.title}</span>
-                      <ArrowUpRight className="w-4 h-4 text-[#68655D] group-hover:text-[#C7A55A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" aria-hidden="true" />
+                      <ArrowUpRight
+                        className="w-4 h-4 text-[#68655D] group-hover:text-[#C7A55A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
+                        aria-hidden="true"
+                      />
                     </h3>
                     <p className="text-xs sm:text-sm text-[#68655D] leading-relaxed">
                       {service.description}
                     </p>
                   </div>
-                </div>
 
-                {/* Bottom Tags & Micro Action */}
-                <div className="pt-6 mt-6 border-t border-[#E6E1D7]/70 space-y-4">
-                  <div className="flex flex-wrap gap-1.5">
-                    {service.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2.5 py-1 rounded-md bg-[#FAF9F6] text-[10px] font-mono text-[#68655D] border border-[#E6E1D7]/60 group-hover:border-[#C7A55A]/40 transition-colors"
-                      >
-                        {tag}
+                  <div className="pt-5 mt-5 border-t border-[#E6E1D7]/70 space-y-4">
+                    <div className="flex flex-wrap gap-1.5">
+                      {service.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2.5 py-1 rounded-md bg-[#FAF9F6] text-[10px] font-mono text-[#68655D] border border-[#E6E1D7]/60 group-hover:border-[#C7A55A]/45 group-hover:text-[#171717] transition-colors"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="pt-1 flex items-center justify-between text-xs font-bold text-[#171717] group-hover:text-[#8F6817] transition-colors">
+                      <span className="inline-flex items-center gap-1.5">
+                        <span>Explore discipline</span>
+                        <ArrowRight
+                          className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                          aria-hidden="true"
+                        />
                       </span>
-                    ))}
-                  </div>
-
-                  <div className="pt-1 flex items-center justify-between text-xs font-bold text-[#171717] group-hover:text-[#8F6817] transition-colors">
-                    <span className="inline-flex items-center gap-1.5">
-                      <span>Inquire this discipline</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-                    </span>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#68655D] group-hover:text-[#8F6817]">
-                      View Roadmap
-                    </span>
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#68655D] group-hover:text-[#8F6817] transition-colors">
+                        5-Step Process
+                      </span>
+                    </div>
                   </div>
                 </div>
               </motion.article>
             );
           })}
-        </motion.div>
+        </div>
 
         {/* Bottom Banner Row */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-[#F3F0E8] border border-[#E6E1D7] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <motion.div
+          initial={{
+            opacity: 0,
+            y: shouldReduceMotion ? 0 : 28,
+            scale: shouldReduceMotion ? 1 : 0.98,
+          }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: false, amount: 0.12 }}
+          transition={{ duration: shouldReduceMotion ? 0.2 : 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="p-6 sm:p-8 rounded-2xl bg-[#F3F0E8] border border-[#E6E1D7] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-white border border-[#E6E1D7] flex items-center justify-center text-[#C7A55A] shrink-0">
               <Layers className="w-4 h-4" aria-hidden="true" />
@@ -603,7 +831,7 @@ export function Services() {
           >
             <span>Discuss Custom Scope</span>
           </a>
-        </div>
+        </motion.div>
       </div>
 
       {/* Interactive Service Details & Roadmap Popup Modal */}

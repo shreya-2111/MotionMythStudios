@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence, useReducedMotion, type Variants } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { gsap } from "@/lib/gsap";
 import { useSmoothScroll } from "@/lib/scroll";
 import {
@@ -305,29 +305,6 @@ export function Process() {
     return () => ctx.revert();
   }, [shouldReduceMotion]);
 
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: shouldReduceMotion ? 0 : 0.12,
-        delayChildren: shouldReduceMotion ? 0 : 0.08,
-      },
-    },
-  };
-
-  const cardVariants: Variants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: shouldReduceMotion ? 0.2 : 0.6,
-        ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
-      },
-    },
-  };
-
   return (
     <section
       id="process"
@@ -370,21 +347,29 @@ export function Process() {
             />
           </div>
 
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10"
-          >
-            {steps.map((step) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
+            {steps.map((step, index) => {
               const Icon = step.icon;
               return (
                 <motion.div
                   key={step.code}
-                  variants={cardVariants}
-                  whileHover={shouldReduceMotion ? undefined : { y: -5 }}
-                  transition={{ duration: 0.25, ease: "easeOut" }}
+                  initial={{
+                    opacity: 0,
+                    y: shouldReduceMotion ? 0 : 34,
+                    scale: shouldReduceMotion ? 1 : 0.97,
+                  }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: false, amount: 0.08 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0.2 : 0.65,
+                    delay: shouldReduceMotion ? 0 : (index % 4) * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  whileHover={
+                    shouldReduceMotion
+                      ? undefined
+                      : { y: -5, transition: { duration: 0.22, delay: 0, ease: "easeOut" } }
+                  }
                   onClick={() => setSelectedStep(step)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
@@ -458,11 +443,21 @@ export function Process() {
                 </motion.div>
               );
             })}
-          </motion.div>
+          </div>
         </div>
 
         {/* Studio Transparency Callout */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-[#F3F0E8] border border-[#E6E1D7] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <motion.div
+          initial={{
+            opacity: 0,
+            y: shouldReduceMotion ? 0 : 28,
+            scale: shouldReduceMotion ? 1 : 0.98,
+          }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: false, amount: 0.12 }}
+          transition={{ duration: shouldReduceMotion ? 0.2 : 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="p-6 sm:p-8 rounded-2xl bg-[#F3F0E8] border border-[#E6E1D7] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-white border border-[#E6E1D7] flex items-center justify-center text-[#C7A55A] shrink-0">
               <Layers className="w-4 h-4" aria-hidden="true" />
@@ -485,7 +480,7 @@ export function Process() {
             <span>Explore Phase 01</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
           </button>
-        </div>
+        </motion.div>
       </div>
 
       {/* Interactive Process Step Details Popup Modal */}

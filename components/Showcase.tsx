@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useMemo } from "react";
-import { motion, AnimatePresence, useReducedMotion, type Variants } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useSmoothScroll } from "@/lib/scroll";
 import {
   Sparkles,
@@ -382,29 +382,6 @@ export function Showcase() {
     }
   };
 
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: shouldReduceMotion ? 0 : 0.08,
-        delayChildren: shouldReduceMotion ? 0 : 0.05,
-      },
-    },
-  };
-
-  const cardVariants: Variants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: shouldReduceMotion ? 0.2 : 0.55,
-        ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
-      },
-    },
-  };
-
   return (
     <section
       id="showcase"
@@ -455,21 +432,32 @@ export function Showcase() {
         </div>
 
         {/* Projects Grid: 3 columns on lg, 2 on md, 1 on mobile */}
-        <motion.div
+        <div
           key={activeCategory}
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
         >
-          {filteredProjects.map((project) => {
+          {filteredProjects.map((project, index) => {
             const Icon = project.icon;
             return (
               <motion.article
                 key={project.id}
-                variants={cardVariants}
-                whileHover={shouldReduceMotion ? undefined : { y: -6 }}
-                transition={{ duration: 0.25, ease: "easeOut" }}
+                initial={{
+                  opacity: 0,
+                  y: shouldReduceMotion ? 0 : 34,
+                  scale: shouldReduceMotion ? 1 : 0.97,
+                }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: false, amount: 0.08 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0.2 : 0.65,
+                  delay: shouldReduceMotion ? 0 : (index % 3) * 0.07,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={
+                  shouldReduceMotion
+                    ? undefined
+                    : { y: -6, transition: { duration: 0.22, delay: 0, ease: "easeOut" } }
+                }
                 onClick={() => setSelectedProject(project)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
@@ -575,10 +563,20 @@ export function Showcase() {
               </motion.article>
             );
           })}
-        </motion.div>
+        </div>
 
         {/* Bottom Collaboration Callout */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-[#FAF9F6] border border-[#E6E1D7] flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-xs">
+        <motion.div
+          initial={{
+            opacity: 0,
+            y: shouldReduceMotion ? 0 : 28,
+            scale: shouldReduceMotion ? 1 : 0.98,
+          }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: false, amount: 0.12 }}
+          transition={{ duration: shouldReduceMotion ? 0.2 : 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="p-6 sm:p-8 rounded-2xl bg-[#FAF9F6] border border-[#E6E1D7] flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-xs"
+        >
           <div className="flex items-center gap-3.5">
             <div className="w-10 h-10 rounded-xl bg-white border border-[#E6E1D7] flex items-center justify-center text-[#C7A55A] shrink-0 shadow-xs">
               <Layers className="w-5 h-5" aria-hidden="true" />
@@ -600,7 +598,7 @@ export function Showcase() {
             <span>Commission A Project</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
           </a>
-        </div>
+        </motion.div>
       </div>
 
       {/* Interactive Project Case Study Popup Modal */}
