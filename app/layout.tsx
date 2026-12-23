@@ -1,17 +1,46 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Bitter, Plus_Jakarta_Sans, Poppins, Spline_Sans_Mono } from "next/font/google";
 import { siteConfig } from "@/lib/site";
 import { Navbar } from "@/components/Navbar";
 import { SplashScreen } from "@/components/SplashScreen";
 import { CustomCursor } from "@/components/CustomCursor";
 import { SmoothScrollProvider } from "@/lib/scroll";
+import { ThemeProvider } from "@/lib/theme";
 import "./globals.css";
 
-const sans = Plus_Jakarta_Sans({
+const sans = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+  variable: "--font-poppins",
+  preload: true,
+  adjustFontFallback: true,
+});
+
+const serif = Bitter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-bitter",
+  preload: true,
+  adjustFontFallback: true,
+});
+
+const mono = Spline_Sans_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-spline-mono",
+  preload: true,
+  adjustFontFallback: true,
+});
+
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-sans",
+  variable: "--font-jakarta",
   preload: true,
   adjustFontFallback: true,
 });
@@ -19,8 +48,8 @@ const sans = Plus_Jakarta_Sans({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#FAF9F6",
-  colorScheme: "light",
+  themeColor: "#131318",
+  colorScheme: "dark",
 };
 
 const isPreviewDeployment = process.env.VERCEL_ENV === "preview";
@@ -170,8 +199,18 @@ export default async function RootLayout({
   };
 
   return (
-    <html lang="en" className={sans.variable}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${sans.variable} ${serif.variable} ${mono.variable} ${jakarta.variable}`}
+    >
       <head>
+        <script
+          nonce={nonce}
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(localStorage.getItem("mm-theme")==="light"){document.documentElement.setAttribute("data-theme","light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#FAF9F6");}}catch(e){}})();`,
+          }}
+        />
         <script
           type="application/ld+json"
           nonce={nonce}
@@ -180,22 +219,24 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-[#FAF9F6] text-[#171717] font-sans antialiased selection:bg-[#E8D7A7] selection:text-[#171717]">
+      <body className="min-h-screen bg-mm-canvas text-mm-ink font-sans antialiased selection:bg-mm-selection selection:text-mm-selection-ink">
         {/* Skip to Main Content Link for Keyboard Users */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2.5 focus:bg-[#171717] focus:text-[#FAF9F6] focus:border focus:border-[#C7A55A] focus:rounded-full focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#C7A55A] text-xs font-bold uppercase tracking-wider"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2.5 focus:bg-mm-cta-bg focus:text-mm-cta-ink focus:border focus:border-mm-gold focus:rounded-full focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-mm-gold-bright text-xs font-bold uppercase tracking-wider"
         >
           Skip to main content
         </a>
-        <SmoothScrollProvider nonce={nonce}>
-          <CustomCursor />
-          <SplashScreen />
-          <Navbar />
-          <div className="pt-24 sm:pt-28 flex flex-col min-h-screen justify-between">
-            {children}
-          </div>
-        </SmoothScrollProvider>
+        <ThemeProvider>
+          <SmoothScrollProvider nonce={nonce}>
+            <CustomCursor />
+            <SplashScreen />
+            <Navbar />
+            <div className="pt-24 sm:pt-28 flex flex-col min-h-screen justify-between">
+              {children}
+            </div>
+          </SmoothScrollProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

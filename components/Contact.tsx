@@ -284,7 +284,7 @@ export function Contact() {
     <section
       id="contact"
       aria-label="MotionMyth Studios Contact and Project Inquiry"
-      className="relative py-16 sm:py-24 md:py-32 bg-[#FAF9F6] text-[#171717] overflow-hidden"
+      className="relative py-16 sm:py-24 md:py-32 bg-mm-canvas text-mm-ink overflow-hidden"
     >
       <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 space-y-16 sm:space-y-24">
         {/* Top Hero Banner */}
@@ -297,10 +297,10 @@ export function Contact() {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: false, amount: 0.1 }}
           transition={{ duration: shouldReduceMotion ? 0.2 : 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="relative p-8 sm:p-12 md:p-16 lg:p-20 rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#FAF9F6] to-[#F3F0E8] border border-[#E6E1D7] shadow-elevated overflow-hidden"
+          className="relative p-8 sm:p-12 md:p-16 lg:p-20 rounded-3xl bg-gradient-to-br from-mm-surface via-mm-canvas to-mm-banner-to border border-mm-border shadow-elevated overflow-hidden"
         >
           <div
-            className="pointer-events-none absolute -right-20 -top-20 w-80 h-80 bg-[#C7A55A]/8 rounded-full blur-3xl"
+            className="pointer-events-none absolute -right-20 -top-20 w-80 h-80 bg-mm-gold/12 rounded-full blur-3xl"
             aria-hidden="true"
           />
 
@@ -312,32 +312,32 @@ export function Contact() {
             className="relative z-10 max-w-3xl space-y-6 sm:space-y-8"
           >
             <motion.div variants={itemVariants} className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" />
-              <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#8F6817]">
+              <span className="w-1.5 h-1.5 rounded-full bg-mm-gold" />
+              <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-mm-gold-ink">
                 Start A Project
               </span>
-              <span className="text-[#E6E1D7] hidden xs:inline">•</span>
-              <span className="text-[9px] sm:text-[11px] font-mono tracking-wider text-[#68655D] uppercase hidden xs:inline">
+              <span className="text-mm-border hidden xs:inline">•</span>
+              <span className="text-[9px] sm:text-[11px] font-mono tracking-wider text-mm-taupe uppercase hidden xs:inline">
                 Open For Collaboration
               </span>
             </motion.div>
 
-            <h2 className="text-2xl xs:text-3xl sm:text-5xl md:text-6xl lg:text-[5rem] font-extrabold tracking-[-0.035em] leading-[1.05] text-[#171717] break-words">
+            <h2 className="font-serif text-2xl xs:text-3xl sm:text-5xl md:text-6xl lg:text-[5rem] font-semibold tracking-[-0.025em] leading-[1.06] text-mm-ink break-words">
               Have an idea?
-              <span className="block text-[#171717]">
+              <span className="block text-mm-ink">
                 Let&apos;s make it{" "}
-                <span className="relative inline-block text-[#C7A55A]">
+                <span className="relative inline-block text-mm-gold">
                   move
                   <span
-                    className="absolute left-0 -bottom-1 sm:-bottom-2 w-full h-[3px] sm:h-[4px] bg-[#C7A55A]/40 rounded-full"
+                    className="absolute left-0 -bottom-1 sm:-bottom-2 w-full h-[3px] sm:h-[4px] bg-mm-gold/50 rounded-full"
                     aria-hidden="true"
                   />
                 </span>
-                <span className="text-[#C7A55A]">.</span>
+                <span className="text-mm-gold-bright">.</span>
               </span>
             </h2>
 
-            <p className="text-sm xs:text-base sm:text-lg md:text-xl text-[#68655D] max-w-2xl leading-relaxed font-normal">
+            <p className="text-sm xs:text-base sm:text-lg md:text-xl text-mm-muted max-w-2xl leading-relaxed font-normal">
               Tell us what you&apos;re imagining and let&apos;s turn the idea into something worth remembering.
             </p>
 
@@ -346,18 +346,18 @@ export function Contact() {
                 <a
                   href="#contact-form"
                   onClick={handleStartConversation}
-                  className="group inline-flex items-center justify-center gap-3 px-8 py-4 sm:py-4.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider bg-[#171717] text-[#FAF9F6] hover:bg-[#262626] transition-all duration-200 shadow-md hover:shadow-lg active:scale-[0.98] min-h-[48px] w-full sm:w-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] focus-visible:ring-offset-2"
+                  className="group inline-flex items-center justify-center gap-3 px-8 py-4 sm:py-4.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider bg-mm-cta-bg text-mm-cta-ink hover:bg-mm-cta-hover transition-all duration-200 shadow-md hover:shadow-lg active:scale-[0.98] min-h-[48px] w-full sm:w-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright focus-visible:ring-offset-2 focus-visible:ring-offset-mm-surface"
                 >
                   <span>Start a Conversation</span>
                   <ArrowRight
-                    className="w-4 h-4 text-[#C7A55A] transition-transform duration-200 group-hover:translate-x-1"
+                    className="w-4 h-4 text-mm-cta-arrow transition-transform duration-200 group-hover:translate-x-1"
                     aria-hidden="true"
                   />
                 </a>
               </motion.div>
 
-              <div className="flex items-center gap-2 text-xs font-mono text-[#68655D] justify-center sm:justify-start">
-                <Clock className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-xs font-mono text-mm-taupe justify-center sm:justify-start">
+                <Clock className="w-3.5 h-3.5 text-mm-gold" aria-hidden="true" />
                 <span>Direct founder response within 24 hours</span>
               </div>
             </div>
@@ -376,35 +376,35 @@ export function Contact() {
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: false, amount: 0.08 }}
             transition={{ duration: shouldReduceMotion ? 0.2 : 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="p-8 sm:p-10 md:p-12 rounded-3xl bg-[#FFFFFF] border border-[#E6E1D7] shadow-card flex flex-col justify-between h-full space-y-6"
+            className="p-8 sm:p-10 md:p-12 rounded-3xl bg-mm-surface border border-mm-border shadow-card flex flex-col justify-between h-full space-y-6"
           >
-            <div className="border-b border-[#E6E1D7] pb-4">
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] font-semibold text-[#8F6817] flex items-center gap-1.5">
-                <Globe2 className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+            <div className="border-b border-mm-border pb-4">
+              <span className="text-[10px] font-mono uppercase tracking-[0.2em] font-semibold text-mm-gold-ink flex items-center gap-1.5">
+                <Globe2 className="w-3.5 h-3.5 text-mm-gold" aria-hidden="true" />
                 Direct Channels
               </span>
-              <h3 className="text-xl sm:text-2xl font-bold text-[#171717] mt-1">
+              <h3 className="text-xl sm:text-2xl font-bold text-mm-ink mt-1">
                 Connect directly with the directors
               </h3>
-              <p className="text-xs sm:text-sm text-[#68655D] mt-1.5 leading-relaxed">
+              <p className="text-xs sm:text-sm text-mm-muted mt-1.5 leading-relaxed">
                 Prefer email or phone? Reach us directly without agency layers or intermediary delays.
               </p>
             </div>
 
             <div className="space-y-3.5 flex-1 flex flex-col justify-center">
               {/* Email Card */}
-              <div className="p-3.5 sm:p-4 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 hover:border-[#C7A55A]/70 transition-colors">
+              <div className="p-3.5 sm:p-4 rounded-xl bg-mm-input border border-mm-border hover:border-mm-gold/80 transition-colors">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-lg bg-white border border-[#E6E1D7] text-[#C7A55A] shrink-0">
+                  <div className="p-2.5 rounded-lg bg-mm-pill border border-mm-border text-mm-gold shrink-0">
                     <Mail className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div className="space-y-0.5 min-w-0 flex-1">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-mm-taupe font-semibold">
                       Primary Inquiries
                     </div>
                     <a
                       href={`mailto:${siteConfig.contact.email}`}
-                      className="text-xs sm:text-sm font-bold text-[#171717] hover:text-[#8F6817] transition-colors break-all block truncate focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] rounded px-0.5"
+                      className="text-xs sm:text-sm font-bold text-mm-ink hover:text-mm-gold-ink transition-colors break-all block truncate focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright rounded px-0.5"
                     >
                       {siteConfig.contact.email}
                     </a>
@@ -413,26 +413,26 @@ export function Contact() {
               </div>
 
               {/* Phone Card */}
-              <div className="p-3.5 sm:p-4 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 hover:border-[#C7A55A]/70 transition-colors">
+              <div className="p-3.5 sm:p-4 rounded-xl bg-mm-input border border-mm-border hover:border-mm-gold/80 transition-colors">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-lg bg-white border border-[#E6E1D7] text-[#C7A55A] shrink-0">
+                  <div className="p-2.5 rounded-lg bg-mm-pill border border-mm-border text-mm-gold shrink-0">
                     <Phone className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div className="space-y-0.5 min-w-0 flex-1">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-mm-taupe font-semibold">
                       Studio Lines (Voice & WhatsApp)
                     </div>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs sm:text-sm font-bold text-[#171717]">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs sm:text-sm font-bold text-mm-ink">
                       <a
                         href="tel:+919725874339"
-                        className="hover:text-[#8F6817] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] rounded px-0.5"
+                        className="hover:text-mm-gold-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright rounded px-0.5"
                       >
                         +91 97258 74339
                       </a>
-                      <span className="text-[#E6E1D7] font-normal">•</span>
+                      <span className="text-mm-border font-normal">•</span>
                       <a
                         href="tel:+919428885411"
-                        className="hover:text-[#8F6817] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] rounded px-0.5"
+                        className="hover:text-mm-gold-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright rounded px-0.5"
                       >
                         +91 94288 85411
                       </a>
@@ -442,19 +442,19 @@ export function Contact() {
               </div>
 
               {/* Location Card */}
-              <div className="p-3.5 sm:p-4 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 hover:border-[#C7A55A]/70 transition-colors">
+              <div className="p-3.5 sm:p-4 rounded-xl bg-mm-input border border-mm-border hover:border-mm-gold/80 transition-colors">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-lg bg-white border border-[#E6E1D7] text-[#C7A55A] shrink-0">
+                  <div className="p-2.5 rounded-lg bg-mm-pill border border-mm-border text-mm-gold shrink-0">
                     <MapPin className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div className="space-y-0.5 min-w-0 flex-1">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-mm-taupe font-semibold">
                       Studio Headquarters
                     </div>
-                    <div className="text-xs sm:text-sm font-bold text-[#171717]">
+                    <div className="text-xs sm:text-sm font-bold text-mm-ink">
                       {siteConfig.location.formatted}
                     </div>
-                    <div className="text-[11px] text-[#68655D] flex items-center gap-1.5 pt-0.5">
+                    <div className="text-[11px] text-mm-muted flex items-center gap-1.5 pt-0.5">
                       <span>IST (UTC+5:30) • Worldwide Client Commissions</span>
                     </div>
                   </div>
@@ -462,24 +462,24 @@ export function Contact() {
               </div>
 
               {/* Instagram Card */}
-              <div className="p-3.5 sm:p-4 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 hover:border-[#C7A55A]/70 transition-colors">
+              <div className="p-3.5 sm:p-4 rounded-xl bg-mm-input border border-mm-border hover:border-mm-gold/80 transition-colors">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-lg bg-white border border-[#E6E1D7] text-[#C7A55A] shrink-0">
+                  <div className="p-2.5 rounded-lg bg-mm-pill border border-mm-border text-mm-gold shrink-0">
                     <InstagramIcon className="w-4 h-4" />
                   </div>
                   <div className="space-y-0.5 min-w-0 flex-1">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-mm-taupe font-semibold">
                       Instagram Visual Feed
                     </div>
                     <a
                       href={siteConfig.contact.instagram}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs sm:text-sm font-bold text-[#171717] hover:text-[#8F6817] transition-colors inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] rounded px-0.5"
+                      className="text-xs sm:text-sm font-bold text-mm-ink hover:text-mm-gold-ink transition-colors inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright rounded px-0.5"
                       aria-label="Instagram @motion_myth (opens in a new tab)"
                     >
                       <span>@motion_myth</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-mm-gold" aria-hidden="true" />
                     </a>
                   </div>
                 </div>
@@ -487,9 +487,9 @@ export function Contact() {
             </div>
 
             {/* Response Pledge Box */}
-            <div className="p-4 rounded-xl bg-[#F7F5EF] border border-[#E6E1D7] space-y-1 text-xs text-[#68655D]">
-              <div className="flex items-center gap-2 font-bold text-[#171717]">
-                <CheckCircle2 className="w-4 h-4 text-[#C7A55A]" aria-hidden="true" />
+            <div className="p-4 rounded-xl bg-mm-pill/75 border border-mm-border space-y-1 text-xs text-mm-muted">
+              <div className="flex items-center gap-2 font-bold text-mm-ink">
+                <CheckCircle2 className="w-4 h-4 text-mm-gold" aria-hidden="true" />
                 <span>The MotionMyth Studio Pledge</span>
               </div>
               <p className="leading-relaxed text-[11px] sm:text-xs">
@@ -514,22 +514,22 @@ export function Contact() {
             }}
             className="h-full"
           >
-            <div className="p-8 sm:p-10 md:p-12 rounded-3xl bg-[#FFFFFF] border border-[#E6E1D7] shadow-card h-full flex flex-col justify-between">
+            <div className="p-8 sm:p-10 md:p-12 rounded-3xl bg-mm-surface border border-mm-border shadow-card h-full flex flex-col justify-between">
               {isSuccess ? (
                 <div
                   className="py-12 sm:py-16 text-center space-y-6"
                   role="status"
                   aria-live="polite"
                 >
-                  <div className="w-16 h-16 rounded-full bg-[#FAF9F6] border border-[#C7A55A] text-[#C7A55A] mx-auto flex items-center justify-center shadow-xs">
+                  <div className="w-16 h-16 rounded-full bg-mm-pill border border-mm-gold text-mm-gold-ink mx-auto flex items-center justify-center shadow-xs">
                     <CheckCircle2 className="w-8 h-8" aria-hidden="true" />
                   </div>
 
                   <div className="space-y-2 max-w-md mx-auto">
-                    <h3 className="text-2xl font-bold text-[#171717]">
+                    <h3 className="text-2xl font-bold text-mm-ink">
                       Inquiry Received
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#68655D] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-mm-muted leading-relaxed">
                       Thank you for reaching out to MotionMyth Studios. Our directors have received your project details and will be in touch within 24 business hours.
                     </p>
                   </div>
@@ -538,7 +538,7 @@ export function Contact() {
                     <button
                       type="button"
                       onClick={() => setIsSuccess(false)}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider bg-[#171717] text-[#FAF9F6] hover:bg-[#262626] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]"
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider bg-mm-cta-bg text-mm-cta-ink hover:bg-mm-cta-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright"
                     >
                       <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Send Another Inquiry</span>
@@ -547,23 +547,23 @@ export function Contact() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-6" aria-label="Project Inquiry Form">
-                  <div className="border-b border-[#E6E1D7] pb-4">
-                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] font-semibold text-[#8F6817] flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+                  <div className="border-b border-mm-border pb-4">
+                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] font-semibold text-mm-gold-ink flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-mm-gold" aria-hidden="true" />
                       Direct Project Brief
                     </span>
-                    <h3 className="text-xl sm:text-2xl font-bold text-[#171717] mt-1">
+                    <h3 className="text-xl sm:text-2xl font-bold text-mm-ink mt-1">
                       Tell us about your project
                     </h3>
                   </div>
 
                   {serverError && (
                     <div
-                      className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs flex items-start gap-3"
+                      className="p-4 rounded-xl bg-mm-error/15 border border-mm-error/70 text-mm-error-text text-xs flex items-start gap-3"
                       role="alert"
                       aria-live="assertive"
                     >
-                      <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" aria-hidden="true" />
+                      <AlertCircle className="w-4 h-4 text-mm-error-text shrink-0 mt-0.5" aria-hidden="true" />
                       <div>
                         <span className="font-bold block">Submission Error</span>
                         <span>{serverError}</span>
@@ -588,8 +588,8 @@ export function Contact() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     {/* Name Field */}
                     <div className="space-y-1.5">
-                      <label htmlFor="contact_name" className="block text-xs font-bold text-[#171717] tracking-wide uppercase font-mono">
-                        Your Name <span className="text-[#8F6817]">*</span>
+                      <label htmlFor="contact_name" className="block text-xs font-bold text-mm-ink tracking-wide uppercase font-mono">
+                        Your Name <span className="text-mm-gold-ink">*</span>
                       </label>
                       <input
                         id="contact_name"
@@ -604,14 +604,14 @@ export function Contact() {
                         aria-required="true"
                         aria-invalid={Boolean(touched.name && errors.name)}
                         aria-describedby={touched.name && errors.name ? "name-error" : undefined}
-                        className={`w-full px-4 py-3 rounded-xl border bg-[#FAF9F6] text-sm text-[#171717] placeholder-[#8E8B83] transition-all focus:bg-white focus:outline-none focus:ring-2 ${
+                        className={`w-full px-4 py-3 rounded-xl border bg-mm-input text-sm text-mm-ink placeholder-mm-taupe transition-all focus:bg-mm-surface focus:outline-none focus:ring-2 ${
                           touched.name && errors.name
-                            ? "border-red-400 focus:ring-red-400"
-                            : "border-[#E6E1D7] focus:border-[#C7A55A] focus:ring-[#C7A55A]/30"
+                            ? "border-mm-error focus:ring-mm-error/35"
+                            : "border-mm-border focus:border-mm-gold focus:ring-mm-gold/30"
                         }`}
                       />
                       {touched.name && errors.name && (
-                        <p id="name-error" className="text-[11px] text-red-600 flex items-center gap-1 font-medium pt-0.5">
+                        <p id="name-error" className="text-[11px] text-mm-error-text flex items-center gap-1 font-medium pt-0.5">
                           <AlertCircle className="w-3 h-3 shrink-0" aria-hidden="true" />
                           <span>{errors.name}</span>
                         </p>
@@ -620,8 +620,8 @@ export function Contact() {
 
                     {/* Email Field */}
                     <div className="space-y-1.5">
-                      <label htmlFor="contact_email" className="block text-xs font-bold text-[#171717] tracking-wide uppercase font-mono">
-                        Email Address <span className="text-[#8F6817]">*</span>
+                      <label htmlFor="contact_email" className="block text-xs font-bold text-mm-ink tracking-wide uppercase font-mono">
+                        Email Address <span className="text-mm-gold-ink">*</span>
                       </label>
                       <input
                         id="contact_email"
@@ -636,14 +636,14 @@ export function Contact() {
                         aria-required="true"
                         aria-invalid={Boolean(touched.email && errors.email)}
                         aria-describedby={touched.email && errors.email ? "email-error" : undefined}
-                        className={`w-full px-4 py-3 rounded-xl border bg-[#FAF9F6] text-sm text-[#171717] placeholder-[#8E8B83] transition-all focus:bg-white focus:outline-none focus:ring-2 ${
+                        className={`w-full px-4 py-3 rounded-xl border bg-mm-input text-sm text-mm-ink placeholder-mm-taupe transition-all focus:bg-mm-surface focus:outline-none focus:ring-2 ${
                           touched.email && errors.email
-                            ? "border-red-400 focus:ring-red-400"
-                            : "border-[#E6E1D7] focus:border-[#C7A55A] focus:ring-[#C7A55A]/30"
+                            ? "border-mm-error focus:ring-mm-error/35"
+                            : "border-mm-border focus:border-mm-gold focus:ring-mm-gold/30"
                         }`}
                       />
                       {touched.email && errors.email && (
-                        <p id="email-error" className="text-[11px] text-red-600 flex items-center gap-1 font-medium pt-0.5">
+                        <p id="email-error" className="text-[11px] text-mm-error-text flex items-center gap-1 font-medium pt-0.5">
                           <AlertCircle className="w-3 h-3 shrink-0" aria-hidden="true" />
                           <span>{errors.email}</span>
                         </p>
@@ -654,8 +654,8 @@ export function Contact() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     {/* Phone Field */}
                     <div className="space-y-1.5">
-                      <label htmlFor="contact_phone" className="block text-xs font-bold text-[#171717] tracking-wide uppercase font-mono">
-                        Phone / WhatsApp <span className="text-[#8F6817]">*</span>
+                      <label htmlFor="contact_phone" className="block text-xs font-bold text-mm-ink tracking-wide uppercase font-mono">
+                        Phone / WhatsApp <span className="text-mm-gold-ink">*</span>
                       </label>
                       <input
                         id="contact_phone"
@@ -670,14 +670,14 @@ export function Contact() {
                         aria-required="true"
                         aria-invalid={Boolean(touched.phone && errors.phone)}
                         aria-describedby={touched.phone && errors.phone ? "phone-error" : undefined}
-                        className={`w-full px-4 py-3 rounded-xl border bg-[#FAF9F6] text-sm text-[#171717] placeholder-[#8E8B83] transition-all focus:bg-white focus:outline-none focus:ring-2 ${
+                        className={`w-full px-4 py-3 rounded-xl border bg-mm-input text-sm text-mm-ink placeholder-mm-taupe transition-all focus:bg-mm-surface focus:outline-none focus:ring-2 ${
                           touched.phone && errors.phone
-                            ? "border-red-400 focus:ring-red-400"
-                            : "border-[#E6E1D7] focus:border-[#C7A55A] focus:ring-[#C7A55A]/30"
+                            ? "border-mm-error focus:ring-mm-error/35"
+                            : "border-mm-border focus:border-mm-gold focus:ring-mm-gold/30"
                         }`}
                       />
                       {touched.phone && errors.phone && (
-                        <p id="phone-error" className="text-[11px] text-red-600 flex items-center gap-1 font-medium pt-0.5">
+                        <p id="phone-error" className="text-[11px] text-mm-error-text flex items-center gap-1 font-medium pt-0.5">
                           <AlertCircle className="w-3 h-3 shrink-0" aria-hidden="true" />
                           <span>{errors.phone}</span>
                         </p>
@@ -689,9 +689,9 @@ export function Contact() {
                       <label
                         id="contact_service_label"
                         htmlFor="contact_service_btn"
-                        className="block text-xs font-bold text-[#171717] tracking-wide uppercase font-mono"
+                        className="block text-xs font-bold text-mm-ink tracking-wide uppercase font-mono"
                       >
-                        Discipline Focus <span className="text-[#8F6817]">*</span>
+                        Discipline Focus <span className="text-mm-gold-ink">*</span>
                       </label>
 
                       <button
@@ -706,20 +706,20 @@ export function Contact() {
                           setIsDropdownOpen((prev) => !prev);
                           setTouched((prev) => ({ ...prev, service: true }));
                         }}
-                        className={`w-full px-4 py-3 rounded-xl border text-sm flex items-center justify-between transition-all cursor-pointer bg-[#FAF9F6]/90 backdrop-blur-md ${
+                        className={`w-full px-4 py-3 rounded-xl border text-sm flex items-center justify-between transition-all cursor-pointer bg-mm-input backdrop-blur-md ${
                           isDropdownOpen
-                            ? "border-[#C7A55A] ring-2 ring-[#C7A55A]/30 bg-white shadow-xs"
+                            ? "border-mm-gold ring-2 ring-mm-gold/30 shadow-xs"
                             : touched.service && errors.service
-                            ? "border-red-400 focus:ring-2 focus:ring-red-400/30"
-                            : "border-[#E6E1D7] hover:border-[#C7A55A]/70 focus:border-[#C7A55A] focus:ring-2 focus:ring-[#C7A55A]/30"
+                            ? "border-mm-error focus:ring-2 focus:ring-mm-error/35"
+                            : "border-mm-border hover:border-mm-gold/80 focus:border-mm-gold focus:ring-2 focus:ring-mm-gold/30"
                         }`}
                       >
-                        <span className={formData.service ? "font-bold text-[#171717]" : "text-[#68655D]"}>
+                        <span className={formData.service ? "font-bold text-mm-ink" : "text-mm-taupe"}>
                           {formData.service || "Select a service..."}
                         </span>
                         <ChevronDown
-                          className={`w-4 h-4 text-[#68655D] transition-transform duration-200 ${
-                            isDropdownOpen ? "rotate-180 text-[#C7A55A]" : ""
+                          className={`w-4 h-4 text-mm-taupe transition-transform duration-200 ${
+                            isDropdownOpen ? "rotate-180 text-mm-gold" : ""
                           }`}
                           aria-hidden="true"
                         />
@@ -744,11 +744,11 @@ export function Contact() {
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: -6, scale: 0.98 }}
                             transition={{ duration: 0.18, ease: "easeOut" }}
-                            className="absolute left-0 right-0 top-full mt-2 z-40 p-2 rounded-2xl bg-[#FFFFFF]/90 backdrop-blur-2xl border border-white/80 shadow-[0_20px_45px_rgba(23,23,23,0.14),0_2px_8px_rgba(0,0,0,0.06)] space-y-1 overflow-hidden"
+                            className="absolute left-0 right-0 top-full mt-2 z-40 p-2 rounded-2xl bg-mm-surface/96 backdrop-blur-2xl border border-mm-border shadow-elevated space-y-1 overflow-hidden"
                           >
                             {/* Subtle Architectural Top Highlight */}
                             <div
-                              className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-[#C7A55A]/60 to-transparent pointer-events-none"
+                              className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-mm-gold/70 to-transparent pointer-events-none"
                               aria-hidden="true"
                             />
 
@@ -767,23 +767,23 @@ export function Contact() {
                                     }
                                   }}
                                   tabIndex={0}
-                                  className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-between transition-all cursor-pointer focus:outline-none focus-visible:bg-[#171717] focus-visible:text-[#FAF9F6] ${
+                                  className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-between transition-all cursor-pointer focus:outline-none focus-visible:bg-mm-cta-bg focus-visible:text-mm-cta-ink ${
                                     isSelected
-                                      ? "bg-[#171717] text-[#FAF9F6] font-bold shadow-xs"
-                                      : "text-[#171717] hover:bg-[#FAF9F6] hover:text-[#C7A55A]"
+                                      ? "bg-mm-cta-bg text-mm-cta-ink font-bold shadow-xs"
+                                      : "text-mm-ink hover:bg-mm-pill hover:text-mm-gold-ink"
                                   }`}
                                 >
                                   <div className="flex items-center gap-2.5">
                                     <span
                                       className={`w-1.5 h-1.5 rounded-full transition-colors ${
-                                        isSelected ? "bg-[#C7A55A]" : "bg-[#E6E1D7]"
+                                        isSelected ? "bg-mm-cta-ink" : "bg-mm-border"
                                       }`}
                                     />
                                     <span>{opt}</span>
                                   </div>
 
                                   {isSelected && (
-                                    <CheckCircle2 className="w-3.5 h-3.5 text-[#C7A55A] shrink-0" aria-hidden="true" />
+                                    <CheckCircle2 className="w-3.5 h-3.5 text-mm-cta-arrow shrink-0" aria-hidden="true" />
                                   )}
                                 </li>
                               );
@@ -793,7 +793,7 @@ export function Contact() {
                       </AnimatePresence>
 
                       {touched.service && errors.service && (
-                        <p id="service-error" className="text-[11px] text-red-600 flex items-center gap-1 font-medium pt-0.5">
+                        <p id="service-error" className="text-[11px] text-mm-error-text flex items-center gap-1 font-medium pt-0.5">
                           <AlertCircle className="w-3 h-3 shrink-0" aria-hidden="true" />
                           <span>{errors.service}</span>
                         </p>
@@ -803,8 +803,8 @@ export function Contact() {
 
                   {/* Message Field */}
                   <div className="space-y-1.5">
-                    <label htmlFor="contact_message" className="block text-xs font-bold text-[#171717] tracking-wide uppercase font-mono">
-                      Project Scope & Timeline <span className="text-[#8F6817]">*</span>
+                    <label htmlFor="contact_message" className="block text-xs font-bold text-mm-ink tracking-wide uppercase font-mono">
+                      Project Scope & Timeline <span className="text-mm-gold-ink">*</span>
                     </label>
                     <textarea
                       id="contact_message"
@@ -818,14 +818,14 @@ export function Contact() {
                       aria-required="true"
                       aria-invalid={Boolean(touched.message && errors.message)}
                       aria-describedby={touched.message && errors.message ? "message-error" : undefined}
-                      className={`w-full px-4 py-3 rounded-xl border bg-[#FAF9F6] text-sm text-[#171717] placeholder-[#8E8B83] transition-all focus:bg-white focus:outline-none focus:ring-2 resize-y ${
+                      className={`w-full px-4 py-3 rounded-xl border bg-mm-input text-sm text-mm-ink placeholder-mm-taupe transition-all focus:bg-mm-surface focus:outline-none focus:ring-2 resize-y ${
                         touched.message && errors.message
-                          ? "border-red-400 focus:ring-red-400"
-                          : "border-[#E6E1D7] focus:border-[#C7A55A] focus:ring-[#C7A55A]/30"
+                          ? "border-mm-error focus:ring-mm-error/35"
+                          : "border-mm-border focus:border-mm-gold focus:ring-mm-gold/30"
                       }`}
                     />
                     {touched.message && errors.message && (
-                      <p id="message-error" className="text-[11px] text-red-600 flex items-center gap-1 font-medium pt-0.5">
+                      <p id="message-error" className="text-[11px] text-mm-error-text flex items-center gap-1 font-medium pt-0.5">
                         <AlertCircle className="w-3 h-3 shrink-0" aria-hidden="true" />
                         <span>{errors.message}</span>
                       </p>
@@ -837,23 +837,23 @@ export function Contact() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full min-h-[50px] py-4 px-8 rounded-full bg-[#171717] text-[#FAF9F6] text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm hover:bg-[#262626] transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] focus-visible:ring-offset-2"
+                      className="w-full min-h-[50px] py-4 px-8 rounded-full bg-mm-cta-bg text-mm-cta-ink text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm hover:bg-mm-cta-hover transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright focus-visible:ring-offset-2 focus-visible:ring-offset-mm-surface"
                     >
                       {isSubmitting ? (
                         <>
-                          <Loader2 className="w-4 h-4 animate-spin text-[#C7A55A]" aria-hidden="true" />
+                          <Loader2 className="w-4 h-4 animate-spin text-mm-cta-arrow" aria-hidden="true" />
                           <span>Dispatching Inquiry...</span>
                         </>
                       ) : (
                         <>
                           <span>Transmit Project Brief</span>
-                          <Send className="w-4 h-4 text-[#C7A55A]" aria-hidden="true" />
+                          <Send className="w-4 h-4 text-mm-cta-arrow" aria-hidden="true" />
                         </>
                       )}
                     </button>
                   </div>
 
-                  <p className="text-[11px] text-center text-[#68655D] leading-relaxed">
+                  <p className="text-[11px] text-center text-mm-taupe leading-relaxed">
                     By submitting, your inquiry is securely dispatched directly to the MotionMyth Studios directors in Ahmedabad.
                   </p>
                 </form>

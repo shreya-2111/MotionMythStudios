@@ -2,8 +2,10 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
+import { useTheme } from "@/lib/theme";
 
 export function CustomCursor() {
+  const { theme } = useTheme();
   const [isVisible, setIsVisible] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isClicked, setIsClicked] = useState(false);
@@ -85,11 +87,19 @@ export function CustomCursor() {
         width: isHovered ? 52 : isClicked ? 24 : 34,
         height: isHovered ? 52 : isClicked ? 24 : 34,
         border: isHovered
-          ? "1.5px solid rgba(181, 142, 61, 0.9)"
-          : "1px solid rgba(199, 165, 90, 0.72)",
+          ? theme === "dark"
+            ? "1.5px solid rgba(224, 195, 137, 0.92)"
+            : "1.5px solid rgba(199, 165, 90, 0.92)"
+          : theme === "dark"
+            ? "1px solid rgba(180, 153, 99, 0.72)"
+            : "1px solid rgba(199, 165, 90, 0.72)",
         boxShadow: isHovered
-          ? "0 0 18px rgba(199, 165, 90, 0.35)"
-          : "0 0 12px rgba(199, 165, 90, 0.22)",
+          ? theme === "dark"
+            ? "0 0 20px rgba(224, 195, 137, 0.35)"
+            : "0 0 18px rgba(199, 165, 90, 0.32)"
+          : theme === "dark"
+            ? "0 0 14px rgba(180, 153, 99, 0.24)"
+            : "0 0 12px rgba(199, 165, 90, 0.22)",
         opacity: isVisible ? (isHovered ? 0.95 : 1) : 0,
         scale: isClicked ? 0.85 : isHovered ? 1.06 : 1,
       }}
@@ -106,7 +116,9 @@ export function CustomCursor() {
         style={{
           filter: "blur(1.5px)",
           background:
-            "radial-gradient(circle, rgba(181, 142, 61, 0.95) 0%, rgba(199, 165, 90, 0.82) 28%, rgba(212, 185, 122, 0.38) 54%, rgba(199, 165, 90, 0) 76%)",
+            theme === "dark"
+              ? "radial-gradient(circle, rgba(224, 195, 137, 0.92) 0%, rgba(180, 153, 99, 0.78) 28%, rgba(180, 153, 99, 0.34) 54%, rgba(180, 153, 99, 0) 76%)"
+              : "radial-gradient(circle, rgba(199, 165, 90, 0.95) 0%, rgba(199, 165, 90, 0.82) 28%, rgba(199, 165, 90, 0.35) 54%, rgba(199, 165, 90, 0) 76%)",
         }}
       />
     </motion.div>

@@ -66,13 +66,13 @@ export function Statement() {
     <section
       ref={sectionRef}
       aria-label="MotionMyth Studios Creative Manifesto"
-      className="relative py-20 sm:py-28 md:py-36 bg-[#F7F5EF] text-[#171717] overflow-hidden border-b border-[#E6E1D7]"
+      className="relative py-20 sm:py-28 md:py-36 bg-mm-elevated text-mm-ink overflow-hidden border-y border-mm-border"
     >
       {/* Architectural Watermark Emblem */}
       <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden" aria-hidden="true">
         <div
           ref={watermarkRef}
-          className="absolute right-1/2 translate-x-1/2 top-1/2 -translate-y-1/2 opacity-[0.03]"
+          className="absolute right-1/2 translate-x-1/2 top-1/2 -translate-y-1/2 opacity-[0.04]"
         >
           <LogoEmblem className="w-[380px] sm:w-[680px] md:w-[920px] h-auto" />
         </div>
@@ -85,9 +85,9 @@ export function Statement() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: shouldReduceMotion ? 0.2 : 0.5 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#E6E1D7] bg-[#FAF9F6] text-[11px] font-mono uppercase tracking-[0.2em] text-[#8F6817] shadow-xs"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-mm-border bg-mm-pill text-[11px] font-mono uppercase tracking-[0.2em] text-mm-gold-ink shadow-xs"
         >
-          <Sparkles className="w-3 h-3 text-[#C7A55A]" aria-hidden="true" />
+          <Sparkles className="w-3 h-3 text-mm-gold" aria-hidden="true" />
           <span>The Motion Mythos</span>
         </motion.div>
 
@@ -101,19 +101,19 @@ export function Statement() {
         >
           <motion.p
             variants={lineVariants}
-            className="font-serif italic text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#171717] tracking-tight leading-[1.2]"
+            className="font-serif italic text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-mm-ink tracking-tight leading-[1.2]"
           >
             &ldquo;Every bold idea deserves
           </motion.p>
           <motion.p
             variants={lineVariants}
-            className="font-serif italic text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#171717] tracking-tight leading-[1.2]"
+            className="font-serif italic text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-mm-ink tracking-tight leading-[1.2]"
           >
             movement that cannot be{" "}
-            <span className="relative inline-block not-italic font-sans font-extrabold text-[#C7A55A]">
+            <span className="relative inline-block not-italic font-sans font-extrabold text-mm-gold">
               ignored
               <span
-                className="absolute left-0 -bottom-1 sm:-bottom-2 w-full h-[2px] sm:h-[3px] bg-[#C7A55A]/50 rounded-full"
+                className="absolute left-0 -bottom-1 sm:-bottom-2 w-full h-[2px] sm:h-[3px] bg-mm-gold/55 rounded-full"
                 aria-hidden="true"
               />
             </span>
@@ -127,7 +127,7 @@ export function Statement() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ delay: 0.2, duration: shouldReduceMotion ? 0.2 : 0.6 }}
-          className="text-xs sm:text-sm md:text-base text-[#68655D] max-w-xl mx-auto leading-relaxed pt-2"
+          className="text-xs sm:text-sm md:text-base text-mm-muted max-w-xl mx-auto leading-relaxed pt-2"
         >
           We do not merely apply templates. We orchestrate pacing, light, tension, and kinetic grace into moments that command genuine human attention.
         </motion.p>
@@ -138,7 +138,7 @@ export function Statement() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ delay: 0.35, duration: 0.5 }}
-          className="pt-6 flex items-center justify-center gap-3 text-xs font-mono text-[#68655D]"
+          className="pt-6 flex items-center justify-center gap-3 text-xs font-mono text-mm-taupe"
         >
         </motion.div>
       </div>

@@ -21,7 +21,7 @@ const sizeMap = {
  */
 export function LogoEmblem({
   className,
-  color = "#C7A55A",
+  color = "var(--mm-gold)",
   ariaHidden = true,
   ariaLabel,
 }: {
@@ -52,7 +52,7 @@ export function Logo({
   variant = "full",
   size = "md",
   className,
-  goldColor = "#C7A55A",
+  goldColor = "var(--mm-gold)",
 }: LogoProps) {
   const currentSize = sizeMap[size];
 
@@ -73,7 +73,7 @@ export function Logo({
       <div className="flex flex-col leading-none shrink-0 whitespace-nowrap">
         <span
           className={cn(
-            "font-bold tracking-tight text-[#171717] uppercase transition-colors group-hover:text-black whitespace-nowrap",
+            "font-bold tracking-tight text-mm-ink uppercase transition-colors group-hover:text-mm-gold-ink whitespace-nowrap",
             currentSize.text
           )}
         >
@@ -82,7 +82,7 @@ export function Logo({
         <span className="sr-only"> </span>
         <span
           className={cn(
-            "font-medium tracking-[0.24em] text-[#68655D] uppercase mt-0.5 whitespace-nowrap",
+            "font-medium tracking-[0.24em] text-mm-taupe uppercase mt-0.5 whitespace-nowrap",
             currentSize.subtext
           )}
         >

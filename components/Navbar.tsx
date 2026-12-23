@@ -6,6 +6,7 @@ import { Logo } from "@/lib/logo";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { useSmoothScroll } from "@/lib/scroll";
+import { useTheme } from "@/lib/theme";
 import { useLenis } from "lenis/react";
 import {
   Menu,
@@ -15,6 +16,8 @@ import {
   Mail,
   MapPin,
   Sparkles,
+  Sun,
+  Moon,
 } from "lucide-react";
 
 const navItems = [
@@ -28,6 +31,7 @@ const navItems = [
 
 export function Navbar() {
   const shouldReduceMotion = useReducedMotion();
+  const { theme, toggleTheme } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
@@ -174,15 +178,15 @@ export function Navbar() {
           className={cn(
             "pointer-events-auto w-full mx-auto flex items-center justify-between border transition-[max-width,padding,background-color,border-color,border-radius,box-shadow,backdrop-filter] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
             isScrolled
-              ? "max-w-5xl rounded-full bg-[#FAF9F6]/92 backdrop-blur-md border-[#E6E1D7] shadow-[0_10px_30px_-8px_rgba(23,23,23,0.10)] px-3.5 sm:px-5 py-2 sm:py-2.5"
-              : "max-w-[1400px] rounded-none bg-[#FAF9F6]/60 backdrop-blur-sm border-transparent shadow-none px-4 sm:px-6 md:px-8 lg:px-12 py-4 sm:py-4.5"
+              ? "max-w-5xl rounded-full bg-mm-nav-scroll-bg/92 backdrop-blur-md border-mm-border shadow-elevated px-3 sm:px-5 py-2 sm:py-2.5"
+              : "max-w-[1400px] rounded-none bg-mm-canvas/75 backdrop-blur-sm border-transparent shadow-none px-4 sm:px-6 md:px-8 lg:px-12 py-4 sm:py-4.5"
           )}
         >
           {/* Brand Logo */}
           <a
             href="#home"
             onClick={(e) => handleNavClick(e, "#home")}
-            className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] rounded-lg"
+            className="focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright rounded-lg"
           >
             <Logo size="md" />
           </a>
@@ -194,7 +198,7 @@ export function Navbar() {
                 "hidden lg:flex items-center gap-1.5 rounded-full transition-[background-color,border-color,box-shadow,padding] duration-300",
                 isScrolled
                   ? "p-0 bg-transparent border border-transparent shadow-none"
-                  : "p-1 bg-[#FFFFFF]/80 border border-[#E6E1D7] shadow-[0_1px_3px_rgba(23,23,23,0.02)]"
+                  : "p-1 bg-mm-surface/90 border border-mm-border shadow-xs"
               )}
               aria-label="Main Navigation"
             >
@@ -206,10 +210,10 @@ export function Navbar() {
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href)}
                     className={cn(
-                      "relative px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]",
+                      "relative px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright",
                       isActive
-                        ? "text-[#171717]"
-                        : "text-[#68655D] hover:text-[#171717] hover:bg-[#FAF9F6]"
+                        ? "text-mm-nav-ink"
+                        : "text-mm-taupe hover:text-mm-ink hover:bg-mm-pill/70"
                     )}
                     aria-current={isActive ? "true" : undefined}
                   >
@@ -221,7 +225,8 @@ export function Navbar() {
                             ? { duration: 0 }
                             : { type: "spring", stiffness: 380, damping: 32, mass: 0.85 }
                         }
-                        className="absolute inset-0 rounded-full bg-[#F3F0E8] shadow-[inset_0_0_0_1px_rgba(199,165,90,0.22)]"
+                        style={{ boxShadow: "inset 0 0 0 1px var(--mm-nav-pill-ring)" }}
+                        className="absolute inset-0 rounded-full bg-mm-nav-pill"
                         aria-hidden="true"
                       />
                     )}
@@ -233,14 +238,37 @@ export function Navbar() {
           </LayoutGroup>
 
           {/* Right Header Action Controls */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="w-9 h-9 rounded-full bg-mm-surface border border-mm-border text-mm-ink hover:border-mm-gold hover:text-mm-gold-ink transition-colors inline-flex items-center justify-center shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright"
+              aria-label={
+                theme === "dark"
+                  ? "Switch to previous light theme"
+                  : "Switch to Obsidian dark theme"
+              }
+              aria-pressed={theme === "light"}
+              title={
+                theme === "dark"
+                  ? "Switch to previous light theme"
+                  : "Switch to Obsidian dark theme"
+              }
+            >
+              {theme === "dark" ? (
+                <Sun className="w-4 h-4 text-mm-gold" aria-hidden="true" />
+              ) : (
+                <Moon className="w-4 h-4 text-mm-gold" aria-hidden="true" />
+              )}
+            </button>
+
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, "#contact")}
-              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#171717] text-[#FAF9F6] text-xs font-bold uppercase tracking-wider shadow-sm hover:bg-[#262626] transition-all duration-200 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] focus-visible:ring-offset-2"
+              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-mm-cta-bg text-mm-cta-ink text-xs font-bold uppercase tracking-wider shadow-sm hover:bg-mm-cta-hover transition-all duration-200 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright focus-visible:ring-offset-2 focus-visible:ring-offset-mm-canvas"
             >
               <span>Let&apos;s Talk</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+              <ArrowRight className="w-3.5 h-3.5 text-mm-cta-arrow" aria-hidden="true" />
             </a>
 
             {/* Mobile Hamburger Menu Toggle Button */}
@@ -248,7 +276,7 @@ export function Navbar() {
               ref={triggerRef}
               type="button"
               onClick={() => setIsMobileOpen(!isMobileOpen)}
-              className="lg:hidden p-2.5 rounded-full bg-white border border-[#E6E1D7] text-[#171717] hover:bg-[#F3F0E8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]"
+              className="lg:hidden p-2 rounded-full bg-mm-surface border border-mm-border text-mm-ink hover:bg-mm-pill hover:border-mm-gold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright"
               aria-label={isMobileOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={isMobileOpen}
               aria-controls="mobile-navigation-menu"
@@ -276,15 +304,15 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-50 lg:hidden bg-[#FAF9F6] flex flex-col justify-between overflow-y-auto"
+            className="fixed inset-0 z-50 lg:hidden bg-mm-canvas flex flex-col justify-between overflow-y-auto"
           >
             {/* Top Bar inside modal */}
-            <div className="py-4 border-b border-[#E6E1D7]">
+            <div className="py-4 border-b border-mm-border">
               <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 flex items-center justify-between">
                 <a
                   href="#home"
                   onClick={(e) => handleNavClick(e, "#home")}
-                  className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] rounded-lg"
+                  className="focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright rounded-lg"
                 >
                   <Logo size="md" />
                 </a>
@@ -296,7 +324,7 @@ export function Navbar() {
                     setIsMobileOpen(false);
                     triggerRef.current?.focus();
                   }}
-                  className="p-2.5 rounded-full bg-white border border-[#E6E1D7] text-[#171717] hover:bg-[#F3F0E8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]"
+                  className="p-2.5 rounded-full bg-mm-surface border border-mm-border text-mm-ink hover:bg-mm-pill hover:border-mm-gold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright"
                   aria-label="Close navigation menu"
                 >
                   <X className="w-5 h-5" aria-hidden="true" />
@@ -319,10 +347,10 @@ export function Navbar() {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.04 * index + 0.1, duration: 0.3 }}
                         className={cn(
-                          "group flex items-center justify-between p-3.5 sm:p-4 rounded-xl transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]",
+                          "group flex items-center justify-between p-3.5 sm:p-4 rounded-xl transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright",
                           isActive
-                            ? "bg-white border border-[#E6E1D7] shadow-xs"
-                            : "hover:bg-white/60"
+                            ? "bg-mm-surface border border-mm-gold/50 shadow-xs"
+                            : "hover:bg-mm-surface/70"
                         )}
                         aria-current={isActive ? "true" : undefined}
                       >
@@ -330,7 +358,7 @@ export function Navbar() {
                           <span
                             className={cn(
                               "text-xs font-mono font-bold",
-                              isActive ? "text-[#8F6817]" : "text-[#68655D]"
+                              isActive ? "text-mm-gold-ink" : "text-mm-taupe"
                             )}
                           >
                             0{index + 1}
@@ -339,21 +367,21 @@ export function Navbar() {
                             <span
                               className={cn(
                                 "text-base sm:text-lg font-bold block",
-                                isActive ? "text-[#171717]" : "text-[#68655D]"
+                                isActive ? "text-mm-ink" : "text-mm-muted"
                               )}
                             >
                               {item.label}
                             </span>
-                            <span className="text-xs text-[#68655D] block">
+                            <span className="text-xs text-mm-taupe block">
                               {item.description}
                             </span>
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-1.5 text-xs text-[#C7A55A]">
+                        <div className="flex items-center gap-1.5 text-xs text-mm-gold">
                           {isActive && <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />}
                           <ArrowRight
-                            className="w-4 h-4 opacity-50 group-hover:opacity-100 group-hover:translate-x-1 transition-all"
+                            className="w-4 h-4 opacity-55 group-hover:opacity-100 group-hover:translate-x-1 transition-all"
                             aria-hidden="true"
                           />
                         </div>
@@ -365,37 +393,37 @@ export function Navbar() {
             </div>
 
             {/* Bottom Actions & Studio Metadata */}
-            <div className="border-t border-[#E6E1D7] bg-[#F3F0E8] py-4 sm:py-6">
+            <div className="border-t border-mm-border bg-mm-elevated py-4 sm:py-6">
               <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 flex flex-col gap-3 sm:gap-4">
                 {/* Mobile CTA */}
                 <a
                   href="#contact"
                   onClick={(e) => handleNavClick(e, "#contact")}
-                  className="w-full min-h-[48px] py-3.5 px-6 rounded-xl bg-[#171717] text-[#FAF9F6] text-xs uppercase font-bold tracking-wider flex items-center justify-center gap-2 shadow-sm hover:bg-[#262626] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] focus-visible:ring-offset-2"
+                  className="w-full min-h-[48px] py-3.5 px-6 rounded-xl bg-mm-cta-bg text-mm-cta-ink text-xs uppercase font-bold tracking-wider flex items-center justify-center gap-2 shadow-sm hover:bg-mm-cta-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright focus-visible:ring-offset-2 focus-visible:ring-offset-mm-elevated"
                 >
                   <span>Let&apos;s Talk</span>
-                  <ArrowRight className="w-4 h-4 text-[#C7A55A]" aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4 text-mm-cta-arrow" aria-hidden="true" />
                 </a>
 
                 {/* Studio Mini Contact Row */}
-                <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#68655D]">
+                <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-mm-taupe">
                   <div className="flex items-center gap-2">
-                    <MapPin className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+                    <MapPin className="w-3.5 h-3.5 text-mm-gold" aria-hidden="true" />
                     <span>{siteConfig.location.formatted}</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <a
                       href={`mailto:${siteConfig.contact.email}`}
-                      className="hover:text-[#171717] transition-colors flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] rounded px-1"
+                      className="hover:text-mm-ink transition-colors flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright rounded px-1"
                     >
-                      <Mail className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+                      <Mail className="w-3.5 h-3.5 text-mm-gold" aria-hidden="true" />
                       <span>{siteConfig.contact.email}</span>
                     </a>
                     <a
                       href={siteConfig.contact.instagram}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-[#171717] transition-colors flex items-center gap-1 font-semibold text-[#8F6817] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] rounded px-1"
+                      className="hover:text-mm-gold-ink transition-colors flex items-center gap-1 font-semibold text-mm-gold-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright rounded px-1"
                       aria-label="Instagram (opens in a new tab)"
                     >
                       <span>Instagram</span>

@@ -310,25 +310,25 @@ export function Process() {
       id="process"
       ref={sectionRef}
       aria-label="MotionMyth Studios Creative Production Process"
-      className="relative py-16 sm:py-24 md:py-32 bg-[#FAF9F6] text-[#171717] overflow-hidden"
+      className="relative py-16 sm:py-24 md:py-32 bg-mm-canvas text-mm-ink overflow-hidden"
     >
       <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 space-y-12 sm:space-y-16">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#E6E1D7]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-mm-border">
           <div className="space-y-3 max-w-2xl">
             <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" />
-              <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#8F6817]">
+              <span className="w-1.5 h-1.5 rounded-full bg-mm-gold" />
+              <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-mm-gold-ink">
                 How We Collaborate
               </span>
             </div>
 
-            <h2 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.03em] text-[#171717] break-words">
+            <h2 className="font-serif text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.025em] text-mm-ink break-words">
               From raw concept to memorable reality.
             </h2>
           </div>
 
-          <p className="text-xs sm:text-sm text-[#68655D] max-w-md leading-relaxed">
+          <p className="text-xs sm:text-sm text-mm-muted max-w-md leading-relaxed">
             A structured, transparent creative methodology designed to eliminate friction and elevate visual impact from day one. Click any step to inspect its full workflow pipeline.
           </p>
         </div>
@@ -337,12 +337,12 @@ export function Process() {
         <div className="relative">
           {/* Subtle Horizontal Connecting Track (Desktop only) */}
           <div
-            className="hidden lg:block absolute top-[52px] left-[6%] right-[6%] h-[2px] bg-[#E6E1D7] -z-0 pointer-events-none"
+            className="hidden lg:block absolute top-[52px] left-[6%] right-[6%] h-[2px] bg-mm-border -z-0 pointer-events-none"
             aria-hidden="true"
           >
             <div
               ref={lineRef}
-              className="h-full bg-[#C7A55A] origin-left will-change-transform"
+              className="h-full bg-mm-gold origin-left will-change-transform"
               style={{ transform: shouldReduceMotion ? "scaleX(1)" : undefined }}
             />
           </div>
@@ -381,21 +381,21 @@ export function Process() {
                   role="button"
                   aria-haspopup="dialog"
                   aria-labelledby={`process-title-${step.number}`}
-                  className="group relative p-6 sm:p-7 rounded-2xl bg-[#FFFFFF] border border-[#E6E1D7] hover:border-[#C7A55A]/90 shadow-xs hover:shadow-card transition-[border-color,box-shadow] duration-300 flex flex-col justify-between cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]"
+                  className="group relative p-6 sm:p-7 rounded-2xl bg-mm-surface border border-mm-border hover:border-mm-gold shadow-xs hover:shadow-card transition-[border-color,box-shadow] duration-300 flex flex-col justify-between cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright"
                 >
                   <div className="space-y-6">
                     {/* Top Step Number Badge & Icon */}
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="w-8 h-8 rounded-full bg-[#FAF9F6] border border-[#E6E1D7] group-hover:border-[#C7A55A] flex items-center justify-center font-mono text-xs font-bold text-[#171717] transition-colors">
+                        <span className="w-8 h-8 rounded-full bg-mm-pill border border-mm-border group-hover:border-mm-gold flex items-center justify-center font-mono text-xs font-bold text-mm-ink transition-colors">
                           {step.number}
                         </span>
-                        <span className="text-[10px] font-mono uppercase tracking-wider text-[#68655D]">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-mm-taupe">
                           {step.code}
                         </span>
                       </div>
 
-                      <div className="w-9 h-9 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7] flex items-center justify-center text-[#171717] group-hover:text-[#C7A55A] group-hover:bg-[#C7A55A]/10 transition-colors">
+                      <div className="w-9 h-9 rounded-xl bg-mm-pill border border-mm-border flex items-center justify-center text-mm-ink group-hover:text-mm-gold-ink group-hover:border-mm-gold/60 transition-colors">
                         <Icon className="w-4 h-4" aria-hidden="true" />
                       </div>
                     </div>
@@ -404,32 +404,32 @@ export function Process() {
                     <div className="space-y-2">
                       <h3
                         id={`process-title-${step.number}`}
-                        className="text-base sm:text-lg font-bold text-[#171717] group-hover:text-black tracking-tight flex items-center justify-between"
+                        className="text-base sm:text-lg font-bold text-mm-ink group-hover:text-mm-gold-ink tracking-tight flex items-center justify-between transition-colors"
                       >
                         <span>{step.headline}</span>
                         <ArrowUpRight
-                          className="w-4 h-4 text-[#68655D] group-hover:text-[#C7A55A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                          className="w-4 h-4 text-mm-taupe group-hover:text-mm-gold-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                           aria-hidden="true"
                         />
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#68655D] leading-relaxed">
+                      <p className="text-xs sm:text-sm text-mm-muted leading-relaxed">
                         {step.description}
                       </p>
                     </div>
                   </div>
 
                   {/* Bottom Deliverables Pill & Click Hint */}
-                  <div className="pt-6 mt-6 border-t border-[#E6E1D7]/70 space-y-3">
+                  <div className="pt-6 mt-6 border-t border-mm-border/80 space-y-3">
                     <div>
-                      <span className="text-[9px] font-mono uppercase tracking-widest text-[#68655D] block mb-1 font-semibold">
+                      <span className="text-[9px] font-mono uppercase tracking-widest text-mm-taupe block mb-1 font-semibold">
                         Key Outputs:
                       </span>
-                      <p className="text-[11px] font-mono text-[#171717] bg-[#FAF9F6] p-2 rounded-lg border border-[#E6E1D7]/60 leading-snug">
+                      <p className="text-[11px] font-mono text-mm-ink bg-mm-pill/75 p-2.5 rounded-lg border border-mm-border leading-snug">
                         {step.deliverables}
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between text-[10px] font-mono font-semibold text-[#8F6817] pt-1">
+                    <div className="flex items-center justify-between text-[10px] font-mono font-semibold text-mm-gold-ink pt-1 transition-colors">
                       <span>Explore stage details</span>
                       <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                     </div>
@@ -437,7 +437,7 @@ export function Process() {
 
                   {/* Corner Accent Glow on Hover */}
                   <div
-                    className="pointer-events-none absolute bottom-0 right-0 w-24 h-24 bg-[#C7A55A]/5 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="pointer-events-none absolute bottom-0 right-0 w-24 h-24 bg-mm-gold/10 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity"
                     aria-hidden="true"
                   />
                 </motion.div>
@@ -456,17 +456,17 @@ export function Process() {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: false, amount: 0.12 }}
           transition={{ duration: shouldReduceMotion ? 0.2 : 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="p-6 sm:p-8 rounded-2xl bg-[#F3F0E8] border border-[#E6E1D7] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          className="p-6 sm:p-8 rounded-2xl bg-mm-surface border border-mm-border flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-white border border-[#E6E1D7] flex items-center justify-center text-[#C7A55A] shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-mm-pill border border-mm-border flex items-center justify-center text-mm-gold shrink-0">
               <Layers className="w-4 h-4" aria-hidden="true" />
             </div>
             <div>
-              <div className="text-sm font-bold text-[#171717]">
+              <div className="text-sm font-bold text-mm-ink">
                 Milestone-Based Collaboration
               </div>
-              <div className="text-xs text-[#68655D]">
+              <div className="text-xs text-mm-muted">
                 Weekly render checkpoints, clear feedback loops, and direct communication with lead artists.
               </div>
             </div>
@@ -475,10 +475,10 @@ export function Process() {
           <button
             type="button"
             onClick={() => setSelectedStep(steps[0])}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#171717] text-[#FAF9F6] text-xs font-bold uppercase tracking-wider hover:bg-[#262626] transition-colors shrink-0 shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-mm-cta-bg text-mm-cta-ink text-xs font-bold uppercase tracking-wider hover:bg-mm-cta-hover transition-colors shrink-0 shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright cursor-pointer"
           >
             <span>Explore Phase 01</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+            <ArrowRight className="w-3.5 h-3.5 text-mm-cta-arrow" aria-hidden="true" />
           </button>
         </motion.div>
       </div>
@@ -500,7 +500,7 @@ export function Process() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setSelectedStep(null)}
-              className="fixed inset-0 bg-[#171717]/65 backdrop-blur-xs -z-10 cursor-pointer"
+              className="fixed inset-0 bg-[var(--mm-backdrop)] backdrop-blur-sm -z-10 cursor-pointer"
               aria-hidden="true"
             />
 
@@ -515,33 +515,33 @@ export function Process() {
               exit={{ opacity: 0, scale: 0.97, y: 12 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               data-lenis-prevent="true"
-              className="relative w-full max-w-5xl bg-[#FFFFFF] border border-[#E6E1D7] rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col justify-between overscroll-contain"
+              className="relative w-full max-w-5xl bg-mm-surface border border-mm-border rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col justify-between overscroll-contain"
             >
               {/* Luxury Gold Architectural Top Trim */}
               <div
-                className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#C7A55A] to-transparent"
+                className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-mm-gold to-transparent"
                 aria-hidden="true"
               />
 
               {/* Modal Header Row - Fixed Top Bar */}
-              <div className="px-5 py-3.5 sm:px-7 sm:py-4 border-b border-[#E6E1D7] flex items-center justify-between gap-4 bg-[#FFFFFF] shrink-0">
+              <div className="px-5 py-3.5 sm:px-7 sm:py-4 border-b border-mm-border flex items-center justify-between gap-4 bg-mm-surface shrink-0">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7] flex items-center justify-center text-[#C7A55A] shrink-0 shadow-xs">
+                  <div className="w-10 h-10 rounded-xl bg-mm-pill border border-mm-border flex items-center justify-center text-mm-gold shrink-0 shadow-xs">
                     {React.createElement(selectedStep.icon, { className: "w-5 h-5" })}
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] font-bold text-[#68655D]">
+                      <span className="font-mono text-[11px] font-bold text-mm-taupe">
                         {selectedStep.number}
                       </span>
-                      <span className="w-1 h-1 rounded-full bg-[#C7A55A]" />
-                      <span className="text-[10px] font-mono uppercase tracking-[0.18em] font-semibold text-[#8F6817]">
+                      <span className="w-1 h-1 rounded-full bg-mm-gold" />
+                      <span className="text-[10px] font-mono uppercase tracking-[0.18em] font-semibold text-mm-gold-ink">
                         {`PHASE ${selectedStep.number} • Creative Process`}
                       </span>
                     </div>
                     <h3
                       id="process-modal-title"
-                      className="text-lg sm:text-xl md:text-2xl font-extrabold text-[#171717] tracking-tight leading-snug"
+                      className="text-lg sm:text-xl md:text-2xl font-extrabold text-mm-ink tracking-tight leading-snug"
                     >
                       {selectedStep.headline}
                     </h3>
@@ -553,7 +553,7 @@ export function Process() {
                   ref={closeButtonRef}
                   type="button"
                   onClick={() => setSelectedStep(null)}
-                  className="w-9 h-9 rounded-full bg-[#FAF9F6] border border-[#E6E1D7] flex items-center justify-center text-[#171717] hover:bg-[#171717] hover:text-[#FAF9F6] hover:border-[#171717] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] shrink-0 cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-mm-pill border border-mm-border flex items-center justify-center text-mm-ink hover:bg-mm-cta-bg hover:text-mm-cta-ink hover:border-mm-gold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright shrink-0 cursor-pointer"
                   aria-label="Close process stage dialog"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
@@ -570,35 +570,35 @@ export function Process() {
                   <div className="lg:col-span-5 space-y-4">
                     {/* Stage Overview Paragraph */}
                     <div className="space-y-1.5">
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68655D] block">
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-mm-taupe block">
                         Phase Overview
                       </span>
-                      <p className="text-xs sm:text-[13px] text-[#68655D] leading-relaxed">
+                      <p className="text-xs sm:text-[13px] text-mm-muted leading-relaxed">
                         {selectedStep.overview}
                       </p>
                     </div>
 
                     {/* What Client Provides */}
-                    <div className="space-y-2 pt-3 border-t border-[#E6E1D7]">
-                      <div className="p-3 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 space-y-1">
-                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
-                          <UploadCloud className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+                    <div className="space-y-2 pt-3 border-t border-mm-border">
+                      <div className="p-3 rounded-xl bg-mm-pill/75 border border-mm-border space-y-1">
+                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-mm-gold-ink font-semibold">
+                          <UploadCloud className="w-3.5 h-3.5 text-mm-gold" aria-hidden="true" />
                           <span>What You Provide (Client Input)</span>
                         </div>
-                        <p className="text-xs text-[#171717] leading-relaxed font-medium">
+                        <p className="text-xs text-mm-ink leading-relaxed font-medium">
                           {selectedStep.clientInput}
                         </p>
                       </div>
                     </div>
 
                     {/* What Studio Delivers */}
-                    <div className="pt-3 border-t border-[#E6E1D7]">
-                      <div className="p-3 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 space-y-1">
-                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
-                          <FolderDown className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+                    <div className="pt-3 border-t border-mm-border">
+                      <div className="p-3 rounded-xl bg-mm-pill/75 border border-mm-border space-y-1">
+                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-mm-gold-ink font-semibold">
+                          <FolderDown className="w-3.5 h-3.5 text-mm-gold" aria-hidden="true" />
                           <span>Phase Key Outputs</span>
                         </div>
-                        <p className="text-xs text-[#171717] leading-relaxed font-medium">
+                        <p className="text-xs text-mm-ink leading-relaxed font-medium">
                           {selectedStep.deliverables}
                         </p>
                       </div>
@@ -607,35 +607,35 @@ export function Process() {
 
                   {/* Right Column (7 cols on lg) - 4 Workflow Milestones Pipeline */}
                   <div className="lg:col-span-7 space-y-3">
-                    <div className="flex items-center justify-between pb-1.5 border-b border-[#E6E1D7]">
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68655D] flex items-center gap-1.5">
-                        <GitCommit className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+                    <div className="flex items-center justify-between pb-1.5 border-b border-mm-border">
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-mm-taupe flex items-center gap-1.5">
+                        <GitCommit className="w-3.5 h-3.5 text-mm-gold" aria-hidden="true" />
                         <span>4-Step Project Workflow</span>
                       </span>
-                      <span className="text-[9px] font-mono font-bold text-[#7B5812] bg-[#C7A55A]/15 px-2 py-0.5 rounded-full uppercase tracking-wider">
+                      <span className="text-[9px] font-mono font-bold text-mm-gold-ink bg-mm-gold/20 border border-mm-gold/40 px-2 py-0.5 rounded-full uppercase tracking-wider">
                         4 Checkpoints
                       </span>
                     </div>
 
-                    <div className="relative pl-6 space-y-2 border-l-2 border-[#E6E1D7] ml-2.5 pt-0.5">
+                    <div className="relative pl-6 space-y-2 border-l-2 border-mm-border ml-2.5 pt-0.5">
                       {selectedStep.milestones.map((item, idx) => (
                         <div key={item.step} className="relative group">
                           {/* Numbered Milestone Node */}
-                          <div className="absolute -left-[31px] top-1 w-5 h-5 rounded-full bg-[#FFFFFF] border-2 border-[#C7A55A] flex items-center justify-center text-[9px] font-mono font-bold text-[#171717] shadow-2xs">
+                          <div className="absolute -left-[31px] top-1 w-5 h-5 rounded-full bg-mm-canvas border-2 border-mm-gold flex items-center justify-center text-[9px] font-mono font-bold text-mm-ink shadow-2xs">
                             {idx + 1}
                           </div>
 
                           {/* Step Content Card */}
-                          <div className="p-2.5 sm:p-3 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 space-y-0.5 hover:border-[#C7A55A]/60 transition-colors">
+                          <div className="p-2.5 sm:p-3 rounded-xl bg-mm-pill/75 border border-mm-border space-y-0.5 hover:border-mm-gold/75 transition-colors">
                             <div className="flex items-center justify-between gap-2">
-                              <span className="text-xs sm:text-[13px] font-bold text-[#171717] leading-tight">
+                              <span className="text-xs sm:text-[13px] font-bold text-mm-ink leading-tight">
                                 {item.title}
                               </span>
-                              <span className="text-[9px] font-mono text-[#8F6817] font-semibold tracking-wider uppercase shrink-0">
+                              <span className="text-[9px] font-mono text-mm-gold-ink font-semibold tracking-wider uppercase shrink-0">
                                 {item.step}
                               </span>
                             </div>
-                            <p className="text-[11px] sm:text-xs text-[#68655D] leading-relaxed">
+                            <p className="text-[11px] sm:text-xs text-mm-muted leading-relaxed">
                               {item.description}
                             </p>
                           </div>
@@ -646,13 +646,13 @@ export function Process() {
                 </div>
 
                 {/* Typical Turnaround Full-Width Row across both columns */}
-                <div className="pt-4 border-t border-[#E6E1D7]">
-                  <div className="px-4 py-3 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4">
-                    <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold shrink-0">
-                      <Clock className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+                <div className="pt-4 border-t border-mm-border">
+                  <div className="px-4 py-3 rounded-xl bg-mm-pill/75 border border-mm-border flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4">
+                    <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-mm-gold-ink font-semibold shrink-0">
+                      <Clock className="w-3.5 h-3.5 text-mm-gold" aria-hidden="true" />
                       <span>Typical Turnaround</span>
                     </div>
-                    <p className="text-xs text-[#171717] leading-relaxed font-medium sm:text-right">
+                    <p className="text-xs text-mm-ink leading-relaxed font-medium sm:text-right">
                       {selectedStep.timeline}
                     </p>
                   </div>
@@ -660,8 +660,8 @@ export function Process() {
               </div>
 
               {/* Modal Bottom Sticky Actions */}
-              <div className="px-5 py-3.5 sm:px-7 sm:py-4 bg-[#F7F5EF] border-t border-[#E6E1D7] flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
-                <div className="text-[11px] sm:text-xs text-[#68655D]">
+              <div className="px-5 py-3.5 sm:px-7 sm:py-4 bg-mm-input border-t border-mm-border flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+                <div className="text-[11px] sm:text-xs text-mm-taupe">
                   Milestone-based collaboration • Direct founder communication & clear checkpoints
                 </div>
 
@@ -669,10 +669,10 @@ export function Process() {
                   type="button"
                   onClick={handleInquiryFromModal}
                   aria-label={`Start project inquiry from ${selectedStep.title}`}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 rounded-full bg-[#171717] text-[#FAF9F6] text-xs font-bold uppercase tracking-wider shadow-sm hover:bg-[#262626] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] focus-visible:ring-offset-2 shrink-0 cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 rounded-full bg-mm-cta-bg text-mm-cta-ink text-xs font-bold uppercase tracking-wider shadow-sm hover:bg-mm-cta-hover transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright focus-visible:ring-offset-2 focus-visible:ring-offset-mm-canvas shrink-0 cursor-pointer"
                 >
                   <span>Start Your Project</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+                  <ArrowRight className="w-3.5 h-3.5 text-mm-cta-arrow" aria-hidden="true" />
                 </button>
               </div>
             </motion.div>

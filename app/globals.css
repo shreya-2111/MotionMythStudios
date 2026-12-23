@@ -1,19 +1,127 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: var(--font-sans), "Plus Jakarta Sans", "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+@theme inline {
+  --font-sans: var(--mm-font-sans);
+  --font-serif: var(--mm-font-serif);
+  --font-mono: var(--mm-font-mono);
 
-  --shadow-card: 0 4px 20px -2px rgba(23, 23, 23, 0.04), 0 2px 6px -1px rgba(199, 165, 90, 0.02);
-  --shadow-elevated: 0 20px 40px -15px rgba(23, 23, 23, 0.06), 0 8px 16px -4px rgba(199, 165, 90, 0.04);
+  --color-mm-canvas: var(--mm-canvas);
+  --color-mm-elevated: var(--mm-elevated);
+  --color-mm-surface: var(--mm-surface);
+  --color-mm-pill: var(--mm-pill);
+  --color-mm-card-nested: var(--mm-card-nested);
+  --color-mm-input: var(--mm-input);
+  --color-mm-banner-to: var(--mm-banner-to);
+  --color-mm-border: var(--mm-border);
+  --color-mm-ink: var(--mm-ink);
+  --color-mm-muted: var(--mm-muted);
+  --color-mm-taupe: var(--mm-taupe);
+  --color-mm-gold: var(--mm-gold);
+  --color-mm-gold-bright: var(--mm-gold-bright);
+  --color-mm-gold-ink: var(--mm-gold-ink);
+  --color-mm-gold-deep: var(--mm-gold-deep);
+  --color-mm-cta-bg: var(--mm-cta-bg);
+  --color-mm-cta-hover: var(--mm-cta-hover);
+  --color-mm-cta-ink: var(--mm-cta-ink);
+  --color-mm-cta-arrow: var(--mm-cta-arrow);
+  --color-mm-nav-pill: var(--mm-nav-pill);
+  --color-mm-nav-ink: var(--mm-nav-ink);
+  --color-mm-nav-scroll-bg: var(--mm-nav-scroll-bg);
+  --color-mm-selection: var(--mm-selection);
+  --color-mm-selection-ink: var(--mm-selection-ink);
+  --color-mm-error: var(--mm-error);
+  --color-mm-error-text: var(--mm-error-text);
+
+  --shadow-card: var(--mm-shadow-card);
+  --shadow-elevated: var(--mm-shadow-elevated);
 }
 
 :root {
-  /* MotionMyth Light Theme Base Tokens */
-  --bg-primary: #FAF9F6;
-  --text-primary: #171717;
+  /* MotionMyth Obsidian Dark Theme Tokens (Default) */
+  --bg-primary: #131318;
+  --text-primary: #EFE9D5;
+
+  --mm-canvas: #131318;
+  --mm-elevated: #1B1B20;
+  --mm-surface: #1B1B20;
+  --mm-pill: #303035;
+  --mm-card-nested: #131318;
+  --mm-input: #131318;
+  --mm-banner-to: #303035;
+  --mm-border: #47464C;
+  --mm-ink: #EFE9D5;
+  --mm-muted: #CCC6B3;
+  --mm-taupe: #9E9683;
+  --mm-gold: #B49963;
+  --mm-gold-bright: #E0C389;
+  --mm-gold-ink: #E0C389;
+  --mm-gold-deep: #725B2B;
+  --mm-cta-bg: #B49963;
+  --mm-cta-hover: #E0C389;
+  --mm-cta-ink: #131318;
+  --mm-cta-arrow: #131318;
+  --mm-nav-pill: #303035;
+  --mm-nav-ink: #EFE9D5;
+  --mm-nav-pill-ring: rgba(180, 153, 99, 0.38);
+  --mm-nav-scroll-bg: #1B1B20;
+  --mm-selection: #B49963;
+  --mm-selection-ink: #131318;
+  --mm-error: #BA1A1A;
+  --mm-error-text: #F2B8B5;
+  --mm-spotlight: rgba(180, 153, 99, 0.14);
+  --mm-backdrop: rgba(19, 19, 24, 0.80);
+
+  --mm-shadow-card: 0 4px 24px -2px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(180, 153, 99, 0.08);
+  --mm-shadow-elevated: 0 20px 44px -14px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(180, 153, 99, 0.14);
+
+  --mm-font-sans: var(--font-poppins), "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mm-font-serif: var(--font-bitter), "Bitter", Georgia, serif;
+  --mm-font-mono: var(--font-spline-mono), "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Base Light Theme Setup */
+/* Previous Warm Ivory Light Theme Tokens */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg-primary: #FAF9F6;
+  --text-primary: #171717;
+
+  --mm-canvas: #FAF9F6;
+  --mm-elevated: #F3F0E8;
+  --mm-surface: #FFFFFF;
+  --mm-pill: #FAF9F6;
+  --mm-card-nested: #FFFFFF;
+  --mm-input: #FAF9F6;
+  --mm-banner-to: #F3F0E8;
+  --mm-border: #E6E1D7;
+  --mm-ink: #171717;
+  --mm-muted: #68655D;
+  --mm-taupe: #68655D;
+  --mm-gold: #C7A55A;
+  --mm-gold-bright: #C7A55A;
+  --mm-gold-ink: #8F6817;
+  --mm-gold-deep: #9A7B38;
+  --mm-cta-bg: #171717;
+  --mm-cta-hover: #262626;
+  --mm-cta-ink: #FAF9F6;
+  --mm-cta-arrow: #C7A55A;
+  --mm-nav-pill: #F3F0E8;
+  --mm-nav-ink: #171717;
+  --mm-nav-pill-ring: rgba(199, 165, 90, 0.22);
+  --mm-nav-scroll-bg: #FAF9F6;
+  --mm-selection: #E8D7A7;
+  --mm-selection-ink: #171717;
+  --mm-error: #DC2626;
+  --mm-error-text: #B91C1C;
+  --mm-spotlight: rgba(199, 165, 90, 0.12);
+  --mm-backdrop: rgba(23, 23, 23, 0.45);
+
+  --mm-shadow-card: 0 4px 20px -2px rgba(23, 23, 23, 0.04), 0 2px 6px -1px rgba(199, 165, 90, 0.02);
+  --mm-shadow-elevated: 0 20px 40px -15px rgba(23, 23, 23, 0.06), 0 8px 16px -4px rgba(199, 165, 90, 0.04);
+
+  --mm-font-sans: var(--font-jakarta), "Plus Jakarta Sans", "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mm-font-serif: var(--font-jakarta), "Plus Jakarta Sans", "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
 * {
   box-sizing: border-box;
   scrollbar-width: none !important; /* Firefox */
@@ -33,7 +141,7 @@ html {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   scroll-behavior: auto;
-  color-scheme: light;
+  color-scheme: dark;
   overflow-x: hidden;
   width: 100%;
   scrollbar-width: none !important;
@@ -62,13 +170,13 @@ body {
 
 /* Luxury Editorial selection highlight */
 ::selection {
-  background-color: #E8D7A7;
-  color: #171717;
+  background-color: var(--mm-selection);
+  color: var(--mm-selection-ink);
 }
 
 /* Focus visible keyboard indicator */
 :focus-visible {
-  outline: 2px solid #C7A55A;
+  outline: 2px solid var(--mm-gold-bright);
   outline-offset: 2px;
 }
 
@@ -116,10 +224,10 @@ textarea {
   font-size: clamp(2.5rem, 13.5vw, 14.5rem);
   background-image: linear-gradient(
     180deg,
-    rgba(199, 165, 90, 0.90) 0%,
-    rgba(199, 165, 90, 0.65) 30%,
-    rgba(199, 165, 90, 0.28) 65%,
-    rgba(199, 165, 90, 0.06) 92%,
+    rgba(224, 195, 137, 0.92) 0%,
+    rgba(180, 153, 99, 0.65) 32%,
+    rgba(180, 153, 99, 0.24) 68%,
+    rgba(180, 153, 99, 0.06) 92%,
     transparent 100%
   );
   background-size: 100% 125%;
@@ -133,6 +241,17 @@ textarea {
   user-select: none;
   cursor: pointer;
   line-height: 1;
+}
+
+html[data-theme="light"] .kretoss-typography-letter {
+  background-image: linear-gradient(
+    180deg,
+    rgba(199, 165, 90, 0.90) 0%,
+    rgba(199, 165, 90, 0.65) 30%,
+    rgba(199, 165, 90, 0.28) 65%,
+    rgba(199, 165, 90, 0.06) 92%,
+    transparent 100%
+  );
 }
 
 /* Infinite Logo Marquee animation (externalized for strict style-src-elem CSP) */

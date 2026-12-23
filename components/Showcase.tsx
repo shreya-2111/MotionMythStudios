@@ -84,8 +84,8 @@ const projectsData: ProjectData[] = [
     techStack: ["Cinema 4D", "Octane Render", "Substance 3D", "DaVinci Resolve", "CAD Exchange"],
     deliverables: "4K Master Video Flythrough, 360° Interactive Turntable, 8x High-Res Print Stills (8000x4500).",
     icon: Box,
-    accentColor: "#C7A55A",
-    gradient: "from-[#1F1D19] via-[#2A261F] to-[#171717]",
+    accentColor: "#B49963",
+    gradient: "from-[#1B1B20] via-[#303035] to-[#131318]",
   },
   {
     id: "aether-os",
@@ -123,8 +123,8 @@ const projectsData: ProjectData[] = [
     techStack: ["After Effects", "Cinema 4D", "Figma", "Lottie / Bodymovin", "Ableton Live"],
     deliverables: "90s Broadcast Launch Film, 15s Teaser Cutdowns, Interactive Web Lottie Suite, Brand Motion Guidelines.",
     icon: Sparkles,
-    accentColor: "#C7A55A",
-    gradient: "from-[#1C2024] via-[#232930] to-[#171717]",
+    accentColor: "#B49963",
+    gradient: "from-[#181B22] via-[#242934] to-[#131318]",
   },
   {
     id: "kassapa-monolith",
@@ -162,8 +162,8 @@ const projectsData: ProjectData[] = [
     techStack: ["Blender 3D", "Cycles Ray-Tracing", "Photogrammetry", "Lightroom", "Photoshop"],
     deliverables: "6x 8K Master Architectural Visuals, 360° Interior VR Panorama, Architectural Material Specification Board.",
     icon: Box,
-    accentColor: "#C7A55A",
-    gradient: "from-[#26201B] via-[#332A22] to-[#171717]",
+    accentColor: "#B49963",
+    gradient: "from-[#221E19] via-[#302A22] to-[#131318]",
   },
   {
     id: "neon-protocol",
@@ -201,8 +201,8 @@ const projectsData: ProjectData[] = [
     techStack: ["Nuke", "Houdini FX", "Syntheyes 3D", "DaVinci Resolve Studio", "Mocha Pro"],
     deliverables: "Uncompressed 12-bit 4K EXR Master Plates, Cinematic Teaser Sequence, Breakdown VFX Reel.",
     icon: Flame,
-    accentColor: "#C7A55A",
-    gradient: "from-[#192229] via-[#202E38] to-[#171717]",
+    accentColor: "#B49963",
+    gradient: "from-[#171E24] via-[#202B34] to-[#131318]",
   },
   {
     id: "veloce-hypercar",
@@ -240,8 +240,8 @@ const projectsData: ProjectData[] = [
     techStack: ["Premiere Pro", "DaVinci Resolve", "After Effects", "Pro Tools", "CGI Motion Plates"],
     deliverables: "60s Broadcast Master (Apple ProRes 422 HQ), 30s TVC, 15s Vertical Reels, Uncompressed Audio Stems.",
     icon: Video,
-    accentColor: "#C7A55A",
-    gradient: "from-[#241F1C] via-[#2F2620] to-[#171717]",
+    accentColor: "#B49963",
+    gradient: "from-[#211D1A] via-[#2D2621] to-[#131318]",
   },
   {
     id: "origin-botanica",
@@ -279,8 +279,8 @@ const projectsData: ProjectData[] = [
     techStack: ["Illustrator", "Photoshop", "InDesign", "Blender (Mockups)", "Figma"],
     deliverables: "Vector Print Production Files (CMYK + Spot Die Lines), Master Key Visuals (300DPI), Comprehensive Brand Guide.",
     icon: Palette,
-    accentColor: "#C7A55A",
-    gradient: "from-[#21211E] via-[#2B2B26] to-[#171717]",
+    accentColor: "#B49963",
+    gradient: "from-[#1D1D1A] via-[#2A2A24] to-[#131318]",
   },
 ];
 
@@ -386,25 +386,25 @@ export function Showcase() {
     <section
       id="showcase"
       aria-label="MotionMyth Studios Project Showcase"
-      className="relative py-16 sm:py-24 md:py-32 bg-[#F3F0E8] text-[#171717] overflow-hidden border-b border-[#E6E1D7]"
+      className="relative py-16 sm:py-24 md:py-32 bg-mm-elevated text-mm-ink overflow-hidden border-y border-mm-border"
     >
       <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 space-y-12 sm:space-y-16">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#E6E1D7]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-mm-border">
           <div className="space-y-3 max-w-2xl">
             <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" />
-              <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#886214]">
+              <span className="w-1.5 h-1.5 rounded-full bg-mm-gold" />
+              <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-mm-gold-ink">
                 Visual Pipeline • Studio Concepts
               </span>
             </div>
 
-            <h2 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.03em] text-[#171717] break-words">
+            <h2 className="font-serif text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.025em] text-mm-ink break-words">
               Crafted frames. Tangible impact.
             </h2>
           </div>
 
-          <p className="text-xs sm:text-sm text-[#68655D] max-w-md leading-relaxed">
+          <p className="text-xs sm:text-sm text-mm-muted max-w-md leading-relaxed">
             Illustrative production concepts demonstrating our technical pipelines across 3D visualisation, motion design, editorial, and VFX. Click any concept to inspect the studio workflow breakdown.
           </p>
         </div>
@@ -419,10 +419,10 @@ export function Showcase() {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-mono font-semibold transition-all shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] ${
+                className={`px-4 py-2 rounded-full text-xs font-mono font-semibold transition-all shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright ${
                   isActive
-                    ? "bg-[#171717] text-[#FAF9F6] shadow-xs"
-                    : "bg-[#FFFFFF] text-[#68655D] border border-[#E6E1D7] hover:border-[#C7A55A] hover:text-[#171717]"
+                    ? "bg-mm-cta-bg text-mm-cta-ink shadow-xs"
+                    : "bg-mm-card-nested text-mm-muted border border-mm-border hover:border-mm-gold hover:text-mm-ink"
                 }`}
               >
                 {cat}
@@ -468,49 +468,49 @@ export function Showcase() {
                 tabIndex={0}
                 role="button"
                 aria-haspopup="dialog"
-                className="group relative rounded-2xl bg-[#FFFFFF] border border-[#E6E1D7] hover:border-[#C7A55A]/90 shadow-xs hover:shadow-card transition-[border-color,box-shadow] duration-300 flex flex-col justify-between overflow-hidden cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]"
+                className="group relative rounded-2xl bg-mm-card-nested border border-mm-border hover:border-mm-gold shadow-xs hover:shadow-card transition-[border-color,box-shadow] duration-300 flex flex-col justify-between overflow-hidden cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright"
               >
                 {/* Visual Architectural Canvas Banner */}
                 <div
-                  className={`relative h-48 sm:h-52 w-full bg-gradient-to-br ${project.gradient} p-5 flex flex-col justify-between overflow-hidden border-b border-[#E6E1D7]`}
+                  className={`relative h-48 sm:h-52 w-full bg-gradient-to-br ${project.gradient} p-5 flex flex-col justify-between overflow-hidden border-b border-mm-border`}
                 >
                   {/* Subtle Grid Canvas Pattern */}
                   <div
-                    className="absolute inset-0 opacity-15 bg-[radial-gradient(#FAF9F6_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"
+                    className="absolute inset-0 opacity-15 bg-[radial-gradient(#EFE9D5_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"
                     aria-hidden="true"
                   />
 
                   {/* Top Canvas Coordinates & Aspect Ratio Badge */}
-                  <div className="relative z-10 flex items-center justify-between text-[10px] font-mono font-medium text-[#FAF9F6]/80">
-                    <span className="flex items-center gap-1.5 bg-[#171717]/60 backdrop-blur-xs px-2 py-0.5 rounded border border-white/10">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" />
+                  <div className="relative z-10 flex items-center justify-between text-[10px] font-mono font-medium text-[#EFE9D5]/85">
+                    <span className="flex items-center gap-1.5 bg-[#131318]/75 backdrop-blur-xs px-2 py-0.5 rounded border border-[#47464C]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#B49963]" />
                       <span>{project.aspectRatio}</span>
                     </span>
-                    <span className="text-[#C7A55A] font-bold font-mono tracking-wider">
+                    <span className="text-[#E0C389] font-bold font-mono tracking-wider">
                       {project.year}
                     </span>
                   </div>
 
                   {/* Center Artistic Emblem Watermark */}
                   <div
-                    className="absolute inset-0 flex items-center justify-center opacity-10 group-hover:opacity-20 group-hover:scale-105 transition-all duration-500 pointer-events-none"
+                    className="absolute inset-0 flex items-center justify-center opacity-12 group-hover:opacity-22 group-hover:scale-105 transition-all duration-500 pointer-events-none"
                     aria-hidden="true"
                   >
-                    <Icon className="w-28 h-28 text-white" />
+                    <Icon className="w-28 h-28 text-[#EFE9D5]" />
                   </div>
 
                   {/* Bottom Canvas Client Label */}
                   <div className="relative z-10 flex items-end justify-between">
                     <div>
-                      <span className="text-[10px] font-mono text-[#C7A55A] uppercase tracking-wider block font-semibold">
+                      <span className="text-[10px] font-mono text-[#E0C389] uppercase tracking-wider block font-semibold">
                         {project.client}
                       </span>
-                      <span className="text-xs font-mono font-bold text-[#FAF9F6]">
+                      <span className="text-xs font-mono font-bold text-[#EFE9D5]">
                         {project.disciplineTag}
                       </span>
                     </div>
 
-                    <div className="w-8 h-8 rounded-full bg-[#FAF9F6]/10 backdrop-blur-xs border border-white/20 flex items-center justify-center text-[#FAF9F6] group-hover:bg-[#C7A55A] group-hover:text-[#171717] group-hover:border-[#C7A55A] transition-all">
+                    <div className="w-8 h-8 rounded-full bg-[#131318]/60 backdrop-blur-xs border border-[#47464C] flex items-center justify-center text-[#EFE9D5] group-hover:bg-[#B49963] group-hover:text-[#131318] group-hover:border-[#B49963] transition-all">
                       <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                     </div>
                   </div>
@@ -519,44 +519,44 @@ export function Showcase() {
                 {/* Card Content Area */}
                 <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between text-xs font-mono text-[#68655D]">
+                    <div className="flex items-center justify-between text-xs font-mono text-mm-taupe">
                       <span>CONCEPT // {project.number}</span>
-                      <span className="text-[#8F6817] font-semibold">{project.category}</span>
+                      <span className="text-mm-gold-ink font-semibold">{project.category}</span>
                     </div>
 
                     <h3
                       id={`showcase-title-${project.id}`}
-                      className="text-lg sm:text-xl font-bold text-[#171717] group-hover:text-black tracking-tight leading-snug"
+                      className="text-lg sm:text-xl font-bold text-mm-ink group-hover:text-mm-gold-ink tracking-tight leading-snug transition-colors"
                     >
                       {project.title}
                     </h3>
 
-                    <p className="text-xs sm:text-sm text-[#68655D] leading-relaxed line-clamp-2">
+                    <p className="text-xs sm:text-sm text-mm-muted leading-relaxed line-clamp-2">
                       {project.shortDescription}
                     </p>
                   </div>
 
                   {/* Tech Stack Pills & View Action */}
-                  <div className="pt-4 border-t border-[#E6E1D7]/70 space-y-3">
+                  <div className="pt-4 border-t border-mm-border/80 space-y-3">
                     <div className="flex flex-wrap gap-1.5">
                       {project.techStack.slice(0, 3).map((tool) => (
                         <span
                           key={tool}
-                          className="px-2 py-0.5 rounded bg-[#FAF9F6] text-[10px] font-mono text-[#68655D] border border-[#E6E1D7]/70"
+                          className="px-2 py-0.5 rounded bg-mm-pill/80 text-[10px] font-mono text-mm-muted border border-mm-border"
                         >
                           {tool}
                         </span>
                       ))}
                       {project.techStack.length > 3 && (
-                        <span className="px-2 py-0.5 rounded bg-[#FAF9F6] text-[10px] font-mono text-[#8F6817] border border-[#E6E1D7]/70 font-semibold">
+                        <span className="px-2 py-0.5 rounded bg-mm-pill/80 text-[10px] font-mono text-mm-gold-ink border border-mm-border font-semibold">
                           +{project.techStack.length - 3} more
                         </span>
                       )}
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] font-mono font-semibold text-[#171717] group-hover:text-[#8F6817] transition-colors pt-1">
+                    <div className="flex items-center justify-between text-[11px] font-mono font-semibold text-mm-ink group-hover:text-mm-gold-ink transition-colors pt-1">
                       <span>Inspect case study</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                      <ArrowRight className="w-3.5 h-3.5 text-mm-gold group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                     </div>
                   </div>
                 </div>
@@ -575,17 +575,17 @@ export function Showcase() {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: false, amount: 0.12 }}
           transition={{ duration: shouldReduceMotion ? 0.2 : 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="p-6 sm:p-8 rounded-2xl bg-[#FAF9F6] border border-[#E6E1D7] flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-xs"
+          className="p-6 sm:p-8 rounded-2xl bg-mm-card-nested border border-mm-border flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-xs"
         >
           <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-white border border-[#E6E1D7] flex items-center justify-center text-[#C7A55A] shrink-0 shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-mm-pill border border-mm-border flex items-center justify-center text-mm-gold shrink-0 shadow-xs">
               <Layers className="w-5 h-5" aria-hidden="true" />
             </div>
             <div className="space-y-0.5">
-              <div className="text-sm font-bold text-[#171717]">
+              <div className="text-sm font-bold text-mm-ink">
                 Ready to elevate your visual presence?
               </div>
-              <div className="text-xs text-[#68655D]">
+              <div className="text-xs text-mm-muted">
                 Whether you need high-fidelity 3D, commercial motion graphics, or turnkey visual campaigns.
               </div>
             </div>
@@ -593,10 +593,10 @@ export function Showcase() {
 
           <a
             href="#contact"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#171717] text-[#FAF9F6] text-xs font-bold uppercase tracking-wider hover:bg-[#262626] transition-colors shrink-0 shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-mm-cta-bg text-mm-cta-ink text-xs font-bold uppercase tracking-wider hover:bg-mm-cta-hover transition-colors shrink-0 shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright"
           >
             <span>Commission A Project</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+            <ArrowRight className="w-3.5 h-3.5 text-mm-cta-arrow" aria-hidden="true" />
           </a>
         </motion.div>
       </div>
@@ -618,7 +618,7 @@ export function Showcase() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setSelectedProject(null)}
-              className="fixed inset-0 bg-[#171717]/65 backdrop-blur-xs -z-10 cursor-pointer"
+              className="fixed inset-0 bg-[var(--mm-backdrop)] backdrop-blur-sm -z-10 cursor-pointer"
               aria-hidden="true"
             />
 
@@ -633,33 +633,33 @@ export function Showcase() {
               exit={{ opacity: 0, scale: 0.97, y: 12 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               data-lenis-prevent="true"
-              className="relative w-full max-w-5xl bg-[#FFFFFF] border border-[#E6E1D7] rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col justify-between overscroll-contain"
+              className="relative w-full max-w-5xl bg-mm-surface border border-mm-border rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col justify-between overscroll-contain"
             >
               {/* Luxury Gold Architectural Top Trim */}
               <div
-                className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#C7A55A] to-transparent"
+                className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-mm-gold to-transparent"
                 aria-hidden="true"
               />
 
               {/* Modal Header Row - Fixed Top Bar */}
-              <div className="px-5 py-3.5 sm:px-7 sm:py-4 border-b border-[#E6E1D7] flex items-center justify-between gap-4 bg-[#FFFFFF] shrink-0">
+              <div className="px-5 py-3.5 sm:px-7 sm:py-4 border-b border-mm-border flex items-center justify-between gap-4 bg-mm-surface shrink-0">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7] flex items-center justify-center text-[#C7A55A] shrink-0 shadow-xs">
+                  <div className="w-10 h-10 rounded-xl bg-mm-pill border border-mm-border flex items-center justify-center text-mm-gold shrink-0 shadow-xs">
                     {React.createElement(selectedProject.icon, { className: "w-5 h-5" })}
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] font-bold text-[#68655D]">
+                      <span className="font-mono text-[11px] font-bold text-mm-taupe">
                         CONCEPT // {selectedProject.number}
                       </span>
-                      <span className="w-1 h-1 rounded-full bg-[#C7A55A]" />
-                      <span className="text-[10px] font-mono uppercase tracking-[0.18em] font-semibold text-[#8F6817]">
+                      <span className="w-1 h-1 rounded-full bg-mm-gold" />
+                      <span className="text-[10px] font-mono uppercase tracking-[0.18em] font-semibold text-mm-gold-ink">
                         {selectedProject.category} • {selectedProject.year}
                       </span>
                     </div>
                     <h3
                       id="project-modal-title"
-                      className="text-lg sm:text-xl md:text-2xl font-extrabold text-[#171717] tracking-tight leading-snug"
+                      className="text-lg sm:text-xl md:text-2xl font-extrabold text-mm-ink tracking-tight leading-snug"
                     >
                       {selectedProject.title}
                     </h3>
@@ -671,7 +671,7 @@ export function Showcase() {
                   ref={closeButtonRef}
                   type="button"
                   onClick={() => setSelectedProject(null)}
-                  className="w-9 h-9 rounded-full bg-[#FAF9F6] border border-[#E6E1D7] flex items-center justify-center text-[#171717] hover:bg-[#171717] hover:text-[#FAF9F6] hover:border-[#171717] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] shrink-0 cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-mm-pill border border-mm-border flex items-center justify-center text-mm-ink hover:bg-mm-cta-bg hover:text-mm-cta-ink hover:border-mm-gold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright shrink-0 cursor-pointer"
                   aria-label="Close studio concept dialog"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
@@ -687,23 +687,23 @@ export function Showcase() {
                   {/* Left Column (5 cols on lg) - Challenge, Solution, Specs, Tech Stack */}
                   <div className="lg:col-span-5 space-y-4">
                     {/* Client & Discipline Metadata */}
-                    <div className="grid grid-cols-2 gap-2 pb-3 border-b border-[#E6E1D7]">
-                      <div className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70">
-                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
-                          <Building2 className="w-3 h-3 text-[#C7A55A]" aria-hidden="true" />
+                    <div className="grid grid-cols-2 gap-2 pb-3 border-b border-mm-border">
+                      <div className="p-2.5 rounded-xl bg-mm-pill/75 border border-mm-border">
+                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-mm-gold-ink font-semibold">
+                          <Building2 className="w-3 h-3 text-mm-gold" aria-hidden="true" />
                           <span>Concept Scope</span>
                         </div>
-                        <p className="text-xs font-bold text-[#171717] mt-0.5 truncate">
+                        <p className="text-xs font-bold text-mm-ink mt-0.5 truncate">
                           {selectedProject.client}
                         </p>
                       </div>
 
-                      <div className="p-2.5 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70">
-                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
-                          <Tag className="w-3 h-3 text-[#C7A55A]" aria-hidden="true" />
+                      <div className="p-2.5 rounded-xl bg-mm-pill/75 border border-mm-border">
+                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-mm-gold-ink font-semibold">
+                          <Tag className="w-3 h-3 text-mm-gold" aria-hidden="true" />
                           <span>Format</span>
                         </div>
-                        <p className="text-xs font-bold text-[#171717] mt-0.5 truncate">
+                        <p className="text-xs font-bold text-mm-ink mt-0.5 truncate">
                           {selectedProject.aspectRatio}
                         </p>
                       </div>
@@ -711,35 +711,35 @@ export function Showcase() {
 
                     {/* The Creative Challenge */}
                     <div className="space-y-1">
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68655D] block">
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-mm-taupe block">
                         The Creative Challenge
                       </span>
-                      <p className="text-xs text-[#68655D] leading-relaxed">
+                      <p className="text-xs text-mm-muted leading-relaxed">
                         {selectedProject.challenge}
                       </p>
                     </div>
 
                     {/* The Visual Solution */}
-                    <div className="space-y-1 pt-2 border-t border-[#E6E1D7]">
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68655D] block">
+                    <div className="space-y-1 pt-2 border-t border-mm-border">
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-mm-taupe block">
                         The Visual Solution
                       </span>
-                      <p className="text-xs text-[#171717] leading-relaxed font-medium">
+                      <p className="text-xs text-mm-ink leading-relaxed font-medium">
                         {selectedProject.solution}
                       </p>
                     </div>
 
                     {/* Production Tech Stack */}
-                    <div className="space-y-2 pt-3 border-t border-[#E6E1D7]">
-                      <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
-                        <Cpu className="w-3 h-3 text-[#C7A55A]" aria-hidden="true" />
+                    <div className="space-y-2 pt-3 border-t border-mm-border">
+                      <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-mm-taupe font-semibold">
+                        <Cpu className="w-3 h-3 text-mm-gold" aria-hidden="true" />
                         <span>Production Pipeline & Software</span>
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {selectedProject.techStack.map((tool) => (
                           <span
                             key={tool}
-                            className="px-2.5 py-1 rounded-md bg-[#FAF9F6] text-[10px] font-mono text-[#171717] border border-[#E6E1D7] font-medium"
+                            className="px-2.5 py-1 rounded-md bg-mm-pill text-[10px] font-mono text-mm-ink border border-mm-border font-medium"
                           >
                             {tool}
                           </span>
@@ -748,12 +748,12 @@ export function Showcase() {
                     </div>
 
                     {/* Deliverables Output */}
-                    <div className="p-3 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 space-y-0.5">
-                      <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold">
-                        <MonitorCheck className="w-3 h-3 text-[#C7A55A]" aria-hidden="true" />
+                    <div className="p-3 rounded-xl bg-mm-pill/75 border border-mm-border space-y-0.5">
+                      <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-mm-gold-ink font-semibold">
+                        <MonitorCheck className="w-3 h-3 text-mm-gold" aria-hidden="true" />
                         <span>Target Delivery Spec</span>
                       </div>
-                      <p className="text-[11px] text-[#171717] leading-relaxed font-medium">
+                      <p className="text-[11px] text-mm-ink leading-relaxed font-medium">
                         {selectedProject.deliverables}
                       </p>
                     </div>
@@ -761,30 +761,30 @@ export function Showcase() {
 
                   {/* Right Column (7 cols on lg) - 4 Technical Execution Highlights */}
                   <div className="lg:col-span-7 space-y-3">
-                    <div className="flex items-center justify-between pb-1.5 border-b border-[#E6E1D7]">
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68655D] flex items-center gap-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+                    <div className="flex items-center justify-between pb-1.5 border-b border-mm-border">
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-mm-taupe flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-mm-gold" aria-hidden="true" />
                         <span>Pipeline Focus & Execution</span>
                       </span>
-                      <span className="text-[9px] font-mono font-bold text-[#7B5812] bg-[#C7A55A]/15 px-2 py-0.5 rounded-full uppercase tracking-wider">
+                      <span className="text-[9px] font-mono font-bold text-mm-gold-ink bg-mm-gold/20 border border-mm-gold/40 px-2 py-0.5 rounded-full uppercase tracking-wider">
                         Technical Blueprint
                       </span>
                     </div>
 
-                    <div className="relative pl-6 space-y-2.5 border-l-2 border-[#E6E1D7] ml-2.5 pt-0.5">
+                    <div className="relative pl-6 space-y-2.5 border-l-2 border-mm-border ml-2.5 pt-0.5">
                       {selectedProject.highlights.map((item, idx) => (
                         <div key={item.title} className="relative group">
                           {/* Numbered Milestone Node */}
-                          <div className="absolute -left-[31px] top-1 w-5 h-5 rounded-full bg-[#FFFFFF] border-2 border-[#C7A55A] flex items-center justify-center text-[9px] font-mono font-bold text-[#171717] shadow-2xs">
+                          <div className="absolute -left-[31px] top-1 w-5 h-5 rounded-full bg-mm-canvas border-2 border-mm-gold flex items-center justify-center text-[9px] font-mono font-bold text-mm-ink shadow-2xs">
                             {idx + 1}
                           </div>
 
                           {/* Highlight Card */}
-                          <div className="p-3 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 space-y-0.5 hover:border-[#C7A55A]/60 transition-colors">
-                            <span className="text-xs sm:text-[13px] font-bold text-[#171717] leading-tight block">
+                          <div className="p-3 rounded-xl bg-mm-pill/75 border border-mm-border space-y-0.5 hover:border-mm-gold/75 transition-colors">
+                            <span className="text-xs sm:text-[13px] font-bold text-mm-ink leading-tight block">
                               {item.title}
                             </span>
-                            <p className="text-[11px] sm:text-xs text-[#68655D] leading-relaxed">
+                            <p className="text-[11px] sm:text-xs text-mm-muted leading-relaxed">
                               {item.description}
                             </p>
                           </div>
@@ -796,18 +796,18 @@ export function Showcase() {
               </div>
 
               {/* Modal Bottom Sticky Actions */}
-              <div className="px-5 py-3.5 sm:px-7 sm:py-4 bg-[#F7F5EF] border-t border-[#E6E1D7] flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
-                <div className="text-[11px] sm:text-xs text-[#68655D]">
+              <div className="px-5 py-3.5 sm:px-7 sm:py-4 bg-mm-input border-t border-mm-border flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+                <div className="text-[11px] sm:text-xs text-mm-taupe">
                   Direct director consultation • Response within 24 hours
                 </div>
 
                 <button
                   type="button"
                   onClick={() => handleCommissionClick(selectedProject.title)}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 rounded-full bg-[#171717] text-[#FAF9F6] text-xs font-bold uppercase tracking-wider shadow-sm hover:bg-[#262626] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] focus-visible:ring-offset-2 shrink-0 cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 rounded-full bg-mm-cta-bg text-mm-cta-ink text-xs font-bold uppercase tracking-wider shadow-sm hover:bg-mm-cta-hover transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright focus-visible:ring-offset-2 focus-visible:ring-offset-mm-canvas shrink-0 cursor-pointer"
                 >
                   <span>Commission A Similar Project</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+                  <ArrowRight className="w-3.5 h-3.5 text-mm-cta-arrow" aria-hidden="true" />
                 </button>
               </div>
             </motion.div>

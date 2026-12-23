@@ -128,7 +128,7 @@ export function SplashScreen() {
               ease: [0.77, 0, 0.175, 1], // Luxury cubic bezier curtain lift
             },
           }}
-          className="fixed inset-0 z-[9999] flex flex-col justify-between p-6 sm:p-10 md:p-12 bg-[#15141A] text-[#FAF9F6] select-none overflow-hidden touch-none"
+          className="fixed inset-0 z-[9999] flex flex-col justify-between p-6 sm:p-10 md:p-12 bg-[#131318] text-[#EFE9D5] select-none overflow-hidden touch-none"
           data-lenis-prevent="true"
           role="dialog"
           aria-modal="true"
@@ -136,29 +136,29 @@ export function SplashScreen() {
         >
           {/* Ambient Caustic Gold Centerpiece Glow */}
           <div
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[580px] h-[340px] sm:h-[580px] rounded-full bg-[#C7A55A]/14 blur-[120px] pointer-events-none"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[580px] h-[340px] sm:h-[580px] rounded-full bg-[#B49963]/14 blur-[120px] pointer-events-none"
             aria-hidden="true"
           />
 
           {/* Luxury Architectural Background Grid Pattern */}
           <div
-            className="absolute inset-0 opacity-10 bg-[radial-gradient(#FAF9F6_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"
+            className="absolute inset-0 opacity-10 bg-[radial-gradient(#EFE9D5_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"
             aria-hidden="true"
           />
 
           {/* Bottom Golden Edge Highlight on Exit Curtain */}
           <div
-            className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#C7A55A] to-transparent pointer-events-none"
+            className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#B49963] to-transparent pointer-events-none"
             aria-hidden="true"
           />
 
           {/* Top Bar: Studio Coordinates */}
-          <div className="relative z-10 flex items-center justify-between text-[10px] sm:text-[11px] font-mono tracking-[0.2em] text-[#8E8B83]">
+          <div className="relative z-10 flex items-center justify-between text-[10px] sm:text-[11px] font-mono tracking-[0.2em] text-[#9E9683]">
             <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A] animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#B49963] animate-pulse" />
               <span>MM // 2026 • DIRECTORS SUITE</span>
             </div>
-            <div className="text-[9px] uppercase tracking-[0.25em] text-[#68655D]">
+            <div className="text-[9px] uppercase tracking-[0.25em] text-[#9E9683]">
               CREATIVE VISUAL PRODUCTION
             </div>
           </div>
@@ -191,7 +191,7 @@ export function SplashScreen() {
                   repeatType: "reverse",
                   ease: "easeInOut",
                 }}
-                className="absolute w-44 h-44 sm:w-60 sm:h-60 rounded-full bg-[#C7A55A]/25 blur-3xl pointer-events-none"
+                className="absolute w-44 h-44 sm:w-60 sm:h-60 rounded-full bg-[#B49963]/25 blur-3xl pointer-events-none"
                 aria-hidden="true"
               />
 
@@ -199,17 +199,16 @@ export function SplashScreen() {
                 viewBox="130 80 580 435"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                className="w-36 h-36 sm:w-48 sm:h-48 md:w-56 md:h-56 lg:w-64 lg:h-64 shrink-0 drop-shadow-[0_0_35px_rgba(199,165,90,0.4)]"
+                className="w-36 h-36 sm:w-48 sm:h-48 md:w-56 md:h-56 lg:w-64 lg:h-64 shrink-0 drop-shadow-[0_0_35px_rgba(180,153,99,0.4)]"
                 aria-hidden="true"
               >
                 <defs>
                   {/* Metallic Polished Gold Gradient for Solid Logo Fill */}
                   <linearGradient id="splashGoldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#FFF2D6" />
-                    <stop offset="25%" stopColor="#E5C77D" />
-                    <stop offset="50%" stopColor="#C7A55A" />
-                    <stop offset="75%" stopColor="#96742E" />
-                    <stop offset="100%" stopColor="#5E4519" />
+                    <stop offset="0%" stopColor="#EFE9D5" />
+                    <stop offset="28%" stopColor="#E0C389" />
+                    <stop offset="56%" stopColor="#B49963" />
+                    <stop offset="100%" stopColor="#725B2B" />
                   </linearGradient>
 
                   {/* Specular Platinum-Silver Light Beam Gradient */}
@@ -242,7 +241,7 @@ export function SplashScreen() {
                 <motion.path
                   d={EMBLEM_PATH}
                   fill="none"
-                  stroke="#FFEEC2"
+                  stroke="#E0C389"
                   strokeWidth="4.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -323,7 +322,7 @@ export function SplashScreen() {
                   duration: 1.1,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="text-2xl sm:text-3xl md:text-4xl font-extrabold uppercase text-[#FAF9F6] tracking-[0.28em] ml-[0.28em]"
+                className="text-2xl sm:text-3xl md:text-4xl font-extrabold uppercase text-[#EFE9D5] tracking-[0.28em] ml-[0.28em]"
               >
                 MotionMyth
               </motion.div>
@@ -340,7 +339,7 @@ export function SplashScreen() {
                   duration: 1.0,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="text-[11px] sm:text-xs font-mono font-semibold uppercase text-[#C7A55A] tracking-[0.55em] ml-[0.55em]"
+                className="text-[11px] sm:text-xs font-mono font-semibold uppercase text-[#B49963] tracking-[0.55em] ml-[0.55em]"
               >
                 Studios
               </motion.div>
@@ -355,7 +354,7 @@ export function SplashScreen() {
                   delay: 2.9,
                   duration: 0.9,
                 }}
-                className="font-serif italic text-xs sm:text-sm text-[#8E8B83] pt-2"
+                className="font-serif italic text-xs sm:text-sm text-[#9E9683] pt-2"
               >
                 &ldquo;Where Creativity Never Sleeps.&rdquo;
               </motion.p>
@@ -366,10 +365,10 @@ export function SplashScreen() {
           <div className="relative z-10 w-full max-w-md mx-auto flex flex-col items-center space-y-3">
             {/* Top Telemetry Row: Status & Live Counter */}
             <div className="w-full flex items-center justify-between text-[10px] sm:text-[11px] font-mono tracking-wider">
-              <span ref={statusTextRef} className="text-[#8E8B83] transition-colors">
+              <span ref={statusTextRef} className="text-[#9E9683] transition-colors">
                 INITIALIZING STUDIO PIPELINE CORE...
               </span>
-              <span ref={percentTextRef} className="text-[#C7A55A] font-bold tabular-nums">
+              <span ref={percentTextRef} className="text-[#B49963] font-bold tabular-nums">
                 00%
               </span>
             </div>
@@ -377,7 +376,7 @@ export function SplashScreen() {
             {/* Glowing Razor-Thin Progress Track */}
             <div
               ref={progressTrackRef}
-              className="w-full h-[2px] bg-white/10 rounded-full overflow-hidden relative"
+              className="w-full h-[2px] bg-[#EFE9D5]/12 rounded-full overflow-hidden relative"
               role="progressbar"
               aria-label="MotionMyth Studios loading progress"
               aria-valuenow={0}
@@ -386,13 +385,13 @@ export function SplashScreen() {
             >
               <div
                 ref={progressBarRef}
-                className="h-full bg-gradient-to-r from-[#C7A55A]/40 via-[#FFF2D6] to-[#C7A55A] rounded-full shadow-[0_0_10px_rgba(199,165,90,0.85)] transition-[width] duration-75 ease-linear"
+                className="h-full bg-gradient-to-r from-[#B49963]/40 via-[#E0C389] to-[#B49963] rounded-full shadow-[0_0_10px_rgba(180,153,99,0.85)] transition-[width] duration-75 ease-linear"
                 style={{ width: "0%" }}
               />
             </div>
 
             {/* Subtle Studio Location Signature */}
-            <div className="text-[9px] font-mono uppercase tracking-[0.25em] text-[#68655D] pt-1">
+            <div className="text-[9px] font-mono uppercase tracking-[0.25em] text-[#9E9683] pt-1">
               AHMEDABAD, GUJARAT, INDIA • GLOBAL VISUAL DELIVERY
             </div>
           </div>

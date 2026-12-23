@@ -2,11 +2,10 @@
   <defs>
     <!-- Multi-Stop Metallic Gold Gradient for High Contrast & Brilliance -->
     <linearGradient id="faviconGold" x1="10%" y1="0%" x2="90%" y2="100%">
-      <stop offset="0%" stop-color="#FFF5DF"/>
-      <stop offset="25%" stop-color="#E8CE8E"/>
-      <stop offset="55%" stop-color="#C7A55A"/>
-      <stop offset="85%" stop-color="#A88230"/>
-      <stop offset="100%" stop-color="#7A5A1B"/>
+      <stop offset="0%" stop-color="#EFE9D5"/>
+      <stop offset="28%" stop-color="#E0C389"/>
+      <stop offset="58%" stop-color="#B49963"/>
+      <stop offset="100%" stop-color="#725B2B"/>
     </linearGradient>
 
     <!-- Subtle Optical Drop Shadow for Crisp Separation on Light & Dark Tabs -->

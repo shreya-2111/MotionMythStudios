@@ -372,14 +372,14 @@ function ServiceVisualMotif({
           <motion.div
             animate={reducedMotion ? undefined : { rotate: 360 }}
             transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-            className="absolute w-16 h-16 rounded-full border border-dashed border-[#C7A55A]/55"
+            className="absolute w-16 h-16 rounded-full border border-dashed border-mm-gold/65"
           />
           <motion.div
             animate={reducedMotion ? undefined : { rotate: -360 }}
             transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
-            className="absolute w-12 h-12 rounded-xl border border-[#C7A55A]/35 rotate-45"
+            className="absolute w-12 h-12 rounded-xl border border-mm-gold-bright/40 rotate-45"
           />
-          <div className="relative z-10 w-9 h-9 rounded-xl bg-[#FFFFFF] border border-[#E6E1D7] group-hover:border-[#C7A55A] shadow-xs flex items-center justify-center text-[#171717] group-hover:text-[#8F6817] transition-colors duration-300">
+          <div className="relative z-10 w-9 h-9 rounded-xl bg-mm-surface border border-mm-border group-hover:border-mm-gold shadow-xs flex items-center justify-center text-mm-ink group-hover:text-mm-gold-ink transition-colors duration-300">
             <Icon className="w-4 h-4" aria-hidden="true" />
           </div>
         </div>
@@ -394,7 +394,7 @@ function ServiceVisualMotif({
         { height: 16, delay: 0.48 },
       ];
       return (
-        <div className="relative flex items-center gap-3 px-4 py-2 rounded-xl bg-[#FFFFFF]/90 border border-[#E6E1D7] group-hover:border-[#C7A55A]/60 shadow-2xs transition-colors">
+        <div className="relative flex items-center gap-3 px-4 py-2 rounded-xl bg-mm-surface/95 border border-mm-border group-hover:border-mm-gold/70 shadow-2xs transition-colors">
           <div className="flex items-end gap-1.5 h-9">
             {bars.map((bar, idx) => (
               <motion.span
@@ -411,14 +411,14 @@ function ServiceVisualMotif({
                   ease: "easeInOut",
                 }}
                 style={{ height: `${bar.height}px`, transformOrigin: "bottom" }}
-                className="w-1.5 rounded-full bg-gradient-to-t from-[#C7A55A] to-[#E8D7A7] will-change-transform"
+                className="w-1.5 rounded-full bg-gradient-to-t from-mm-gold to-mm-gold-bright will-change-transform"
               />
             ))}
           </div>
           <motion.div
             animate={reducedMotion ? undefined : { rotate: [0, 90, 0] }}
             transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-            className="w-2.5 h-2.5 bg-[#171717] rotate-45 rounded-[2px] border border-[#C7A55A]"
+            className="w-2.5 h-2.5 bg-mm-gold-bright rotate-45 rounded-[2px] border border-mm-gold-deep"
           />
         </div>
       );
@@ -426,22 +426,22 @@ function ServiceVisualMotif({
 
     case "video-editing":
       return (
-        <div className="relative w-40 h-14 rounded-xl bg-[#FFFFFF]/95 border border-[#E6E1D7] group-hover:border-[#C7A55A]/60 p-2 flex flex-col justify-between overflow-hidden shadow-2xs transition-colors">
+        <div className="relative w-40 h-14 rounded-xl bg-mm-surface/95 border border-mm-border group-hover:border-mm-gold/70 p-2 flex flex-col justify-between overflow-hidden shadow-2xs transition-colors">
           <div className="flex items-center gap-1">
-            <span className="h-2.5 w-10 rounded-sm bg-[#171717]/12" />
-            <span className="h-2.5 w-16 rounded-sm bg-[#C7A55A]/45" />
-            <span className="h-2.5 flex-1 rounded-sm bg-[#171717]/10" />
+            <span className="h-2.5 w-10 rounded-sm bg-mm-pill" />
+            <span className="h-2.5 w-16 rounded-sm bg-mm-gold/55" />
+            <span className="h-2.5 flex-1 rounded-sm bg-mm-pill" />
           </div>
           <div className="flex items-center gap-1">
-            <span className="h-2.5 w-14 rounded-sm bg-[#C7A55A]/25" />
-            <span className="h-2.5 flex-1 rounded-sm bg-[#171717]/15" />
+            <span className="h-2.5 w-14 rounded-sm bg-mm-gold/35" />
+            <span className="h-2.5 flex-1 rounded-sm bg-mm-pill" />
           </div>
           <motion.div
             animate={reducedMotion ? undefined : { x: [8, 136, 8] }}
             transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute top-1 bottom-1 left-0 w-[2px] bg-[#C7A55A] rounded-full will-change-transform"
+            className="absolute top-1 bottom-1 left-0 w-[2px] bg-mm-gold-bright rounded-full will-change-transform"
           >
-            <span className="absolute -top-0.5 -left-[3px] w-2 h-2 rounded-full bg-[#171717] border border-[#C7A55A]" />
+            <span className="absolute -top-0.5 -left-[3px] w-2 h-2 rounded-full bg-mm-ink border border-mm-gold" />
           </motion.div>
         </div>
       );
@@ -449,26 +449,26 @@ function ServiceVisualMotif({
     case "vfx":
       return (
         <div className="relative flex items-center justify-center gap-2.5">
-          <div className="w-7 h-7 rounded-lg bg-[#FFFFFF] border border-[#E6E1D7] flex items-center justify-center text-[8px] font-mono font-bold text-[#68655D]">
+          <div className="w-7 h-7 rounded-lg bg-mm-surface border border-mm-border flex items-center justify-center text-[8px] font-mono font-bold text-mm-muted">
             RAW
           </div>
-          <span className="w-4 h-[1px] bg-[#C7A55A]/60" />
+          <span className="w-4 h-[1px] bg-mm-gold/70" />
           <div className="relative flex items-center justify-center">
             <motion.span
               animate={
                 reducedMotion
                   ? undefined
-                  : { scale: [1, 1.5, 1], opacity: [0.55, 0, 0.55] }
+                  : { scale: [1, 1.5, 1], opacity: [0.65, 0, 0.65] }
               }
               transition={{ duration: 2.4, repeat: Infinity, ease: "easeOut" }}
-              className="absolute w-9 h-9 rounded-full border border-[#C7A55A]"
+              className="absolute w-9 h-9 rounded-full border border-mm-gold-bright"
             />
-            <div className="relative z-10 w-9 h-9 rounded-xl bg-[#171717] border border-[#C7A55A] flex items-center justify-center text-[#C7A55A] shadow-xs">
+            <div className="relative z-10 w-9 h-9 rounded-xl bg-mm-gold border border-mm-gold-bright flex items-center justify-center text-[#131318] shadow-xs">
               <Icon className="w-4 h-4" aria-hidden="true" />
             </div>
           </div>
-          <span className="w-4 h-[1px] bg-[#C7A55A]/60" />
-          <div className="w-7 h-7 rounded-lg bg-[#FFFFFF] border border-[#E6E1D7] flex items-center justify-center text-[8px] font-mono font-bold text-[#8F6817]">
+          <span className="w-4 h-[1px] bg-mm-gold/70" />
+          <div className="w-7 h-7 rounded-lg bg-mm-surface border border-mm-border flex items-center justify-center text-[8px] font-mono font-bold text-mm-gold-ink">
             VFX
           </div>
         </div>
@@ -481,25 +481,25 @@ function ServiceVisualMotif({
             animate={
               reducedMotion
                 ? undefined
-                : { scale: [1, 1.18, 1], opacity: [0.45, 0.1, 0.45] }
+                : { scale: [1, 1.18, 1], opacity: [0.55, 0.12, 0.55] }
             }
             transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute w-14 h-16 rounded-xl border border-[#C7A55A]/50"
+            className="absolute w-14 h-16 rounded-xl border border-mm-gold/60"
           />
-          <div className="relative w-11 h-16 rounded-xl bg-[#FFFFFF] border border-[#E6E1D7] group-hover:border-[#C7A55A] shadow-xs p-1.5 flex flex-col justify-between transition-colors">
+          <div className="relative w-11 h-16 rounded-xl bg-mm-surface border border-mm-border group-hover:border-mm-gold shadow-xs p-1.5 flex flex-col justify-between transition-colors">
             <div className="flex items-center justify-between">
-              <span className="w-2 h-0.5 rounded-full bg-[#E6E1D7]" />
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" />
+              <span className="w-2 h-0.5 rounded-full bg-mm-border" />
+              <span className="w-1.5 h-1.5 rounded-full bg-mm-gold-bright" />
             </div>
-            <div className="mx-auto text-[#171717] group-hover:text-[#8F6817] transition-colors">
+            <div className="mx-auto text-mm-ink group-hover:text-mm-gold-ink transition-colors">
               <Icon className="w-4 h-4" aria-hidden="true" />
             </div>
-            <div className="w-full h-1 rounded-full bg-[#F3F0E8] overflow-hidden">
+            <div className="w-full h-1 rounded-full bg-mm-pill overflow-hidden">
               <motion.div
                 animate={reducedMotion ? undefined : { scaleX: [0.2, 1, 0.2] }}
                 transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
                 style={{ transformOrigin: "left" }}
-                className="h-full w-full bg-[#C7A55A] rounded-full"
+                className="h-full w-full bg-mm-gold rounded-full"
               />
             </div>
           </div>
@@ -513,13 +513,13 @@ function ServiceVisualMotif({
           <motion.div
             animate={reducedMotion ? undefined : { rotate: [0, 3, 0, -3, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            className="relative w-20 h-14 rounded-lg border border-dashed border-[#C7A55A]/70 bg-[#FFFFFF]/80 flex items-center justify-center"
+            className="relative w-20 h-14 rounded-lg border border-dashed border-mm-gold/75 bg-mm-surface/90 flex items-center justify-center"
           >
-            <span className="absolute -top-1 -left-1 w-2 h-2 bg-[#FFFFFF] border border-[#C7A55A] rounded-[2px]" />
-            <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#FFFFFF] border border-[#C7A55A] rounded-[2px]" />
-            <span className="absolute -bottom-1 -left-1 w-2 h-2 bg-[#FFFFFF] border border-[#C7A55A] rounded-[2px]" />
-            <span className="absolute -bottom-1 -right-1 w-2 h-2 bg-[#FFFFFF] border border-[#C7A55A] rounded-[2px]" />
-            <div className="w-8 h-8 rounded-lg bg-[#FAF9F6] border border-[#E6E1D7] flex items-center justify-center text-[#171717] group-hover:text-[#8F6817] transition-colors">
+            <span className="absolute -top-1 -left-1 w-2 h-2 bg-mm-canvas border border-mm-gold-bright rounded-[2px]" />
+            <span className="absolute -top-1 -right-1 w-2 h-2 bg-mm-canvas border border-mm-gold-bright rounded-[2px]" />
+            <span className="absolute -bottom-1 -left-1 w-2 h-2 bg-mm-canvas border border-mm-gold-bright rounded-[2px]" />
+            <span className="absolute -bottom-1 -right-1 w-2 h-2 bg-mm-canvas border border-mm-gold-bright rounded-[2px]" />
+            <div className="w-8 h-8 rounded-lg bg-mm-pill border border-mm-border flex items-center justify-center text-mm-ink group-hover:text-mm-gold-ink transition-colors">
               <Icon className="w-4 h-4" aria-hidden="true" />
             </div>
           </motion.div>
@@ -622,11 +622,11 @@ export function Services() {
     <section
       id="services"
       aria-label="MotionMyth Studios Visual Disciplines"
-      className="relative py-16 sm:py-24 md:py-32 bg-[#FAF9F6] text-[#171717] overflow-hidden"
+      className="relative py-16 sm:py-24 md:py-32 bg-mm-canvas text-mm-ink overflow-hidden"
     >
       {/* Subtle Ambient Gold Background Accent */}
       <div
-        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-full max-w-[540px] h-[220px] rounded-full bg-[#C7A55A]/6 blur-3xl"
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-full max-w-[540px] h-[220px] rounded-full bg-mm-gold/10 blur-3xl"
         aria-hidden="true"
       />
 
@@ -637,22 +637,22 @@ export function Services() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: shouldReduceMotion ? 0.2 : 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#E6E1D7]"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-mm-border"
         >
           <div className="space-y-3 max-w-2xl">
             <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" />
-              <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#8F6817]">
+              <span className="w-1.5 h-1.5 rounded-full bg-mm-gold" />
+              <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-mm-gold-ink">
                 Disciplines & Capabilities
               </span>
             </div>
 
-            <h2 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.03em] text-[#171717] break-words">
+            <h2 className="font-serif text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.025em] text-mm-ink break-words">
               Comprehensive visual craftsmanship.
             </h2>
           </div>
 
-          <p className="text-xs sm:text-sm text-[#68655D] max-w-md leading-relaxed">
+          <p className="text-xs sm:text-sm text-mm-muted max-w-md leading-relaxed">
             From single high-impact hero renders to full-spectrum cinematic motion campaigns. Click any service card below to explore its development roadmap, workflow pipeline, and capabilities.
           </p>
         </motion.div>
@@ -697,11 +697,11 @@ export function Services() {
                 role="button"
                 aria-haspopup="dialog"
                 aria-labelledby={`service-title-${service.id}`}
-                className="group relative rounded-2xl bg-[#FFFFFF] border border-[#E6E1D7] hover:border-[#C7A55A]/90 shadow-xs hover:shadow-elevated transition-[border-color,box-shadow] duration-300 flex flex-col justify-between overflow-hidden cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]"
+                className="group relative rounded-2xl bg-mm-surface border border-mm-border hover:border-mm-gold shadow-xs hover:shadow-elevated transition-[border-color,box-shadow] duration-300 flex flex-col justify-between overflow-hidden cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright"
               >
                 {/* Animated Top Gold Hairline Sweep */}
                 <div
-                  className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#C7A55A]/30 via-[#C7A55A] to-[#C7A55A]/30 origin-left scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] z-20"
+                  className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-mm-gold/30 via-mm-gold-bright to-mm-gold/30 origin-left scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] z-20"
                   aria-hidden="true"
                 />
 
@@ -710,25 +710,25 @@ export function Services() {
                   className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"
                   style={{
                     background:
-                      "radial-gradient(360px circle at var(--mx, 50%) var(--my, 18%), rgba(199, 165, 90, 0.11), transparent 65%)",
+                      "radial-gradient(360px circle at var(--mx, 50%) var(--my, 18%), var(--mm-spotlight), transparent 65%)",
                   }}
                   aria-hidden="true"
                 />
 
                 {/* Top Animated Discipline Stage */}
-                <div className="relative h-32 bg-[#FAF9F6] border-b border-[#E6E1D7] px-5 py-3.5 flex flex-col justify-between overflow-hidden">
+                <div className="relative h-32 bg-mm-input/80 border-b border-mm-border px-5 py-3.5 flex flex-col justify-between overflow-hidden">
                   <div
-                    className="pointer-events-none absolute inset-0 opacity-45 bg-[radial-gradient(#D8D1C3_1px,transparent_1px)] [background-size:14px_14px]"
+                    className="pointer-events-none absolute inset-0 opacity-35 bg-[radial-gradient(var(--mm-border)_1px,transparent_1px)] [background-size:14px_14px]"
                     aria-hidden="true"
                   />
 
                   <div className="relative z-10 flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#68655D] group-hover:text-[#8F6817] transition-colors">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-mm-taupe group-hover:text-mm-gold-ink transition-colors">
+                      <span className="w-1.5 h-1.5 rounded-full bg-mm-gold" aria-hidden="true" />
                       <span>{service.number}</span>
                     </span>
 
-                    <span className="px-2 py-0.5 rounded-full bg-[#FFFFFF]/90 border border-[#E6E1D7] text-[10px] font-mono font-semibold text-[#68655D] group-hover:border-[#C7A55A]/60 group-hover:text-[#171717] transition-colors">
+                    <span className="px-2 py-0.5 rounded-full bg-mm-pill border border-mm-border text-[10px] font-mono font-semibold text-mm-muted group-hover:border-mm-gold/70 group-hover:text-mm-ink transition-colors">
                       {service.tools.length} Tools
                     </span>
                   </div>
@@ -747,40 +747,40 @@ export function Services() {
                   <div className="space-y-2.5">
                     <h3
                       id={`service-title-${service.id}`}
-                      className="text-lg sm:text-xl font-bold text-[#171717] group-hover:text-black tracking-tight flex items-center justify-between gap-2"
+                      className="text-lg sm:text-xl font-bold text-mm-ink group-hover:text-mm-gold-ink tracking-tight flex items-center justify-between gap-2 transition-colors"
                     >
                       <span>{service.title}</span>
                       <ArrowUpRight
-                        className="w-4 h-4 text-[#68655D] group-hover:text-[#C7A55A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
+                        className="w-4 h-4 text-mm-taupe group-hover:text-mm-gold-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
                         aria-hidden="true"
                       />
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#68655D] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-mm-muted leading-relaxed">
                       {service.description}
                     </p>
                   </div>
 
-                  <div className="pt-5 mt-5 border-t border-[#E6E1D7]/70 space-y-4">
+                  <div className="pt-5 mt-5 border-t border-mm-border/80 space-y-4">
                     <div className="flex flex-wrap gap-1.5">
                       {service.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="px-2.5 py-1 rounded-md bg-[#FAF9F6] text-[10px] font-mono text-[#68655D] border border-[#E6E1D7]/60 group-hover:border-[#C7A55A]/45 group-hover:text-[#171717] transition-colors"
+                          className="px-2.5 py-1 rounded-md bg-mm-pill/80 text-[10px] font-mono text-mm-muted border border-mm-border group-hover:border-mm-gold/55 group-hover:text-mm-ink transition-colors"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
 
-                    <div className="pt-1 flex items-center justify-between text-xs font-bold text-[#171717] group-hover:text-[#8F6817] transition-colors">
+                    <div className="pt-1 flex items-center justify-between text-xs font-bold text-mm-ink group-hover:text-mm-gold-ink transition-colors">
                       <span className="inline-flex items-center gap-1.5">
                         <span>Explore discipline</span>
                         <ArrowRight
-                          className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                          className="w-3.5 h-3.5 text-mm-gold transition-transform duration-200 group-hover:translate-x-1"
                           aria-hidden="true"
                         />
                       </span>
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#68655D] group-hover:text-[#8F6817] transition-colors">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-mm-taupe group-hover:text-mm-gold-ink transition-colors">
                         5-Step Process
                       </span>
                     </div>
@@ -801,17 +801,17 @@ export function Services() {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: false, amount: 0.12 }}
           transition={{ duration: shouldReduceMotion ? 0.2 : 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="p-6 sm:p-8 rounded-2xl bg-[#F3F0E8] border border-[#E6E1D7] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          className="p-6 sm:p-8 rounded-2xl bg-mm-surface border border-mm-border flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-white border border-[#E6E1D7] flex items-center justify-center text-[#C7A55A] shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-mm-pill border border-mm-border flex items-center justify-center text-mm-gold shrink-0">
               <Layers className="w-4 h-4" aria-hidden="true" />
             </div>
             <div>
-              <div className="text-sm font-bold text-[#171717]">
+              <div className="text-sm font-bold text-mm-ink">
                 Custom Hybrid Visual Pipelines
               </div>
-              <div className="text-xs text-[#68655D]">
+              <div className="text-xs text-mm-muted">
                 Have a bespoke project combining 3D, live video and motion graphics? We assemble tailored visual workflows.
               </div>
             </div>
@@ -827,7 +827,7 @@ export function Services() {
                 window.history.pushState(null, "", "#contact");
               }
             }}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#171717] text-[#FAF9F6] text-xs font-bold uppercase tracking-wider hover:bg-[#262626] transition-colors shrink-0 shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A]"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-mm-cta-bg text-mm-cta-ink text-xs font-bold uppercase tracking-wider hover:bg-mm-cta-hover transition-colors shrink-0 shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright"
           >
             <span>Discuss Custom Scope</span>
           </a>
@@ -851,7 +851,7 @@ export function Services() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setSelectedService(null)}
-              className="fixed inset-0 bg-[#171717]/65 backdrop-blur-xs -z-10 cursor-pointer"
+              className="fixed inset-0 bg-[var(--mm-backdrop)] backdrop-blur-sm -z-10 cursor-pointer"
               aria-hidden="true"
             />
 
@@ -866,33 +866,33 @@ export function Services() {
               exit={{ opacity: 0, scale: 0.97, y: 12 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               data-lenis-prevent="true"
-              className="relative w-full max-w-5xl bg-[#FFFFFF] border border-[#E6E1D7] rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col justify-between overscroll-contain"
+              className="relative w-full max-w-5xl bg-mm-surface border border-mm-border rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col justify-between overscroll-contain"
             >
               {/* Luxury Gold Architectural Top Trim */}
               <div
-                className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#C7A55A] to-transparent"
+                className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-mm-gold to-transparent"
                 aria-hidden="true"
               />
 
               {/* Modal Header Row - Fixed Top Bar */}
-              <div className="px-5 py-3.5 sm:px-7 sm:py-4 border-b border-[#E6E1D7] flex items-center justify-between gap-4 bg-[#FFFFFF] shrink-0">
+              <div className="px-5 py-3.5 sm:px-7 sm:py-4 border-b border-mm-border flex items-center justify-between gap-4 bg-mm-surface shrink-0">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7] flex items-center justify-center text-[#C7A55A] shrink-0 shadow-xs">
+                  <div className="w-10 h-10 rounded-xl bg-mm-pill border border-mm-border flex items-center justify-center text-mm-gold shrink-0 shadow-xs">
                     {React.createElement(selectedService.icon, { className: "w-5 h-5" })}
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] font-bold text-[#68655D]">
+                      <span className="font-mono text-[11px] font-bold text-mm-taupe">
                         {selectedService.number}
                       </span>
-                      <span className="w-1 h-1 rounded-full bg-[#C7A55A]" />
-                      <span className="text-[10px] font-mono uppercase tracking-[0.18em] font-semibold text-[#8F6817]">
+                      <span className="w-1 h-1 rounded-full bg-mm-gold" />
+                      <span className="text-[10px] font-mono uppercase tracking-[0.18em] font-semibold text-mm-gold-ink">
                         Creative Expertise
                       </span>
                     </div>
                     <h3
                       id="service-modal-title"
-                      className="text-lg sm:text-xl md:text-2xl font-extrabold text-[#171717] tracking-tight leading-snug"
+                      className="text-lg sm:text-xl md:text-2xl font-extrabold text-mm-ink tracking-tight leading-snug"
                     >
                       {selectedService.title}
                     </h3>
@@ -904,7 +904,7 @@ export function Services() {
                   ref={closeButtonRef}
                   type="button"
                   onClick={() => setSelectedService(null)}
-                  className="w-9 h-9 rounded-full bg-[#FAF9F6] border border-[#E6E1D7] flex items-center justify-center text-[#171717] hover:bg-[#171717] hover:text-[#FAF9F6] hover:border-[#171717] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] shrink-0 cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-mm-pill border border-mm-border flex items-center justify-center text-mm-ink hover:bg-mm-cta-bg hover:text-mm-cta-ink hover:border-mm-gold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright shrink-0 cursor-pointer"
                   aria-label="Close service details dialog"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
@@ -921,26 +921,26 @@ export function Services() {
                   <div className="lg:col-span-5 space-y-4">
                     {/* In-depth Overview Paragraph */}
                     <div className="space-y-1.5">
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68655D] block">
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-mm-taupe block">
                         Discipline Overview
                       </span>
-                      <p className="text-xs sm:text-[13px] text-[#68655D] leading-relaxed">
+                      <p className="text-xs sm:text-[13px] text-mm-muted leading-relaxed">
                         {selectedService.overview}
                       </p>
                     </div>
 
                     {/* Core Capabilities List */}
-                    <div className="space-y-2 pt-3 border-t border-[#E6E1D7]">
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68655D] block">
+                    <div className="space-y-2 pt-3 border-t border-mm-border">
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-mm-taupe block">
                         Key Capabilities & Scope
                       </span>
                       <div className="space-y-1.5">
                         {selectedService.capabilities.map((cap) => (
                           <div
                             key={cap}
-                            className="flex items-start gap-2 text-xs text-[#171717] leading-snug"
+                            className="flex items-start gap-2 text-xs text-mm-ink leading-snug"
                           >
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#C7A55A] shrink-0 mt-0.5" aria-hidden="true" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-mm-gold shrink-0 mt-0.5" aria-hidden="true" />
                             <span className="font-medium">{cap}</span>
                           </div>
                         ))}
@@ -948,16 +948,16 @@ export function Services() {
                     </div>
 
                     {/* Tools & Software Used */}
-                    <div className="pt-3 border-t border-[#E6E1D7] space-y-2">
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68655D] flex items-center gap-1.5">
-                        <Layers className="w-3 h-3 text-[#C7A55A]" aria-hidden="true" />
+                    <div className="pt-3 border-t border-mm-border space-y-2">
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-mm-taupe flex items-center gap-1.5">
+                        <Layers className="w-3 h-3 text-mm-gold" aria-hidden="true" />
                         <span>Tools & Software</span>
                       </span>
                       <div className="flex flex-wrap gap-1.5">
                         {selectedService.tools.map((tool) => (
                           <span
                             key={tool}
-                            className="px-2.5 py-1 rounded-md bg-[#FAF9F6] text-[11px] font-mono font-medium text-[#171717] border border-[#E6E1D7]"
+                            className="px-2.5 py-1 rounded-md bg-mm-pill text-[11px] font-mono font-medium text-mm-ink border border-mm-border"
                           >
                             {tool}
                           </span>
@@ -968,35 +968,35 @@ export function Services() {
 
                   {/* Right Column (7 cols on lg) - 5-Stage Production Roadmap Pipeline */}
                   <div className="lg:col-span-7 space-y-3">
-                    <div className="flex items-center justify-between pb-1.5 border-b border-[#E6E1D7]">
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68655D] flex items-center gap-1.5">
-                        <GitCommit className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+                    <div className="flex items-center justify-between pb-1.5 border-b border-mm-border">
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-mm-taupe flex items-center gap-1.5">
+                        <GitCommit className="w-3.5 h-3.5 text-mm-gold" aria-hidden="true" />
                         <span>5-Step Creative Process</span>
                       </span>
-                      <span className="text-[9px] font-mono font-bold text-[#7B5812] bg-[#C7A55A]/15 px-2 py-0.5 rounded-full uppercase tracking-wider">
+                      <span className="text-[9px] font-mono font-bold text-mm-gold-ink bg-mm-gold/20 border border-mm-gold/40 px-2 py-0.5 rounded-full uppercase tracking-wider">
                         Production Pipeline
                       </span>
                     </div>
 
-                    <div className="relative pl-6 space-y-2 border-l-2 border-[#E6E1D7] ml-2.5 pt-0.5">
+                    <div className="relative pl-6 space-y-2 border-l-2 border-mm-border ml-2.5 pt-0.5">
                       {selectedService.roadmap.map((item, idx) => (
                         <div key={item.step} className="relative group">
                           {/* Numbered Milestone Node */}
-                          <div className="absolute -left-[31px] top-1 w-5 h-5 rounded-full bg-[#FFFFFF] border-2 border-[#C7A55A] flex items-center justify-center text-[9px] font-mono font-bold text-[#171717] shadow-2xs">
+                          <div className="absolute -left-[31px] top-1 w-5 h-5 rounded-full bg-mm-canvas border-2 border-mm-gold flex items-center justify-center text-[9px] font-mono font-bold text-mm-ink shadow-2xs">
                             {idx + 1}
                           </div>
 
                           {/* Step Content Card */}
-                          <div className="p-2.5 sm:p-3 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 space-y-0.5 hover:border-[#C7A55A]/60 transition-colors">
+                          <div className="p-2.5 sm:p-3 rounded-xl bg-mm-pill/75 border border-mm-border space-y-0.5 hover:border-mm-gold/75 transition-colors">
                             <div className="flex items-center justify-between gap-2">
-                              <span className="text-xs sm:text-[13px] font-bold text-[#171717] leading-tight">
+                              <span className="text-xs sm:text-[13px] font-bold text-mm-ink leading-tight">
                                 {item.title}
                               </span>
-                              <span className="text-[9px] font-mono text-[#8F6817] font-semibold tracking-wider uppercase shrink-0">
+                              <span className="text-[9px] font-mono text-mm-gold-ink font-semibold tracking-wider uppercase shrink-0">
                                 {item.step}
                               </span>
                             </div>
-                            <p className="text-[11px] sm:text-xs text-[#68655D] leading-relaxed">
+                            <p className="text-[11px] sm:text-xs text-mm-muted leading-relaxed">
                               {item.description}
                             </p>
                           </div>
@@ -1007,13 +1007,13 @@ export function Services() {
                 </div>
 
                 {/* Typical Turnaround Full-Width Row across both columns */}
-                <div className="pt-4 border-t border-[#E6E1D7]">
-                  <div className="px-4 py-3 rounded-xl bg-[#FAF9F6] border border-[#E6E1D7]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4">
-                    <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#68655D] font-semibold shrink-0">
-                      <Clock className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+                <div className="pt-4 border-t border-mm-border">
+                  <div className="px-4 py-3 rounded-xl bg-mm-pill/75 border border-mm-border flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4">
+                    <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-mm-gold-ink font-semibold shrink-0">
+                      <Clock className="w-3.5 h-3.5 text-mm-gold" aria-hidden="true" />
                       <span>Typical Turnaround</span>
                     </div>
-                    <p className="text-xs text-[#171717] leading-relaxed font-medium sm:text-right">
+                    <p className="text-xs text-mm-ink leading-relaxed font-medium sm:text-right">
                       {selectedService.timeline}
                     </p>
                   </div>
@@ -1021,8 +1021,8 @@ export function Services() {
               </div>
 
               {/* Modal Bottom Sticky Actions */}
-              <div className="px-5 py-3.5 sm:px-7 sm:py-4 bg-[#F7F5EF] border-t border-[#E6E1D7] flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
-                <div className="text-[11px] sm:text-xs text-[#68655D]">
+              <div className="px-5 py-3.5 sm:px-7 sm:py-4 bg-mm-input border-t border-mm-border flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+                <div className="text-[11px] sm:text-xs text-mm-taupe">
                   Direct consultation • Response within 24 hours
                 </div>
 
@@ -1032,10 +1032,10 @@ export function Services() {
                     handleInquiryFromModal(selectedService.inquiryValue ?? selectedService.title)
                   }
                   aria-label={`Inquire About This Service (${selectedService.title})`}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 rounded-full bg-[#171717] text-[#FAF9F6] text-xs font-bold uppercase tracking-wider shadow-sm hover:bg-[#262626] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] focus-visible:ring-offset-2 shrink-0 cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 rounded-full bg-mm-cta-bg text-mm-cta-ink text-xs font-bold uppercase tracking-wider shadow-sm hover:bg-mm-cta-hover transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright focus-visible:ring-offset-2 focus-visible:ring-offset-mm-canvas shrink-0 cursor-pointer"
                 >
                   <span>Inquire About This Service</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#C7A55A]" aria-hidden="true" />
+                  <ArrowRight className="w-3.5 h-3.5 text-mm-cta-arrow" aria-hidden="true" />
                 </button>
               </div>
             </motion.div>

@@ -18,7 +18,7 @@ export default async function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#FAF9F6",
+          backgroundColor: "#131318",
           padding: "60px 80px",
           fontFamily: "system-ui, -apple-system, sans-serif",
           position: "relative",
@@ -32,7 +32,7 @@ export default async function Image() {
             left: 0,
             right: 0,
             height: "8px",
-            backgroundColor: "#C7A55A",
+            backgroundColor: "#B49963",
           }}
         />
 
@@ -51,11 +51,12 @@ export default async function Image() {
                 width: "48px",
                 height: "48px",
                 borderRadius: "12px",
-                backgroundColor: "#171717",
+                backgroundColor: "#1B1B20",
+                border: "1px solid #47464C",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                color: "#C7A55A",
+                color: "#B49963",
                 fontSize: "26px",
                 fontWeight: "bold",
               }}
@@ -68,7 +69,7 @@ export default async function Image() {
                   fontSize: "24px",
                   fontWeight: 800,
                   letterSpacing: "-0.02em",
-                  color: "#171717",
+                  color: "#EFE9D5",
                   textTransform: "uppercase",
                 }}
               >
@@ -79,7 +80,7 @@ export default async function Image() {
                   fontSize: "12px",
                   fontWeight: 600,
                   letterSpacing: "0.24em",
-                  color: "#68655D",
+                  color: "#9E9683",
                   textTransform: "uppercase",
                 }}
               >
@@ -95,11 +96,11 @@ export default async function Image() {
               gap: "8px",
               padding: "8px 18px",
               borderRadius: "9999px",
-              border: "1px solid #E6E1D7",
-              backgroundColor: "#FFFFFF",
+              border: "1px solid #47464C",
+              backgroundColor: "#1B1B20",
               fontSize: "14px",
               fontWeight: 600,
-              color: "#8F6817",
+              color: "#E0C389",
             }}
           >
             {siteConfig.location.formatted}
@@ -113,7 +114,7 @@ export default async function Image() {
               fontSize: "15px",
               fontWeight: 700,
               letterSpacing: "0.22em",
-              color: "#8F6817",
+              color: "#B49963",
               textTransform: "uppercase",
             }}
           >
@@ -122,15 +123,15 @@ export default async function Image() {
           <div
             style={{
               fontSize: "60px",
-              fontWeight: 900,
-              letterSpacing: "-0.035em",
+              fontWeight: 700,
+              letterSpacing: "-0.03em",
               lineHeight: 1.08,
-              color: "#171717",
+              color: "#EFE9D5",
             }}
           >
             {siteConfig.tagline}
           </div>
-          <div style={{ fontSize: "20px", color: "#68655D", lineHeight: 1.4, marginTop: "6px" }}>
+          <div style={{ fontSize: "20px", color: "#CCC6B3", lineHeight: 1.4, marginTop: "6px" }}>
             3D Visualisation • Motion Graphics • Video Editing • VFX • Social Media Content • Graphic Design
           </div>
         </div>
@@ -141,14 +142,14 @@ export default async function Image() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid #E6E1D7",
+            borderTop: "1px solid #47464C",
             paddingTop: "24px",
             fontSize: "15px",
-            color: "#68655D",
+            color: "#9E9683",
           }}
         >
           <span>{siteConfig.contact.email}</span>
-          <span style={{ color: "#8F6817", fontWeight: 700 }}>
+          <span style={{ color: "#E0C389", fontWeight: 700 }}>
             {siteConfig.isConfiguredDomain
               ? siteConfig.url.replace(/^https?:\/\//, "")
               : siteConfig.location.formatted}

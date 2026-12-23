@@ -126,7 +126,7 @@ const PLATFORM_TOOLS: PlatformTool[] = [
   {
     id: "unreal-engine",
     name: "Unreal Engine",
-    renderLogo: () => <SiUnrealengine aria-hidden="true" className="w-10 h-10 sm:w-11 sm:h-11 text-[#171717] drop-shadow-sm" />,
+    renderLogo: () => <SiUnrealengine aria-hidden="true" className="w-10 h-10 sm:w-11 sm:h-11 text-mm-ink drop-shadow-sm" />,
   },
   {
     id: "twinmotion",
@@ -168,15 +168,15 @@ export function SoftwareStack() {
   return (
     <section
       aria-label="Studio Creative Platforms & 3D Pipeline"
-      className="w-full relative py-6 sm:py-8 bg-[#FAF9F6] border-y border-[#E6E1D7]/70 overflow-hidden"
+      className="w-full relative py-6 sm:py-8 bg-mm-elevated/60 border-y border-mm-border/70 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4 sm:mb-5">
         <div className="flex items-center justify-center gap-2 text-center">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" aria-hidden="true" />
-          <p className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.2em] text-[#68655D]">
+          <span className="w-1.5 h-1.5 rounded-full bg-mm-gold" aria-hidden="true" />
+          <p className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.2em] text-mm-taupe">
             Creative Platforms
           </p>
-          <span className="w-1.5 h-1.5 rounded-full bg-[#C7A55A]" aria-hidden="true" />
+          <span className="w-1.5 h-1.5 rounded-full bg-mm-gold" aria-hidden="true" />
         </div>
       </div>
 
@@ -211,7 +211,7 @@ export function SoftwareStack() {
                       type="button"
                       tabIndex={isPrimary ? 0 : -1}
                       aria-label={isPrimary ? tool.name : undefined}
-                      className="group/tool relative flex items-center justify-center h-12 sm:h-14 px-1 cursor-pointer select-none rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A55A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF9F6]"
+                      className="group/tool relative flex items-center justify-center h-12 sm:h-14 px-1 cursor-pointer select-none rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-mm-gold-bright focus-visible:ring-offset-2 focus-visible:ring-offset-mm-canvas"
                     >
                       <span className="flex items-center justify-center transition-all duration-300 ease-out group-hover/tool:scale-110 group-hover/tool:brightness-110 group-focus-visible/tool:scale-110 group-focus-visible/tool:brightness-110">
                         {tool.renderLogo()}
@@ -219,7 +219,7 @@ export function SoftwareStack() {
 
                       <span
                         role="tooltip"
-                        className="pointer-events-none absolute top-[calc(100%+4px)] left-1/2 -translate-x-1/2 z-20 whitespace-nowrap px-2 py-0.5 rounded-full bg-[#FAF9F6]/95 border border-[#C7A55A]/35 text-[10px] sm:text-[11px] font-mono font-medium tracking-[0.04em] text-[#171717] opacity-0 transition-opacity duration-200 ease-out group-hover/tool:opacity-100 group-focus-visible/tool:opacity-100"
+                        className="pointer-events-none absolute top-[calc(100%+4px)] left-1/2 -translate-x-1/2 z-20 whitespace-nowrap px-2 py-0.5 rounded-full bg-mm-surface/95 border border-mm-gold/50 text-[10px] sm:text-[11px] font-mono font-medium tracking-[0.04em] text-mm-ink opacity-0 transition-opacity duration-200 ease-out group-hover/tool:opacity-100 group-focus-visible/tool:opacity-100"
                       >
                         {tool.name}
                       </span>
