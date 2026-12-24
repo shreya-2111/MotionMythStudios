@@ -5,6 +5,7 @@ import { motion, AnimatePresence, useReducedMotion, type Variants } from "framer
 import { siteConfig } from "@/lib/site";
 import { InstagramIcon } from "@/lib/logo";
 import { useSmoothScroll } from "@/lib/scroll";
+import { CONTACT_SERVICE_OPTIONS, SERVICE_CATEGORIES } from "@/lib/services-data";
 import {
   Mail,
   Phone,
@@ -22,15 +23,17 @@ import {
   ChevronDown,
 } from "lucide-react";
 
-const SERVICE_OPTIONS = [
-  "3D Visualisation",
-  "Motion Graphics",
-  "Video Editing",
-  "VFX",
-  "Social Media Content",
-  "Graphic Design",
-  "Other",
-] as const;
+// Dropdown groups synced with the 4 MotionMyth Studio disciplines
+const DROPDOWN_GROUPS = [
+  ...SERVICE_CATEGORIES.map((category) => ({
+    label: `${category.number} — ${category.title}`,
+    options: category.services.map((service) => service.title),
+  })),
+  {
+    label: "General",
+    options: ["Other"],
+  },
+];
 
 interface FormData {
   name: string;
@@ -107,12 +110,14 @@ export function Contact() {
     setIsDropdownOpen(false);
   };
 
-  // Auto-select service when dispatched from service details modal
+  // Auto-select service when dispatched from service details modal or showcase
   useEffect(() => {
     const handleSelectService = (e: Event) => {
       const customEvent = e as CustomEvent<string>;
       if (customEvent.detail) {
-        setFormData((prev) => ({ ...prev, service: customEvent.detail }));
+        const requested = customEvent.detail;
+        const resolved = CONTACT_SERVICE_OPTIONS.includes(requested) ? requested : "Other";
+        setFormData((prev) => ({ ...prev, service: resolved }));
         setErrors((prev) => ({ ...prev, service: undefined }));
       }
     };
@@ -736,59 +741,61 @@ export function Contact() {
                       {/* Glassmorphic Dropdown Menu Panel */}
                       <AnimatePresence>
                         {isDropdownOpen && (
-                          <motion.ul
+                          <motion.div
                             id="contact_service_listbox"
                             role="listbox"
                             aria-labelledby="contact_service_label"
+                            data-lenis-prevent="true"
                             initial={{ opacity: 0, y: -6, scale: 0.98 }}
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: -6, scale: 0.98 }}
                             transition={{ duration: 0.18, ease: "easeOut" }}
-                            className="absolute left-0 right-0 top-full mt-2 z-40 p-2 rounded-2xl bg-mm-surface/96 backdrop-blur-2xl border border-mm-border shadow-elevated space-y-1 overflow-hidden"
+                            className="absolute left-0 right-0 top-full mt-2 z-40 p-2 rounded-2xl bg-mm-surface/96 backdrop-blur-2xl border border-mm-border shadow-elevated max-h-72 overflow-y-auto overscroll-contain space-y-2"
                           >
                             {/* Subtle Architectural Top Highlight */}
                             <div
-                              className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-mm-gold/70 to-transparent pointer-events-none"
+                              className="sticky top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-mm-gold/70 to-transparent pointer-events-none"
                               aria-hidden="true"
                             />
 
-                            {SERVICE_OPTIONS.map((opt) => {
-                              const isSelected = formData.service === opt;
-                              return (
-                                <li
-                                  key={opt}
-                                  role="option"
-                                  aria-selected={isSelected}
-                                  onClick={() => handleSelectOption(opt)}
-                                  onKeyDown={(e) => {
-                                    if (e.key === "Enter" || e.key === " ") {
-                                      e.preventDefault();
-                                      handleSelectOption(opt);
-                                    }
-                                  }}
-                                  tabIndex={0}
-                                  className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-between transition-all cursor-pointer focus:outline-none focus-visible:bg-mm-cta-bg focus-visible:text-mm-cta-ink ${
-                                    isSelected
-                                      ? "bg-mm-cta-bg text-mm-cta-ink font-bold shadow-xs"
-                                      : "text-mm-ink hover:bg-mm-pill hover:text-mm-gold-ink"
-                                  }`}
-                                >
-                                  <div className="flex items-center gap-2.5">
-                                    <span
-                                      className={`w-1.5 h-1.5 rounded-full transition-colors ${
-                                        isSelected ? "bg-mm-cta-ink" : "bg-mm-border"
+                            {DROPDOWN_GROUPS.map((group) => (
+                              <div key={group.label} className="space-y-1">
+                                <div className="px-3 pt-1.5 pb-0.5 text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-mm-gold-ink">
+                                  {group.label}
+                                </div>
+                                {group.options.map((opt) => {
+                                  const isSelected = formData.service === opt;
+                                  return (
+                                    <button
+                                      key={opt}
+                                      type="button"
+                                      role="option"
+                                      aria-selected={isSelected}
+                                      onClick={() => handleSelectOption(opt)}
+                                      className={`w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-between transition-all cursor-pointer focus:outline-none focus-visible:bg-mm-cta-bg focus-visible:text-mm-cta-ink ${
+                                        isSelected
+                                          ? "bg-mm-cta-bg text-mm-cta-ink font-bold shadow-xs"
+                                          : "text-mm-ink hover:bg-mm-pill hover:text-mm-gold-ink"
                                       }`}
-                                    />
-                                    <span>{opt}</span>
-                                  </div>
+                                    >
+                                      <div className="flex items-center gap-2.5 min-w-0">
+                                        <span
+                                          className={`w-1.5 h-1.5 rounded-full shrink-0 transition-colors ${
+                                            isSelected ? "bg-mm-cta-ink" : "bg-mm-border"
+                                          }`}
+                                        />
+                                        <span className="truncate">{opt}</span>
+                                      </div>
 
-                                  {isSelected && (
-                                    <CheckCircle2 className="w-3.5 h-3.5 text-mm-cta-arrow shrink-0" aria-hidden="true" />
-                                  )}
-                                </li>
-                              );
-                            })}
-                          </motion.ul>
+                                      {isSelected && (
+                                        <CheckCircle2 className="w-3.5 h-3.5 text-mm-cta-arrow shrink-0" aria-hidden="true" />
+                                      )}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            ))}
+                          </motion.div>
                         )}
                       </AnimatePresence>
 

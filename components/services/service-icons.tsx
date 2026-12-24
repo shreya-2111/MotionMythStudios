@@ -1,0 +1,50 @@
+import React from "react";
+import {
+  AppWindow,
+  Box,
+  Building2,
+  Cloud,
+  Code2,
+  Cpu,
+  Film,
+  Flame,
+  Globe,
+  Layers,
+  LayoutGrid,
+  Megaphone,
+  Palette,
+  PenTool,
+  Share2,
+  Sparkles,
+  Users,
+  Video,
+  Webhook,
+  Workflow,
+} from "lucide-react";
+import type { ServiceIconKey } from "@/lib/services-data";
+
+export const SERVICE_ICON_MAP: Record<
+  ServiceIconKey,
+  React.ComponentType<{ className?: string }>
+> = {
+  code: Code2,
+  layers: Layers,
+  cpu: Cpu,
+  globe: Globe,
+  appWindow: AppWindow,
+  users: Users,
+  building: Building2,
+  cloud: Cloud,
+  workflow: Workflow,
+  webhook: Webhook,
+  figma: PenTool,
+  layout: LayoutGrid,
+  palette: Palette,
+  sparkles: Sparkles,
+  megaphone: Megaphone,
+  box: Box,
+  film: Film,
+  video: Video,
+  flame: Flame,
+  share2: Share2,
+};

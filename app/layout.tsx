@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
-import { Bitter, Plus_Jakarta_Sans, Poppins, Spline_Sans_Mono } from "next/font/google";
+import { Bitter, Poppins, Spline_Sans_Mono } from "next/font/google";
 import { siteConfig } from "@/lib/site";
 import { Navbar } from "@/components/Navbar";
 import { SplashScreen } from "@/components/SplashScreen";
@@ -33,14 +33,6 @@ const mono = Spline_Sans_Mono({
   weight: ["400", "500", "600", "700"],
   display: "swap",
   variable: "--font-spline-mono",
-  preload: true,
-  adjustFontFallback: true,
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-jakarta",
   preload: true,
   adjustFontFallback: true,
 });
@@ -202,7 +194,7 @@ export default async function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${sans.variable} ${serif.variable} ${mono.variable} ${jakarta.variable}`}
+      className={`${sans.variable} ${serif.variable} ${mono.variable}`}
     >
       <head>
         <script

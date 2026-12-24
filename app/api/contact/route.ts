@@ -2,19 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { getContactServerEnv } from "@/lib/env";
 import { siteConfig } from "@/lib/site";
+import { CONTACT_SERVICE_OPTIONS } from "@/lib/services-data";
 
 const EMAIL_SUBJECT = "New Project Inquiry — MotionMyth Studios";
 const MAX_PAYLOAD_BYTES = 16 * 1024; // 16 KB cap for contact form JSON
 
-const VALID_SERVICES = [
-  "3D Visualisation",
-  "Motion Graphics",
-  "Video Editing",
-  "VFX",
-  "Social Media Content",
-  "Graphic Design",
-  "Other",
-] as const;
+const VALID_SERVICES = CONTACT_SERVICE_OPTIONS;
 
 // Dual sliding-window rate limiter: client IP -> array of request epoch timestamps
 const rateLimitMap = new Map<string, number[]>();
@@ -300,7 +293,7 @@ export async function POST(req: NextRequest) {
 
     if (
       !cleanService ||
-      !VALID_SERVICES.includes(cleanService as (typeof VALID_SERVICES)[number])
+      !VALID_SERVICES.includes(cleanService)
     ) {
       errors.service = "Please select a valid service discipline.";
     }
